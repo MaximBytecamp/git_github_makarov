@@ -4,267 +4,121 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F4F1EC">
-  <title>5.1 Issues: задачи, метки, исполнители и вехи · Справочник по Git и GitHub</title>
+  <title>5.1 Практика Issues: задачи, метки, исполнители и вехи · Справочник по Git и GitHub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css">
   <style>
-    .issue-flow { display: grid; gap: 12px; margin: 22px 0; }
-    .issue-flow__row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
-    .issue-node { min-width: 0; padding: 14px 16px; border: 2px solid var(--ink); background: var(--page); }
-    .issue-node b, .issue-node small { display: block; }
-    .issue-node small { color: var(--ink-soft); font-size: 13px; }
-    .issue-node--accent { border-width: 4px; }
-    .issue-node--muted { border-style: dashed; }
-    .issue-arrow { font-size: 26px; font-weight: 700; }
-    .issue-diagram { margin: 22px 0; padding: 18px; border: 3px solid var(--ink); background: var(--page); }
-    .issue-diagram figcaption { margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
-    .issue-card { margin: 18px 0; border: 3px solid var(--ink); background: var(--page); }
-    .issue-card__head { display:flex; justify-content:space-between; gap:12px; padding:12px 14px; border-bottom:2px solid var(--ink); background:#f7e2da; }
-    .issue-card__body { padding: 14px; }
-    .issue-card__body p { margin: 0 0 10px; }
-    .badge-row { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
-    .badge { display:inline-block; padding:3px 8px; border:1px solid var(--ink); border-radius:999px; font:12px/1.3 var(--mono); background:#edf0c9; }
-    .badge--bug { background:#f7c2bb; }
-    .badge--docs { background:#d9e6f4; }
-    .badge--good { background:#cfe8d1; }
-    .issue-meta { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px; }
-    .issue-meta div { padding:10px; border:1px solid var(--ink); }
-    .issue-meta small, .issue-meta b { display:block; }
-    .issue-meta small { color:var(--ink-soft); margin-bottom:4px; }
-    .issue-timeline { display:grid; gap:0; margin:20px 0; border:3px solid var(--ink); }
-    .issue-timeline div { padding:13px 16px; border-bottom:1px solid var(--ink); }
-    .issue-timeline div:last-child { border-bottom:0; }
-    .issue-timeline b { display:inline-block; min-width:118px; }
-    .issue-roles { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; margin:22px 0; }
-    .issue-role { padding:14px 16px; border:2px solid var(--ink); background:var(--page); }
-    .issue-role b, .issue-role small { display:block; }
-    .issue-role small { margin-top:5px; color:var(--ink-soft); font-size:13px; }
-    .issue-role:nth-child(1) { border-top-width:5px; border-top-color:#d86b4a; }
-    .issue-role:nth-child(2) { border-top-width:5px; border-top-color:#7b9a54; }
-    .issue-role:nth-child(3) { border-top-width:5px; border-top-color:#6c92b8; }
-    .issue-role:nth-child(4) { border-top-width:5px; border-top-color:#a0769d; }
-    @media (max-width: 560px) {
-      .issue-flow__row { grid-template-columns:1fr; gap:6px; }
-      .issue-arrow { text-align:center; transform:rotate(90deg); line-height:1; }
-      .issue-diagram { padding:12px; }
-      .issue-meta { grid-template-columns:1fr; }
-      .issue-roles { grid-template-columns:1fr; }
-      .issue-timeline b { display:block; margin-bottom:4px; }
-    }
+    .practice-map,.result-grid{display:grid;gap:12px;margin:22px 0}.practice-step,.result-card{padding:14px 16px;border:2px solid var(--ink);background:var(--page)}.practice-step b,.practice-step small,.result-card b,.result-card small{display:block}.practice-step small,.result-card small{margin-top:5px;color:var(--ink-soft);font-size:13px}.practice-step--done{border-width:4px}.copy-card{margin:18px 0;border:3px solid var(--ink);background:var(--page)}.copy-card__head{padding:11px 14px;border-bottom:2px solid var(--ink);background:#d9e6f4;font:700 13px/1.4 var(--mono)}.copy-card pre{margin:0;padding:16px;white-space:pre-wrap;font:14px/1.65 var(--mono)}.check-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.check-row>div{padding:14px;border:2px solid var(--ink);background:var(--page)}.check-row>div:first-child{border-top:5px solid #6c92b8}.check-row>div:last-child{border-top:5px solid #7b9a54}.check-row b{display:block;margin-bottom:6px}.timeline{display:grid;gap:0;margin:20px 0;border:3px solid var(--ink)}.timeline div{padding:13px 16px;border-bottom:1px solid var(--ink)}.timeline div:last-child{border-bottom:0}.timeline b{display:inline-block;min-width:150px}@media(max-width:560px){.check-row{grid-template-columns:1fr}.timeline b{display:block;margin-bottom:4px}}
   </style>
 </head>
 <body>
-<div class="book"><div class="book__body">
-  <div class="spine"><span>Модуль 5 · Командная работа</span></div>
-  <main class="leaf">
-    <div class="running">
-      <p class="eyebrow"><a href="../../index.html" style="text-decoration:none;color:inherit">Справочник по Git и GitHub</a> · модуль 5 · Командная работа</p>
-      <p class="running__folio">Глава 5.1</p>
-    </div>
-    <header class="chapter-head">
-      <span class="chapter-num">5.1</span>
-      <h1>Issues: задачи, метки,<br>исполнители и вехи</h1>
-      <p class="lead">Команда не хранит договорённости в чате. Issue превращает найденную проблему или идею в общую карточку: у неё есть понятный результат, ответственный, признаки и место в плане.</p>
-    </header>
-    <dl class="passport">
-      <div><dt>Категория</dt><dd>GitHub · командная работа</dd></div>
-      <div><dt>Что уже знакомо</dt><dd>Репозиторий на GitHub, ветки, коммиты и сравнение изменений</dd></div>
-      <div><dt>Что получится</dt><dd>Создать и вести Issue так, чтобы команда понимала следующую работу</dd></div>
-      <div><dt>Сколько занимает</dt><dd>Около сорока минут; нужен свой репозиторий и вход в GitHub</dd></div>
-    </dl>
+<div class="book"><div class="book__body"><div class="spine"><span>Модуль 5 · Командная работа</span></div><main class="leaf">
+<div class="running"><p class="eyebrow"><a href="../../index.html" style="text-decoration:none;color:inherit">Справочник по Git и GitHub</a> · модуль 5 · Командная работа</p><p class="running__folio">Практика 5.1</p></div>
+<header class="chapter-head"><span class="chapter-num">5.1</span><h1>Практика Issues: задачи, метки,<br>исполнители и вехи</h1><p class="lead">За одно занятие в собственном репозитории создаются две вехи и три Issues. Одна задача останется открытой, две другие пройдут до закрытия. На каждом шаге есть текст для вставки, действие на GitHub и признак результата.</p></header>
+<dl class="passport"><div><dt>Результат</dt><dd>2 вехи, 3 задачи, метки, исполнитель, комментарий и 2 закрытые задачи</dd></div><div><dt>Нужно</dt><dd>Собственный репозиторий на GitHub, вход в аккаунт</dd></div><div><dt>Материал</dt><dd>Репозиторий сайта-визитки или свой небольшой проект</dd></div><div><dt>Проверка</dt><dd>Список Issues, страницы вех и лента закрытой задачи</dd></div></dl>
+<section class="gist"><h2>Что будет сделано</h2><div class="practice-map"><div class="practice-step"><b>1. Две вехи</b><small>Отдельно для понятной инструкции и для доработки страницы.</small></div><div class="practice-step"><b>2. Три Issues</b><small>Документация, улучшение и проверка запуска.</small></div><div class="practice-step"><b>3. Два завершения</b><small>Одна проверка закрыта вручную, одна задача закроется после pull request.</small></div></div><p><b>Итог занятия:</b> у репозитория появляется история решений, а не только набор открытых карточек.</p></section>
+<h2 id="s0"><span class="sec">До практики</span>Как выглядит большой список задач</h2>
+<p class="purpose"><b>Зачем посмотреть.</b> В большом проекте Issues помогают отделить сотни открытых работ по состоянию, меткам и вехам. В своём репозитории далее будет тот же интерфейс, но с тремя понятными карточками.</p>
+<figure class="shot"><img src="assets/issues-list.png" alt="Полная страница списка Issues большого публичного репозитория microsoft vscode: поиск, фильтры, список задач и разделы Labels и Milestones" loading="lazy"><figcaption><b>Большой публичный репозиторий.</b> На странице много строк, поэтому команда использует поиск, фильтры, метки и вехи. Не создавайте в таком проекте тренировочные задачи: здесь только читают интерфейс.</figcaption></figure>
+<figure class="shot"><img src="assets/labels.png" alt="Полная страница Labels большого публичного репозитория microsoft vscode: список цветных меток и их описания" loading="lazy"><figcaption><b>Метки в большом проекте.</b> У каждой подписи есть название, цвет и описание. В собственной практике будут использованы <code>documentation</code>, <code>enhancement</code> и <code>question</code>.</figcaption></figure>
+<p>Сначала познакомились с видом большой рабочей очереди. Теперь повторим те же действия в собственном репозитории, где можно создавать и закрывать записи.</p>
+<nav class="contents"><b>Практический маршрут</b><ol><li><a href="#s0">Как выглядит большой список задач</a></li><li><a href="#s1">Подготовить репозиторий и открыть Issues</a></li><li><a href="#s2">Создать две вехи</a></li><li><a href="#s3">Создать задачу о README</a></li><li><a href="#s4">Заполнить метку, исполнителя и веху</a></li><li><a href="#s5">Создать задачу об улучшении страницы</a></li><li><a href="#s6">Создать и закрыть задачу проверки</a></li><li><a href="#s7">Прочитать открытые и закрытые состояния</a></li><li><a href="#s8">Связать Issue с pull request</a></li><li><a href="#s9">Частые ошибки</a></li><li><a href="#s10">Что сдать и проверить</a></li><li><a href="#s11">Справка и источники</a></li></ol></nav>
 
-    <section class="gist">
-      <h2>Суть за две минуты</h2>
-      <div class="issue-flow">
-        <div class="issue-node"><b>Issue — одна единица работы</b><small>В ней записывают не «надо сделать», а наблюдаемую проблему или ожидаемый результат.</small></div>
-        <div class="issue-node"><b>Поля не заменяют описание</b><small>Метка группирует, исполнитель показывает ответственность, веха связывает задачу с целью.</small></div>
-        <div class="issue-node"><b>Закрываем по результату</b><small>Сначала проверяем, что задача выполнена. Потом фиксируем связь с изменением и закрываем Issue.</small></div>
-      </div>
-      <p><b>За пару:</b> сформулируйте задачу, расставьте три поля и объясните, когда её можно закрыть.</p>
-    </section>
+<h2 id="s1"><span class="sec">§1</span>Подготовить репозиторий и открыть Issues</h2>
+<p class="purpose"><b>Цель шага.</b> Работать в собственном проекте, где записи и уведомления не мешают чужой команде.</p>
+<p>Откройте свой небольшой репозиторий. Если нужен материал для задания, скачайте <a href="assets/sait-vizitka-dlya-issues.zip">архив сайта-визитки</a>, распакуйте его, создайте из файлов собственный репозиторий и отправьте его на GitHub. Не создавайте тренировочные Issues в чужом проекте.</p>
+<ol class="steps"><li>Откройте страницу своего репозитория на GitHub.</li><li>В верхней навигации выберите <b>Issues</b>.</li><li>Проверьте список. Если похожая работа уже есть, откройте её вместо создания повтора.</li><li>Оставьте страницу списка открытой: после каждого шага сюда можно вернуться для проверки результата.</li></ol>
+<figure class="shot"><img src="assets/practice-issues-open-closed.png" alt="Полная страница списка Issues репозитория sait-vizitka: одна открытая задача о README, одна задача об улучшении страницы и одна закрытая задача проверки" loading="lazy"><figcaption><b>Контрольная точка списка.</b> На полном кадре видны три задачи: открытые #1 и #2, а также закрытая #3. В вашем репозитории номера будут другими; важны заголовок, состояние и поля каждой строки.</figcaption></figure>
+<p>Список отделяет открытые задачи от закрытых. Запись остаётся доступной после закрытия, поэтому по ней можно восстановить причину работы и результат проверки.</p>
 
-    <nav class="contents"><b>Порядок действий</b><ol>
-      <li><a href="#s1">Что такое Issue и чего он не заменяет</a></li>
-      <li><a href="#s2">Роли вокруг одной задачи</a></li>
-      <li><a href="#s3">Выбрать свой репозиторий</a></li>
-      <li><a href="#s4">Сформулировать задачу и критерий готовности</a></li>
-      <li><a href="#s5">Создать Issue</a></li>
-      <li><a href="#s6">Поставить метки</a></li>
-      <li><a href="#s7">Назначить исполнителя</a></li>
-      <li><a href="#s8">Связать задачу с вехой</a></li>
-      <li><a href="#s9">Вести обсуждение и закрыть Issue</a></li>
-      <li><a href="#s10">Частые ошибки</a></li>
-      <li><a href="#s11">Самопроверка</a></li>
-      <li><a href="#s12">Самостоятельная работа</a></li>
-      <li><a href="#s13">Шпаргалка и источники</a></li>
-    </ol></nav>
+<h2 id="s2"><span class="sec">§2</span>Создать две вехи</h2>
+<p class="purpose"><b>Цель шага.</b> Разделить задачи по двум результатам, чтобы прогресс первой цели не смешивался с работой над второй.</p>
+<p>В левой панели страницы Issues откройте <b>Milestones</b>, затем выберите <b>New milestone</b>. Создайте вехи по очереди. Название вехи описывает итог, к которому относятся задачи.</p>
+<div class="copy-card scheme"><div class="copy-card__head">Веха 1 — вставьте в Title и Description</div><pre>Title: Сайт-визитка: понятная инструкция
 
-    <h2 id="s1"><span class="sec">§1</span>Что такое Issue и чего он не заменяет</h2>
-    <p class="purpose"><b>Зачем этот шаг.</b> Записать цель работы отдельно от переписки и изменений файлов.</p>
-    <p><span class="term">Issue</span> — запись о работе в репозитории GitHub. Её создают для ошибки, предложения, вопроса, исследования или небольшой задачи. У записи есть номер, заголовок, описание, обсуждение и состояние: открыта или закрыта.</p>
-    <p>Ветка хранит линию изменений, коммит — сохранённую редакцию. Issue фиксирует цель работы и признаки её завершения. Задачу создают до изменения кода или вместе с его обсуждением.</p>
-    <figure class="scheme issue-diagram" aria-label="Связь задачи, ветки, коммитов и результата">
-      <div class="issue-flow__row"><div class="issue-node issue-node--accent"><b>Issue #12</b><small>«На телефоне меню не помещается»</small></div><div class="issue-arrow" aria-hidden="true">→</div><div class="issue-node"><b>Ветка</b><small>fix/mobile-menu</small></div></div>
-      <div class="issue-flow__row"><div class="issue-node"><b>Проверяемый результат</b><small>Меню открывается на узком экране</small></div><div class="issue-arrow" aria-hidden="true">←</div><div class="issue-node"><b>Коммиты и запрос на объединение</b><small>Изменение, проверка, обсуждение</small></div></div>
-      <figcaption>Связь Issue с веткой, коммитами и результатом проверки</figcaption>
-    </figure>
-    <p>Слева на схеме записана причина работы. Справа находятся технические изменения. Стрелки показывают, что результат проверяют по критерию из Issue. Запрос на объединение изменений, или pull request, собирает готовую правку для обсуждения.</p>
-    <details class="simple"><summary>По-простому: карточка поручения</summary><p>В мастерской устное «почини дверь» легко забыть. Неизвестно, какую дверь проверять и когда работа закончена. Карточка поручения хранит описание, имя исполнителя и срок общей цели.</p><div class="issue-flow__row"><div class="issue-node">Карточка: «дверь скрипит, устранить скрип»</div><div class="issue-arrow" aria-hidden="true">→</div><div class="issue-node">Issue: проблема, ожидаемый результат и обсуждение</div></div><p><b>Что есть что:</b> карточка поручения — Issue. Мастер — исполнитель. Наклейка «срочно» или «двери» — метка. План ремонта на неделю — веха. GitHub не проверяет качество работы автоматически.</p></details>
-    <p class="step-done"><b>Что получилось.</b>Цель работы отделена от технических изменений. Для записи задачи нужен репозиторий, в котором разрешено работать.</p>
+Description: Задачи, после которых новый человек сможет открыть сайт.</pre></div>
+<div class="copy-card scheme"><div class="copy-card__head">Веха 2 — вставьте в Title и Description</div><pre>Title: Сайт-визитка: первая доработка страницы
 
-    <h2 id="s2"><span class="sec">§2</span>Роли вокруг одной задачи</h2>
-    <p class="purpose"><b>Зачем этот шаг.</b> Понять, какую информацию каждый участник добавляет в одну и ту же запись.</p>
-    <p>Issue проходит через несколько рук. Автор записи сообщает о проблеме или потребности. Исполнитель вносит изменение. Проверяющий сопоставляет результат с критерием готовности. Координатор цели следит, относится ли задача к вехе. Один человек может совмещать эти роли в небольшой работе.</p>
-    <figure class="scheme issue-diagram" aria-label="Роли участников при работе с одной задачей">
-      <div class="issue-roles"><div class="issue-role"><b>Автор Issue</b><small>Описывает наблюдение, шаги и ожидаемый результат.</small></div><div class="issue-role"><b>Исполнитель</b><small>Берёт работу, задаёт вопросы и оставляет ссылку на изменение.</small></div><div class="issue-role"><b>Проверяющий</b><small>Повторяет условия проверки и фиксирует результат.</small></div><div class="issue-role"><b>Координатор цели</b><small>Выбирает веху и следит за её составом.</small></div></div>
-      <figcaption>Четыре роли при работе с одной задачей</figcaption>
-    </figure>
-    <p>Карточки описывают действия участников. Название роли не меняет права доступа GitHub. Автору важно точно описать исходную ситуацию. Исполнитель делает ход работы видимым. Проверяющий подтверждает результат. Координатор не добавляет случайные задачи в общую цель.</p>
-    <p>Начнём с маршрута автора: сначала он открывает список задач в собственном репозитории.</p>
+Description: Небольшие улучшения содержимого и оформления страницы.</pre></div>
+<ol class="steps"><li>Введите текст первой вехи и нажмите <b>Create milestone</b>.</li><li>Вернитесь к списку вех и таким же способом создайте вторую.</li><li>Откройте список вех. В обеих сначала будет нулевой прогресс: задачи ещё не назначены.</li></ol>
+<figure class="shot"><img src="assets/practice-milestones-full.png" alt="Полная страница Milestones репозитория sait-vizitka с двумя открытыми вехами: понятная инструкция и первая доработка страницы" loading="lazy"><figcaption><b>Результат шага.</b> На странице есть две отдельные вехи. У первой позже будут задачи о README и проверке запуска. У второй — задача о тексте страницы.</figcaption></figure>
+<p>Веха объединяет работу вокруг результата. Она не назначает исполнителя и не создаёт зависимость между задачами. Следующий шаг добавит в первую веху конкретную работу с README.</p>
 
-    <h2 id="s3"><span class="sec">§3</span>Выбрать свой репозиторий</h2>
-    <p class="purpose"><b>Зачем этот шаг.</b> Создание Issue оставляет запись, которую увидят люди с доступом к репозиторию.</p>
-    <p>Откройте свой репозиторий на GitHub. Подойдёт репозиторий из тем о публикации или отдельный пустой репозиторий. Записи в чужих проектах создают уведомления для владельцев и добавляют им работу.</p>
-    <p>Публичный и приватный репозитории отличаются кругом читателей. В публичном репозитории Issue увидит любой посетитель. В приватном — только участники с доступом. Эта разница определяет, какие сведения допустимо писать в задаче.</p>
-    <figure class="scheme issue-diagram" aria-label="Видимость Issue в публичном и приватном репозитории">
-      <div class="issue-flow__row"><div class="issue-node"><b>Публичный репозиторий</b><small>Issue читают все посетители</small></div><div class="issue-arrow" aria-hidden="true">↔</div><div class="issue-node"><b>Приватный репозиторий</b><small>Issue читают участники с доступом</small></div></div>
-      <figcaption>Кто видит записи Issues в репозитории</figcaption>
-    </figure>
-    <p>Схема показывает границу видимости записи. Тип репозитория не меняет номер и поля Issue. Он меняет список людей, которые могут прочитать описание и комментарии.</p>
-    <p>В верхней навигации репозитория откройте вкладку <b>Issues</b>. Если вкладки нет, владелец репозитория мог отключить Issues в настройках. Просмотр списка не означает право создавать или менять записи.</p>
-    <p>После нажатия откроется список задач. В нём сначала ищут похожую запись, затем переходят к созданию новой.</p>
-    <figure class="shot"><img src="assets/issues-list.png" alt="Страница Issues публичного репозитория microsoft/vscode: слева разделы Milestones и Labels, в центре список открытых задач, вверху кнопка New issue" loading="lazy"><figcaption><b>Шаг 2.</b> На странице <b>Issues</b> вверху справа находится <b>New issue</b>; ниже — строка поиска и список открытых задач. Слева доступны разделы <b>Milestones</b> и <b>Labels</b>. Перед созданием новой записи проверьте список: похожая задача может уже существовать.</figcaption></figure>
-    <p>На кадре вкладка Issues уже выбрана. Кнопка <b>New issue</b> открывает форму новой задачи в репозитории, где у пользователя есть разрешение на создание. Список ниже помогает проверить, нет ли уже похожей записи.</p>
-    <div class="checklist"><b>Перед началом</b><ul><li>Вы вошли в нужный аккаунт GitHub.</li><li>Открыт собственный репозиторий.</li><li>Вкладка <b>Issues</b> доступна.</li><li>Круг читателей записи понятен: посетители публичного репозитория или участники приватного.</li></ul></div>
-    <p>После выбора репозитория нужно определить, что именно должна описывать задача.</p>
+<h2 id="s3"><span class="sec">§3</span>Создать задачу о README</h2>
+<p class="purpose"><b>Цель шага.</b> Зафиксировать наблюдаемую проблему, ожидаемый результат и способ проверки до изменения файлов.</p>
+<p>Вернитесь в <b>Issues</b> и нажмите <b>New issue</b>. Если GitHub показывает формы, выберите подходящую или откройте пустую задачу. Вставьте заголовок и описание ниже, затем нажмите <b>Submit new issue</b>.</p>
+<figure class="shot"><img src="assets/step-choose-template.png" alt="Полная страница выбора формы новой Issue на GitHub: Bug Report, Feature Request и Open a blank issue" loading="lazy"><figcaption><b>Выбор формы.</b> Набор вариантов определяет владелец репозитория. Для практики откройте форму по смыслу задачи или <b>Open a blank issue</b>, чтобы вставить подготовленный текст.</figcaption></figure>
+<div class="copy-card scheme"><div class="copy-card__head">Title</div><pre>Уточнить запуск сайта в README</pre></div>
+<div class="copy-card scheme"><div class="copy-card__head">Description</div><pre>## Текущая ситуация
+README предлагает клонировать репозиторий, но не содержит ссылку на него.
 
-    <h2 id="s4"><span class="sec">§4</span>Сформулировать задачу и критерий готовности</h2>
-    <p class="purpose"><b>Зачем этот шаг.</b> После чтения Issue другой человек должен суметь понять проблему и проверить результат без личной переписки.</p>
-    <p>Хороший заголовок называет конкретный объект и действие. Сравните: «Сайт сломан» не сообщает, где искать; «На узком экране меню выходит за правую границу» даёт место и наблюдаемый результат.</p>
-    <p>Описание состоит из четырёх частей: что происходит сейчас, как это повторить, что должно быть вместо этого и как проверить исправление. Для идеи вместо шагов воспроизведения укажите ожидаемую пользу и известные ограничения.</p>
-    <figure class="scheme issue-diagram" aria-label="Четыре части описания Issue">
-      <div class="issue-flow"><div class="issue-node"><b>Сейчас</b><small>Последний пункт меню обрезан</small></div><div class="issue-node"><b>Повторение</b><small>Открыть главную страницу при ширине 360 px</small></div><div class="issue-node"><b>Ожидается</b><small>Все пункты доступны; горизонтальной прокрутки нет</small></div><div class="issue-node"><b>Проверка</b><small>Проверить страницу при 360 px и 768 px</small></div></div>
-      <figcaption>Состав описания задачи об ошибке</figcaption>
-    </figure>
-    <p>Карточки задают последовательность проверки. Сначала указан текущий результат. Затем дано действие для его повторения. Последние два пункта фиксируют ожидаемый результат и условия итоговой проверки.</p>
-    <div class="versus"><div><b>Слишком расплывчато</b><p><code>Надо поправить сайт</code></p><p>Неясны страница, причина, ожидаемый результат и границы работы.</p></div><div><b>Можно взять в работу</b><p><code>На ширине 360 px меню выходит за правый край</code></p><p>Есть экран, наблюдение и условие проверки после изменения.</p></div></div>
-    <div class="issue-card" aria-label="Пример содержимого Issue">
-      <div class="issue-card__head"><b>#12 На ширине 360 px меню выходит за правый край</b><span>Open</span></div>
-      <div class="issue-card__body">
-        <p><b>Сейчас:</b> на главной странице последний пункт меню обрезан.</p>
-        <p><b>Как повторить:</b> открыть главную страницу в окне шириной <code>360 px</code>.</p>
-        <p><b>Ожидается:</b> все пункты доступны; страница не прокручивается по горизонтали.</p>
-        <p><b>Проверка:</b> открыть страницу при <code>360 px</code> и <code>768 px</code>; меню видно целиком, обычный вид не сломан.</p>
-      </div>
-    </div>
-    <p>Не включайте в Issue пароли, токены, персональные данные и другие секреты. Даже если потом закрыть запись, она могла быть видна участникам, попасть в уведомления или остаться в копиях.</p>
+## Ожидаемый результат
+В README есть ссылка на репозиторий и действие: после клонирования открыть `index.html`.
 
-    <h2 id="s5"><span class="sec">§5</span>Создать Issue</h2>
-    <p class="purpose"><b>Зачем этот шаг.</b> Зафиксировать задачу под постоянным номером, к которому смогут обращаться обсуждение и будущая правка.</p>
-    <ol class="steps"><li>На вкладке <b>Issues</b> нажмите <b>New issue</b>.</li><li>Если GitHub показал набор форм, выберите форму по смыслу задачи или откройте пустую запись.</li><li>В поле <b>Add a title</b> внесите конкретный заголовок из §4.</li><li>В поле описания внесите наблюдение, шаги, ожидаемый результат и проверку.</li><li>Перечитайте запись с позиции человека, который не видел проблему, и нажмите <b>Submit new issue</b>.</li></ol>
-    <figure class="shot"><img src="assets/practice-issues-list.png" alt="Список Issues репозитория git_github_makarov: справа вверху кнопка New issue, ниже созданная задача с двумя метками" loading="lazy"><figcaption><b>Шаг 3.</b> Это список задач собственного репозитория. Нажмите зелёную кнопку <b>New issue</b> в правом верхнем углу. После отправки новая строка появится в этом списке: у неё видны заголовок, номер, метки и ссылка на веху.</figcaption></figure>
-    <figure class="shot"><img src="assets/step-choose-template.png" alt="Страница выбора формы Issue: Bug Report, Feature Request, Report a security vulnerability и ссылка Open a blank issue" loading="lazy"><figcaption><b>Шаг 4.</b> В некоторых репозиториях GitHub предлагает готовые формы. Выберите форму, если её поля соответствуют задаче. Ссылка <b>Open a blank issue</b> открывает пустую запись; набор вариантов определяет владелец репозитория.</figcaption></figure>
-    <div class="issue-card" aria-label="Содержимое полей новой Issue перед отправкой"><div class="issue-card__head"><b>Add a title: Добавить распаковку архива в инструкцию</b><span>Open</span></div><div class="issue-card__body"><p><b>Текущая ситуация:</b> архив опубликован, но в инструкции нет шага распаковки.</p><p><b>Ожидаемый результат:</b> README объясняет распаковку и открытие <code>index.html</code>.</p><p><b>Проверка:</b> в папке после распаковки есть четыре названных файла.</p></div></div>
-    <p>Карточка показывает содержание двух полей до отправки: заголовок и Markdown-описание. В форме GitHub эти данные вводят в поле <b>Add a title</b> и большой редактор ниже. После <b>Submit new issue</b> сервис присвоит записи номер, например <code>#12</code>. Номер уникален внутри этого репозитория, но не во всём GitHub.</p>
-    <figure class="shot"><img src="assets/practice-issue-result.png" alt="Открытая Issue номер 1 в репозитории git_github_makarov: заголовок, описание, назначенный исполнитель, две метки, веха и события в ленте" loading="lazy"><figcaption><b>Результат шага.</b> После отправки открывается страница Issue #1. Вверху находятся заголовок и номер, ниже — описание. Справа расположены поля <b>Assignees</b>, <b>Labels</b> и <b>Milestone</b>; дальше на этой же странице их можно открыть и изменить.</figcaption></figure>
-    <p class="step-done"><b>Что получилось.</b>Создана открытая задача с понятным критерием готовности. Теперь добавим поле, по которому её смогут найти в общем списке.</p>
+## Проверка
+Открыть README на GitHub, перейти по ссылке и проверить, что инструкция называет `index.html`.</pre></div>
+<figure class="shot"><img src="assets/practice-issue-1-full.png" alt="Полная страница открытой Issue номер 1 в репозитории sait-vizitka: заголовок, описание, исполнитель, метка documentation и веха" loading="lazy"><figcaption><b>Результат после отправки.</b> У Issue есть номер, заголовок и текст. Правая панель показывает дополнительные поля. Номер нужен для ссылки из комментария и pull request.</figcaption></figure>
+<p>Issue описывает цель работы. Ветка и коммиты появятся позже при выполнении этой задачи. Сначала заполните поля, по которым команда найдёт запись и поймёт её место в плане.</p>
 
-    <h2 id="s6"><span class="sec">§6</span>Поставить метки</h2>
-    <p class="purpose"><b>Зачем этот шаг.</b> Список из десятков задач становится понятнее, когда задачи можно отобрать по смыслу.</p>
-    <p><span class="term">Метка</span> (label) — цветная подпись, которую команда задаёт сама. Она описывает тип или признак задачи: ошибку, документацию, улучшение, вопрос или приоритет. Ответственного и цель работы указывают в отдельных полях.</p>
-    <ol class="steps"><li>Откройте созданную Issue.</li><li>В правой панели нажмите поле <b>Labels</b>.</li><li>В списке поставьте отметку у метки, смысл которой совпадает с задачей.</li><li>Закройте список и проверьте, что цветная подпись появилась под <b>Labels</b>.</li><li>Вернитесь в список Issues и используйте метку как фильтр, когда нужно найти задачи одного типа.</li></ol>
-    <figure class="shot"><img src="assets/issue-detail.png" alt="Правая панель открытой Issue: блоки Assignees, Labels, Projects и Milestone" loading="lazy"><figcaption><b>Шаг 5.</b> На странице открытой задачи поля расположены справа. Нажмите строку под <b>Labels</b>, чтобы открыть список доступных меток. На этом же экране позже выбирают исполнителя и веху.</figcaption></figure>
-    <figure class="shot"><img src="assets/labels.png" alt="Страница Labels репозитория microsoft/vscode: слева навигация Issues, по центру список цветных меток с описаниями" loading="lazy"><figcaption><b>Как выбрать смысл.</b> Страница <b>Labels</b> показывает название, цвет и описание каждой метки. Для задачи о дополнении README подойдут <code>documentation</code> и, если это новая возможность, <code>enhancement</code>.</figcaption></figure>
-    <div class="badge-row" aria-label="Пример набора меток"><span class="badge badge--bug">bug</span><span class="badge badge--docs">documentation</span><span class="badge badge--good">good first issue</span><span class="badge">priority: high</span></div>
-    <p>На кадре метки расположены списком. Цвет помогает быстро заметить подпись, но смысл задаёт её название и описание. В собственном проекте названия и цвета выбирает команда.</p>
-    <div class="table-scroll"><table><thead><tr><th>Поле</th><th>Вопрос, на который отвечает</th><th>Пример</th></tr></thead><tbody><tr><td>Метка</td><td>Что это за задача?</td><td><code>bug</code>, <code>documentation</code></td></tr><tr><td>Исполнитель</td><td>Кто берёт ответственность?</td><td>Участник команды</td></tr><tr><td>Веха</td><td>В какую общую цель входит?</td><td>«Первая версия сайта»</td></tr></tbody></table></div>
-    <p>Не приклеивайте метки «на всякий случай». Если задача одновременно помечена как <code>bug</code>, <code>feature</code>, <code>urgent</code> и <code>good first issue</code>, команде трудно понять её настоящую роль. Используйте только те метки, смысл которых вы можете объяснить. После выбора типа задачи укажите человека, который согласился её выполнить.</p>
+<h2 id="s4"><span class="sec">§4</span>Заполнить метку, исполнителя и веху</h2>
+<p class="purpose"><b>Цель шага.</b> Сделать тип задачи, ответственность и общую цель отдельными, проверяемыми полями.</p>
+<ol class="steps"><li>На странице Issue нажмите строку под <b>Labels</b>, выберите <code>documentation</code> и закройте список.</li><li>Под <b>Assignees</b> выберите себя. Не назначайте другого человека без договорённости.</li><li>Под <b>Milestone</b> выберите «Сайт-визитка: понятная инструкция».</li><li>Вернитесь в список Issues. У строки должны быть видны метка и название вехи.</li></ol>
+<div class="check-row"><div><b>Метка</b><code>documentation</code><br>Отвечает на вопрос: какой это тип работы?</div><div><b>Исполнитель и веха</b>Вы сами и «Сайт-визитка: понятная инструкция».<br>Отвечают: кто делает и к какой цели относится?</div></div>
+<p>В полном кадре из предыдущего шага эти поля показаны вместе. Метка описывает тип работы. Исполнитель фиксирует ответственность. Веха указывает общую цель. Теперь создайте вторую, независимую работу для другой цели.</p>
 
-    <h2 id="s7"><span class="sec">§7</span>Назначить исполнителя</h2>
-    <p class="purpose"><b>Зачем этот шаг.</b> Обозначить ответственность и не допустить, чтобы два человека молча делали одну работу.</p>
-    <p><span class="term">Исполнитель</span> (assignee) — участник, который берёт задачу в работу. Назначение не выдаёт доступ к репозиторию и не доказывает, что задача уже сделана. Оно лишь делает договорённость заметной для команды.</p>
-    <ol class="steps"><li>Откройте ту же Issue с метками.</li><li>В правой панели нажмите поле <b>Assignees</b>.</li><li>В поиске списка найдите себя или участника, который подтвердил готовность выполнить работу.</li><li>Поставьте отметку у имени и закройте список.</li><li>Проверьте, что имя появилось под <b>Assignees</b>, а в ленте записано событие назначения.</li></ol>
-    <p>На кадре из предыдущего раздела видно, что поля хранят разные сведения. Assignees содержит исполнителя, Labels — метку, Milestone — связь с вехой. Пустое значение <b>No milestone</b> означает, что эта задача не привязана к вехе.</p>
-    <figure class="scheme issue-diagram" aria-label="Порядок назначения исполнителя задачи">
-      <div class="issue-flow__row"><div class="issue-node"><b>Договориться</b><small>Участник согласен взять работу</small></div><div class="issue-arrow" aria-hidden="true">→</div><div class="issue-node"><b>Назначить</b><small>Выбрать участника в Assignees</small></div></div>
-      <div class="issue-flow__row"><div class="issue-node issue-node--accent"><b>Работа видна команде</b><small>У задачи указан ответственный</small></div><div class="issue-arrow" aria-hidden="true">←</div><div class="issue-node"><b>Обновлять запись</b><small>Оставлять вопросы и результаты проверки</small></div></div>
-      <figcaption>Порядок назначения исполнителя и ведения задачи</figcaption>
-    </figure>
-    <p>Стрелки показывают порядок: сначала появляется договорённость, затем имя в поле. После назначения исполнитель оставляет в Issue вопросы и результаты. Поле не выдаёт доступ к репозиторию и не подтверждает завершение работы.</p>
-    <p>В своей задаче назначьте себя. В команде сначала согласуйте работу с человеком, затем укажите его. Не назначайте человека только потому, что он лучше разбирается в теме.</p>
-    <details class="more"><summary>Почему у Issue может быть несколько исполнителей</summary><p>GitHub позволяет назначить несколько участников. Такой вариант подходит для совместного результата, например изменения кода и документации. В описании или комментарии распределите части работы и итоговую проверку.</p></details>
-    <p>После назначения можно связать задачу с общей целью команды.</p>
+<h2 id="s5"><span class="sec">§5</span>Создать задачу об улучшении страницы</h2>
+<p class="purpose"><b>Цель шага.</b> Увидеть, как две открытые задачи распределяются по разным вехам и типам работы.</p>
+<p>Создайте вторую Issue. Для неё используйте метку <code>enhancement</code>, назначьте себя и выберите вторую веху.</p>
+<div class="copy-card scheme"><div class="copy-card__head">Title и Description второй задачи</div><pre>Title: Добавить описание назначения страницы
 
-    <h2 id="s8"><span class="sec">§8</span>Связать задачу с вехой</h2>
-    <p class="purpose"><b>Зачем этот шаг.</b> Связать отдельную задачу с целью, для которой она нужна.</p>
-    <p><span class="term">Веха</span> (milestone) объединяет Issues и запросы на объединение изменений вокруг одной цели — например, «Первая версия сайта» или «Исправления перед защитой». У вехи можно указать название, описание и срок. Срок показывает ориентир всей цели. У отдельных задач может быть другой порядок работы.</p>
-    <p>Чтобы назначить веху, сначала создайте её на странице <b>Issues</b> в разделе <b>Milestones</b>, если у вас есть соответствующие права. Затем вернитесь к своей задаче, откройте поле <b>Milestone</b> и выберите созданную веху.</p>
-    <figure class="shot"><img src="assets/practice-milestone.png" alt="Страница вехи Сайт-визитка: архив для практики в репозитории git_github_makarov: одна открытая задача с двумя метками" loading="lazy"><figcaption><b>Пример в собственном репозитории.</b> Веха «Сайт-визитка: архив для практики» содержит одну открытую задачу. Нажмите <b>Milestones</b> в левом меню списка Issues, затем имя вехи. На странице видны её название, число задач, полоса готовности и строки связанных Issues.</figcaption></figure>
-    <p>Полоса на кадре строится из связанных открытых и закрытых задач. Она показывает ход выбранной цели. Для своей вехи сначала задайте понятный результат, затем добавляйте относящиеся к нему Issues.</p>
-    <figure class="scheme issue-diagram" aria-label="Веха объединяет задачи, связанные с первой версией сайта">
-      <div class="issue-node issue-node--accent"><b>Веха: Первая версия сайта</b><small>Общий результат: сайт можно показать заказчику</small></div>
-      <div class="issue-flow">
-        <div class="issue-flow__row"><div class="issue-node"><b>#12 Меню на телефоне</b><small>bug · исполнитель назначен</small></div><div class="issue-arrow" aria-hidden="true">↑</div><div class="issue-node"><b>#15 Добавить контакты</b><small>feature · исполнитель назначен</small></div></div>
-        <div class="issue-flow__row"><div class="issue-node"><b>#18 Проверить ссылки</b><small>task · исполнитель назначен</small></div><div class="issue-arrow" aria-hidden="true">↑</div><div class="issue-node issue-node--muted"><b>Не относится к вехе</b><small>#20 Обновить README позже</small></div></div>
-      </div>
-      <figcaption>Задачи, входящие в веху «Первая версия сайта»</figcaption>
-    </figure>
-    <p>Верхняя карточка на схеме обозначает общую цель. Стрелки связывают с ней три задачи. Карточка #20 остаётся вне вехи: её результат не влияет на первую версию сайта. Поле Milestone показывает состав цели, но не создаёт технических зависимостей между задачами.</p>
-    <p>Добавляйте в веху только задачи, которые влияют на выбранную цель. Иначе процент готовности исказит состояние работы. После этого поля задачи заполнены, и остаётся вести обсуждение до результата.</p>
+## Текущая ситуация
+Страница содержит имя и контакты, но не объясняет назначение сайта-визитки.
 
-    <h2 id="s9"><span class="sec">§9</span>Вести обсуждение и закрыть Issue</h2>
-    <p class="purpose"><b>Зачем этот шаг.</b> Оставить понятную историю решения и не закрыть задачу до проверки результата.</p>
-    <p>Комментарии под Issue нужны для уточнений, вариантов решения, результатов проверки и ссылок на связанные изменения. Пишите так, чтобы следующий участник мог восстановить ход работы. Сообщение «готово» не содержит результата проверки. Укажите выполненное действие и его результат.</p>
-    <figure class="shot"><img src="assets/issue-lifecycle.png" alt="Открытый Issue на GitHub: описание, события добавления метки и самостоятельного назначения исполнителя, а также правая панель с полями задачи" loading="lazy"><figcaption><b>Лента задачи.</b> В ленте Issue видны его описание и события: добавление метки, назначение исполнителя, ссылки и комментарии. Правая панель хранит текущие поля задачи. Эта история помогает проверяющему восстановить ход работы перед закрытием.</figcaption></figure>
-    <p>Проверяющий читает описание в верхней части, затем события и комментарии в ленте. После этого он повторяет условия из раздела «Проверка» и оставляет результат в комментарии.</p>
-    <figure class="scheme issue-diagram" aria-label="Порядок работы с Issue от создания до закрытия">
-      <div class="issue-timeline"><div><b>Создана</b>Описание фиксирует проблему и критерий готовности.</div><div><b>Взята в работу</b>Исполнитель добавляет короткий план или вопрос.</div><div><b>Есть изменение</b>В комментарии появляется ссылка на ветку или запрос на объединение.</div><div><b>Проверена</b>Указаны экраны или условия проверки результата.</div><div><b>Закрыта</b>Результат соответствует описанию; при необходимости указан способ отката или продолжения.</div></div>
-      <figcaption>Последовательность работы с одной задачей</figcaption>
-    </figure>
-    <p>Диаграмма начинается с описания и заканчивается проверкой результата. Ссылка на ветку или запрос на объединение связывает обсуждение с изменением. Состояние closed ставят после того, как выполнен критерий из описания.</p>
-    <p>Issue можно закрыть кнопкой <b>Close issue</b>. Текст и обсуждение сохраняются, а запись получает состояние closed. Если работа снова нужна, Issue можно открыть с пояснением причины.</p>
-    <p>Запрос на объединение изменений можно связать с Issue фразой в описании, например <code>Fixes #12</code>. После слияния GitHub может закрыть указанную задачу, когда выполнены условия связи. Перед слиянием проверьте номер Issue и критерий готовности.</p>
-    <details class="simple"><summary>По-простому: задача после закрытия</summary><p>Закрытую карточку кладут в папку «сделано». По ней видно, почему взялись за работу и как проверяли результат. Если дверь снова скрипит, карточку возвращают в работу или создают новую запись для другой причины.</p><p><b>Что есть что:</b> папка «сделано» — список закрытых Issues. Галочка — состояние closed. Запись о проверке — комментарий. Ссылка на выполненную работу — связь с запросом на объединение или коммитом.</p></details>
-    <p>Закрытые задачи остаются в истории репозитория. Перед итоговой проверкой разберём ошибки, из-за которых записи теряют смысл.</p>
+## Ожидаемый результат
+Под заголовком есть короткое описание назначения страницы.
 
-    <h2 id="s10"><span class="sec">§10</span>Частые ошибки</h2>
-    <div class="table-scroll"><table><thead><tr><th>Ошибка</th><th>Почему это проблема</th><th>Что сделать</th></tr></thead><tbody>
-      <tr><td>«Сделать красиво»</td><td>Нельзя понять объём и проверить результат</td><td>Назвать объект, наблюдение и критерий готовности</td></tr>
-      <tr><td>Создать тренировочную задачу в чужом проекте</td><td>Владельцы получат лишнее уведомление и будут тратить время</td><td>Использовать собственный репозиторий</td></tr>
-      <tr><td>Назначить человека без согласования</td><td>Поле создаёт ложное ожидание ответственности</td><td>Сначала договориться, затем выбрать исполнителя</td></tr>
-      <tr><td>Считать метку приоритетом, ответственностью и сроком сразу</td><td>Одно поле не заменяет остальные договорённости</td><td>Разделить смысл метки, исполнителя и вехи</td></tr>
-      <tr><td>Добавить задачу в случайную веху</td><td>Прогресс цели становится недостоверным</td><td>Связывать только с той целью, на которую задача влияет</td></tr>
-      <tr><td>Закрыть задачу после коммита</td><td>Коммит не доказывает, что результат работает</td><td>Проверить критерий из описания и оставить заметку</td></tr>
-      <tr><td>Написать токен или личные данные</td><td>Запись может быть видна другим и попасть в уведомления</td><td>Не публиковать секреты; при утечке сразу отозвать секрет по правилам сервиса</td></tr>
-    </tbody></table></div>
+## Проверка
+Открыть `index.html` в браузере и проверить, что описание видно под заголовком.</pre></div>
+<ol class="steps"><li>Нажмите <b>New issue</b> и вставьте текст.</li><li>После отправки выберите <code>enhancement</code> в Labels.</li><li>Назначьте себя в Assignees.</li><li>Выберите «Сайт-визитка: первая доработка страницы» в Milestone.</li></ol>
+<p>Эта задача остаётся открытой. Она показывает состояние работы, которое ещё не прошло проверку. Следующая Issue будет нужна только для проверки запуска и пройдёт до закрытия.</p>
 
-    <h2 id="s11"><span class="sec">§11</span>Проверьте себя</h2>
-    <ol><li>Чем Issue отличается от ветки и коммита?</li><li>Какие четыре части помогут другому человеку проверить задачу об ошибке?</li><li>Какой вопрос отвечает метка? Какой — исполнитель? Какой — веха?</li><li>Почему нельзя назначать человека исполнителем без его согласия?</li><li>Почему после коммита не всегда можно сразу закрыть Issue?</li><li>Что произойдёт с текстом и комментариями после нажатия Close issue?</li></ol>
-    <details class="more"><summary>Ответы</summary><ol><li>Issue описывает цель и обсуждение работы. Ветка — линия разработки, коммит — сохранённое состояние файлов.</li><li>Текущее наблюдение, шаги воспроизведения, ожидаемый результат и способ проверки.</li><li>Метка — тип или признак задачи; исполнитель — кто взял ответственность; веха — к какой общей цели относится работа.</li><li>Назначение создаёт ожидание, что человек сделает работу. Без договорённости это может быть неверно.</li><li>Коммит фиксирует изменения, но критерий готовности ещё нужно проверить. Изменение может быть неполным или сломать другой случай.</li><li>Issue перейдёт в состояние closed, но его история, номер, текст и комментарии останутся доступными в репозитории.</li></ol></details>
+<h2 id="s6"><span class="sec">§6</span>Создать и закрыть задачу проверки</h2>
+<p class="purpose"><b>Цель шага.</b> Провести короткую проверку до состояния closed и оставить понятную запись о результате.</p>
+<div class="copy-card scheme"><div class="copy-card__head">Title и Description третьей задачи</div><pre>Title: Проверить открытие страницы после клонирования
 
-    <h2 id="s12"><span class="sec">§12</span>Самостоятельная работа: задача про архив</h2>
-    <p>Пройдите весь маршрут в собственном репозитории. Для примера используйте <a href="assets/sait-vizitka-dlya-issues.zip">архив сайта-визитки</a>: в нём только <code>index.html</code>, <code>styles.css</code>, <code>kontakty.html</code> и <code>README.md</code>. Не создавайте Issues в чужих проектах и не публикуйте пароли, токены или личные данные.</p>
-    <figure class="shot"><img src="assets/repository-archive.png" alt="Папка assets в репозитории git_github_makarov на GitHub: среди файлов виден sait-vizitka-dlya-issues.zip" loading="lazy"><figcaption><b>Исходный материал.</b> В папке <code>temy/25-issues-metki-ispolniteli-vehi/assets</code> опубликован <code>sait-vizitka-dlya-issues.zip</code>. По имени файла в списке можно проверить, что в репозитории лежит именно тот архив, на который будет ссылаться задача.</figcaption></figure>
-    <ol class="steps"><li>Скачайте архив по ссылке выше и распакуйте его в отдельную папку. Откройте <code>README.md</code> и <code>index.html</code>.</li><li>Найдите понятную работу. Для этого примера подойдёт отсутствие в README шага распаковки: человек видит ZIP, но не знает, как получить сайт.</li><li>В своём репозитории откройте <b>Issues</b> → <b>New issue</b>. Внесите заголовок: <code>Добавить распаковку архива в инструкцию сайта-визитки</code>.</li><li>В описании создайте три подзаголовка: «Текущая ситуация», «Ожидаемый результат», «Проверка». Укажите, что после распаковки должны быть видны четыре файла из первого абзаца этого раздела.</li><li>Нажмите <b>Submit new issue</b> и скопируйте номер созданной задачи.</li><li>В правой панели выберите <code>documentation</code>. Если у задачи есть отдельное улучшение инструкции, добавьте <code>enhancement</code>. Объясните в комментарии или записке, зачем выбрали каждую метку.</li><li>Откройте <b>Assignees</b> и назначьте себя. Убедитесь, что имя появилось в правой панели и в ленте есть событие назначения.</li><li>Создайте веху «Сайт-визитка: архив для практики» и назначьте её Issue. В комментарии запишите план: дополнить README, распаковать архив снова и проверить состав папки.</li></ol>
-    <div class="issue-card" aria-label="Образец содержания самостоятельной работы"><div class="issue-card__head"><b>Добавить распаковку архива в инструкцию сайта-визитки</b><span>Open</span></div><div class="issue-card__body"><p><b>Текущая ситуация:</b> архив опубликован, но README не объясняет распаковку.</p><p><b>Ожидаемый результат:</b> README содержит шаг распаковки и открытия <code>index.html</code>.</p><p><b>Проверка:</b> после распаковки в папке находятся <code>index.html</code>, <code>styles.css</code>, <code>kontakty.html</code> и <code>README.md</code>.</p></div></div>
-    <p>Карточка выше — текст, который должен оказаться в вашей Issue. Поля справа дополнят его: метки объяснят тип работы, исполнитель покажет договорённость, а веха свяжет задачу с общей целью. Не закрывайте Issue до изменения README и проверки результата.</p>
-    <p><b>Результат:</b> ссылка на созданный Issue и короткая записка. Приложите скриншот, на котором видны номер, две метки при их выборе, исполнитель и веха. Объясните выбор меток и назовите признак, по которому закроете задачу. В приватном репозитории вместо ссылки приложите преподавателю скриншот без личных данных и секретов.</p>
+## Проверка
+После `git clone` открыть `index.html` в браузере.
 
-    <h2 id="s13"><span class="sec">§13</span>Шпаргалка</h2>
-    <ul><li><b>Issue:</b> одна задача, идея или проблема с номером, описанием и историей обсуждения.</li><li><b>Перед созданием:</b> выбрать собственный репозиторий и не публиковать секреты.</li><li><b>Описание:</b> сейчас → как повторить → ожидается → как проверить.</li><li><b>Метка:</b> тип или признак задачи.</li><li><b>Исполнитель:</b> тот, кто согласился взять ответственность.</li><li><b>Веха:</b> общая цель, для которой нужна задача.</li><li><b>Закрытие:</b> только после проверки критерия готовности; история Issue сохраняется.</li><li><b>Связь с изменением:</b> указывайте номер Issue в запросе на объединение; автоматическое закрытие требует проверки результата.</li></ul>
-    <details class="more"><summary>Источники и границы проверки</summary><div class="sources"><b>Откуда взяты факты</b><ol>
-      <li>GitHub Docs: <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues">About issues</a> — назначение Issues, номера, описание и обсуждение.</li>
-      <li>GitHub Docs: <a href="https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels">Managing labels</a> и <a href="https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones">About milestones</a> — метки и вехи.</li>
-      <li>GitHub Docs: <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users">Assigning issues</a> — назначение участников.</li>
-      <li>GitHub Docs: <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">Linking a pull request to an issue</a> — связь Issue и pull request, ключевые слова закрытия.</li>
-      <li>GitHub Docs: <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue">Creating an issue</a> — переход к Issues, выбор формы и создание задачи.</li>
-    </ol><p>Доступные кнопки, права и список участников зависят от видимости репозитория, роли пользователя и настроек владельца. В собственном репозитории список и доступные действия могут отличаться.</p></div></details>
-    <div class="pager"><a href="../../index.html">← К содержанию справочника</a></div>
-    <div class="colophon"><span>Глава 5.1 · Issues: задачи, метки, исполнители и вехи</span><span class="author-line">Автор: Макаров Максим Николаевич</span></div>
-  </main>
-</div></div>
-<script src="../../book.js"></script>
-</body>
-</html>
+## Ожидаемый результат
+Страница открывается, имя и контакты видны.</pre></div>
+<ol class="steps"><li>Создайте Issue с этим текстом.</li><li>Укажите метку <code>question</code>, себя как исполнителя и первую веху.</li><li>Склонируйте репозиторий в отдельную папку и откройте <code>index.html</code>.</li><li>Если результат соответствует описанию, оставьте комментарий с результатом проверки.</li><li>Нажмите <b>Close issue</b>.</li></ol>
+<div class="copy-card scheme"><div class="copy-card__head">Комментарий перед закрытием</div><pre>Проверка выполнена: после клонирования `index.html` открывается в браузере, имя и контакты видны.</pre></div>
+<figure class="shot"><img src="assets/practice-issues-after-close.png" alt="Полная страница списка Issues после закрытия задач проверки и README: закрытые задачи номер 1 и 3, открытая задача номер 2" loading="lazy"><figcaption><b>Результат шага.</b> В списке видны две закрытые задачи и одна открытая. Закрытая запись не исчезает: её можно открыть и прочитать комментарий о проверке.</figcaption></figure>
+<p>Кнопку закрытия нажимают после условия из описания. Состояние closed не означает, что файл автоматически изменён: оно фиксирует завершение конкретной задачи.</p>
+
+<h2 id="s7"><span class="sec">§7</span>Прочитать открытые и закрытые состояния</h2>
+<p class="purpose"><b>Цель шага.</b> Научиться по списку и вехе различать будущую работу, завершённую проверку и завершённую цель.</p>
+<p>Откройте закрытую Issue о README. В ленте должны быть видны исходное описание, комментарий о проверке и событие закрытия. Затем вернитесь в <b>Milestones</b>.</p>
+<figure class="shot"><img src="assets/practice-issue-1-closed.png" alt="Полная страница закрытой Issue номер 1: описание, комментарий о проверке и событие закрытия" loading="lazy"><figcaption><b>Закрытая Issue.</b> История сохраняет условия, связь с pull request, комментарий о проверке и состояние closed. По этой странице можно понять, почему задача завершена.</figcaption></figure>
+<figure class="shot"><img src="assets/practice-milestones-after-close.png" alt="Полная страница вех после закрытия задач: веха понятной инструкции завершена, веха доработки страницы содержит открытую задачу" loading="lazy"><figcaption><b>Прогресс двух целей.</b> Первая веха завершена: обе её задачи закрыты. Во второй остаётся открытая задача, поэтому она не готова. Такой результат виден без чтения каждой Issue.</figcaption></figure>
+<p>Состояние вехи складывается из связанных задач. Задача #2 намеренно остаётся открытой: у неё есть описание, но нет проверенного изменения. Для задачи #1 изменение сделано через pull request.</p>
+
+<h2 id="s8"><span class="sec">§8</span>Связать Issue с pull request</h2>
+<p class="purpose"><b>Цель шага.</b> Передать техническое изменение в отдельный маршрут проверки и сохранить связь с причиной работы.</p>
+<p>Для Issue о README создайте ветку и pull request по практической главе 5.2. В описание PR добавьте строку <code>Fixes #НОМЕР</code>, подставив номер вашей Issue. После слияния GitHub обычно закрывает связанную задачу. Если задача осталась открытой, проверьте номер, факт слияния и результат; затем закройте её вручную с комментарием о проверке.</p>
+<figure class="scheme timeline" aria-label="Путь Issue от создания до закрытия"><div><b>Открыта</b>У задачи есть описание, метка, исполнитель и веха.</div><div><b>Есть ветка и PR</b>В описании pull request есть <code>Fixes #1</code>.</div><div><b>Изменение слито</b>README меняется в ветке main после review.</div><div><b>Проверена и закрыта</b>В ленте есть результат проверки и состояние closed.</div><figcaption>Путь задачи о README до закрытия</figcaption></figure>
+<p>Issue хранит цель и историю решения. Pull request хранит ветку, diff и ревью. Следующая практика проводит этот маршрут на одной короткой правке.</p>
+
+<h2 id="s9"><span class="sec">§9</span>Частые ошибки</h2>
+<div class="table-scroll"><table><thead><tr><th>Ошибка</th><th>Проверка перед действием</th><th>Исправление</th></tr></thead><tbody><tr><td>Тренировочная задача создана в чужом проекте</td><td>Открыт ли собственный репозиторий?</td><td>Создать Issue в своём репозитории</td></tr><tr><td>Метка выбрана «на всякий случай»</td><td>Можно ли объяснить тип работы?</td><td>Оставить только подходящие метки</td></tr><tr><td>Исполнитель назначен без согласования</td><td>Человек подтвердил работу?</td><td>Сначала договориться, затем назначить</td></tr><tr><td>Задача закрыта сразу после коммита</td><td>Пройден ли критерий из описания?</td><td>Проверить результат и написать комментарий</td></tr><tr><td>Веха содержит несвязанные задачи</td><td>Влияет ли задача на результат вехи?</td><td>Выбрать другую веху или оставить поле пустым</td></tr></tbody></table></div>
+
+<h2 id="s10"><span class="sec">§10</span>Что сдать и проверить</h2>
+<ul><li>Ссылку на список Issues, где видны две закрытые и одна открытая задача.</li><li>Ссылки на две вехи: у одной все задачи закрыты, у второй есть открытая задача.</li><li>Ссылку на закрытую Issue с комментарием о проверке.</li><li>Короткую записку: почему у первой задачи метка <code>documentation</code>, у второй — <code>enhancement</code>; почему третью можно было закрыть.</li></ul>
+<details class="more"><summary>Короткая справка</summary><p><b>Issue</b> — запись о работе с номером, описанием и лентой. <b>Метка</b> описывает тип или признак. <b>Исполнитель</b> показывает договорённость об ответственности. <b>Веха</b> объединяет задачи вокруг результата. Закрытая Issue сохраняет текст и историю.</p></details>
+
+<h2 id="s11"><span class="sec">§11</span>Источники</h2>
+<div class="sources"><ol><li>GitHub Docs: <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues">About issues</a>.</li><li>GitHub Docs: <a href="https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels">Managing labels</a> и <a href="https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones">About milestones</a>.</li><li>GitHub Docs: <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users">Assigning issues</a>.</li><li>GitHub Docs: <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">Linking a pull request to an issue</a>.</li></ol><p>Кнопки и права зависят от роли пользователя и настроек репозитория. Не публикуйте в Issues пароли, токены и личные данные.</p></div>
+<div class="pager"><a href="../../index.html">← К содержанию справочника</a></div><div class="colophon"><span>Практика 5.1 · Issues: задачи, метки, исполнители и вехи</span><span class="author-line">Автор: Макаров Максим Николаевич</span></div>
+</main></div></div><script src="../../book.js"></script></body></html>
