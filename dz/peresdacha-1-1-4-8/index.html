@@ -17,7 +17,7 @@
 <p class="lead">Одна работа проверяет путь от первого локального коммита до чтения изменений на GitHub. Вы создадите историю сайта, разберёте ветки и конфликт, опубликуете свой репозиторий и подтвердите результат снимками экрана.</p>
 <div class="passport"><div><b>Темы</b>1.1–1.3 · 2.1–2.6 · 3.1–3.7 · 4.1–4.8</div><div><b>Стартовые файлы</b>Папка <code>start-project</code> рядом с этим заданием</div><div><b>Что нужно</b>Git, VS Code, браузер и свой аккаунт GitHub</div><div><b>Что сдаётся</b>Публичная ссылка, отчёт по шаблону и история коммитов</div><div><b>Оценка</b>До 5 баллов; работа выполняется индивидуально</div><div><b>Время</b>Около 3–4 часов</div></div>
 <div class="box stop"><b>Граница безопасности</b><p>Работайте только в новом репозитории своего аккаунта. Не загружайте токены, SSH-ключи, пароли, файлы <code>.env</code>, личные документы или чужие снимки экрана. Токен никогда не вставляется в код, README, отчёт или снимок. При запросе входа используйте только браузерный экран GitHub.</p></div>
-<div class="box info"><b>Что подготовить до начала</b><p>Скопируйте папку <code>start-project</code> в новое место на своём компьютере, например <code>peresdacha-git-ivanov</code>. Не работайте внутри папки курса, чужого репозитория и синхронизируемой папки. Откройте копию в VS Code. Файл <code>shablon-otcheta.md</code> можно открыть в Word или скопировать в новый документ.</p></div>
+<div class="box info"><b>Что подготовить до начала</b><p>Создайте на компьютере новую папку <code>peresdacha-git-ivanov</code>, заменив фамилию своей. Не работайте внутри папки курса, чужого репозитория и синхронизируемой папки. Исходные файлы вы создадите сами по структуре и текстам из первого раздела. Папка <code>start-project</code> нужна только преподавателю для проверки исходного состояния. Файл <code>shablon-otcheta.md</code> можно открыть в Word или скопировать в новый документ.</p></div>
 <h3>Как делать снимки</h3><ul><li>Снимайте целое окно VS Code или браузера: должны читаться имя репозитория, ветка и результат действия.</li><li>Под каждым снимком в отчёте поставьте подпись из оранжевой рамки.</li><li>Windows: <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>. macOS: <kbd>Cmd</kbd> + <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>, затем пробел и щелчок по окну.</li><li>Короткие хеши коммитов будут вашими. Их не нужно подгонять под образцы.</li></ul>
 
 <h2><span class="num">1</span>Начать локальную историю</h2>
@@ -29,8 +29,72 @@ git config --global user.name
 git config --global user.email</pre></figure>
 <p>Если имя или почта не заданы, настройте их с помощью преподавателя или по теме 1.3. Не подставляйте вымышленное имя: оно станет автором коммитов.</p>
 <div class="shot"><span class="n">Снимок 1</span><div><p>Терминал с версией Git, вашим именем автора и почтой, у которой при необходимости закрыта часть после символа <code>@</code>.</p><p class="cap">Подпись: «Рисунок 1 — Git настроен для автора коммитов»</p></div></div>
-<h3>Шаг 2. Инициализировать и сделать два осмысленных коммита</h3>
-<ol class="steps"><li>В панели Source Control нажмите <b>Initialize Repository</b>. Внизу слева должна появиться ветка <code>main</code>. Если создана <code>master</code>, переименуйте её через палитру: <code>Git: Rename Branch</code> → <code>main</code>.</li><li>Отберите плюсом все стартовые файлы и сделайте первый коммит: <code>Создал сайт Северный маршрут</code>.</li><li>В <code>index.html</code> после строки о времени в пути добавьте строку <code>&lt;li&gt;Сезон: май — октябрь&lt;/li&gt;</code>. Отберите только этот файл и сделайте второй коммит: <code>Добавил сезон маршрута</code>.</li></ol>
+<h3>Шаг 2. Создать исходную структуру и первый коммит</h3>
+<p>В созданной папке сначала соберите исходные файлы. В проводнике VS Code создайте структуру в точности по образцу. Папка <code>assets</code> пока остаётся пустой: изображение появится после публикации на GitHub.</p>
+<figure class="code"><figcaption><b>структура папки</b><span>до первого коммита</span></figcaption><pre>peresdacha-git-фамилия/
+├── index.html
+├── styles.css
+├── README.md
+├── assets/          ← пустая папка, Git её пока не запишет
+└── notes/
+    └── route.md</pre></figure>
+<div class="pair"><figure class="code"><figcaption><b>index.html</b><span>вставьте целиком</span></figcaption><pre>&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Северный маршрут&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="page"&gt;
+    &lt;p class="eyebrow"&gt;Маршруты выходного дня&lt;/p&gt;
+    &lt;h1&gt;Северный маршрут&lt;/h1&gt;
+    &lt;p class="lead"&gt;Короткая прогулка по лесной тропе до смотровой площадки.&lt;/p&gt;
+    &lt;section&gt;
+      &lt;h2&gt;О маршруте&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Длина: 6 км&lt;/li&gt;
+        &lt;li&gt;Время в пути: около 2 часов&lt;/li&gt;
+        &lt;li&gt;Старт: у входа в лесопарк&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></figure><figure class="code"><figcaption><b>notes/route.md</b><span>вставьте целиком</span></figcaption><pre># Карточка маршрута
+
+## Северный маршрут
+
+- Длина: 6 км
+- Покрытие: лесная тропа
+- Сложность: начальный уровень
+
+Возьмите воду, заряженный телефон и одежду по погоде.</pre></figure></div>
+<div class="pair"><figure class="code"><figcaption><b>styles.css</b><span>вставьте целиком</span></figcaption><pre>:root {
+  font-family: Arial, sans-serif;
+  color: #18322a;
+  background: #eef4ed;
+}
+
+body { margin: 0; }
+
+.page {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 32px;
+  background: #ffffff;
+}
+
+.eyebrow { color: #4b7554; }
+.lead { font-size: 18px; }</pre></figure><figure class="code"><figcaption><b>README.md</b><span>вставьте целиком</span></figcaption><pre># Северный маршрут
+
+Небольшой сайт о пешеходных маршрутах рядом с городом.
+
+## Страницы
+
+- `index.html` — главная страница;
+- `notes/route.md` — карточка маршрута;
+- `styles.css` — оформление.</pre></figure></div>
+<ol class="steps"><li>В панели Source Control нажмите <b>Initialize Repository</b>. Внизу слева должна появиться ветка <code>main</code>. Если создана <code>master</code>, переименуйте её через палитру: <code>Git: Rename Branch</code> → <code>main</code>.</li><li>Отберите плюсом все четыре созданных файла и сделайте первый коммит: <code>Создал сайт Северный маршрут</code>.</li><li>В <code>index.html</code> после строки о времени в пути добавьте строку <code>&lt;li&gt;Сезон: май — октябрь&lt;/li&gt;</code>. Отберите только этот файл и сделайте второй коммит: <code>Добавил сезон маршрута</code>.</li></ol>
 <figure class="code"><figcaption><b>терминал</b><span>проверка истории</span></figcaption><pre>git log --oneline --decorate -3
 git status -sb</pre></figure>
 <div class="shot"><span class="n">Снимок 2</span><div><p>Граф или терминал: два верхних коммита с сообщениями о создании сайта и сезоне; рабочая папка чистая.</p><p class="cap">Подпись: «Рисунок 2 — Первый коммит стартового проекта»</p></div></div>
