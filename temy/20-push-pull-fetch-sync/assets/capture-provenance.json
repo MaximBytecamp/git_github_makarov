@@ -235,6 +235,19 @@
       "capture": "Playwright, isolated gh47 VS Code or isolated browser"
     },
     {
+      "file": "07-before-pull-graph.png",
+      "original": "github-07-before-pull-focus.png",
+      "original_sha256": "44d5dfe0e1f37bd671ecd68e6f7dbe5ddad06ed53b57c078c0b2133c5f0fe48d",
+      "crop": [
+        0,
+        900,
+        1140,
+        1692
+      ],
+      "transformation": "Native-resolution rectangular crop only; no resizing or interface alteration",
+      "capture": "Playwright, isolated gh47 VS Code or isolated browser"
+    },
+    {
       "file": "github-09-before-sync-focus.png",
       "original": "09-before-sync.png",
       "original_sha256": "b5aa029a9fe9f19cc64f15a49ff621588d6eed62f89db45ca70339d988b6c108",
