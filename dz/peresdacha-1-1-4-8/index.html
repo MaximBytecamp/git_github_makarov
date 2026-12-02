@@ -3,39 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Пересдача 1.1–4.8 · Git и GitHub</title>
+<title>Зачёт 1.1–4.8 · Git и GitHub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1b1a19;--soft:#4a4644;--faint:#918a85;--fire:#f05133;--deep:#c8380f;--pale:#fbe0d8;--steel:#2c5d8f;--steel-pale:#dde7f1;--moss:#2f7d4f;--paper:#f4f1ec;--rule:rgba(27,26,25,.16);--body:Inter,system-ui,sans-serif;--display:Literata,Georgia,serif;--mono:"Roboto Mono",Consolas,monospace}
-@page{size:A4;margin:16mm 16mm 18mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:10.5pt/1.5 var(--body)}.sheet{max-width:178mm;margin:0 auto}h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0}h1{font-size:23pt;margin:4mm 0 3mm}h2{font-size:15pt;margin:8mm 0 2mm;padding-top:3mm;border-top:2px solid var(--ink);break-after:avoid}h2 .num{color:var(--fire);margin-right:2mm}h3{font-size:11.5pt;margin:5mm 0 1.5mm;break-after:avoid}p{margin:0 0 2.2mm}ul,ol{margin:0 0 2.5mm;padding-left:6mm}li{margin-bottom:1mm}code,kbd,.mono{font-family:var(--mono);font-size:.88em}code{background:var(--paper);padding:.5px 4px;border-radius:3px}kbd{border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 4px;background:#fff;white-space:nowrap}a{color:var(--steel)}.top{display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--soft);border-bottom:3px solid var(--fire);padding-bottom:2mm}.top b{color:var(--ink);letter-spacing:.02em}.lead{font-size:11pt;color:var(--soft);margin-bottom:3mm}.passport{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin:0 0 4mm}.passport div{padding:2mm 3mm;border-bottom:1px solid var(--rule)}.passport div:nth-child(odd){border-right:1px solid var(--rule)}.passport div:nth-last-child(-n+2){border-bottom:0}.passport b{display:block;font-size:7.5pt;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:600}.box{border-radius:4px;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}.box>b:first-child{display:block;margin-bottom:1mm}.box p:last-child,.box ul:last-child{margin-bottom:0}.stop{background:var(--pale);border-left:4px solid var(--deep)}.info{background:var(--steel-pale);border-left:4px solid var(--steel)}.note{background:var(--paper);border-left:4px solid var(--faint)}.shot{display:flex;gap:3mm;align-items:flex-start;border:1.5px dashed var(--fire);border-radius:4px;padding:2.5mm 3.5mm;margin:3mm 0;break-inside:avoid}.shot .n{flex:none;background:var(--fire);color:#fff;font-weight:700;border-radius:3px;padding:.5mm 2mm;font-size:9pt;white-space:nowrap}.shot p{margin:0}.shot .cap{font-size:9pt;color:var(--soft);margin-top:1mm}figure.code{margin:2mm 0 3mm;border:1px solid var(--rule);border-radius:4px;overflow:hidden;break-inside:avoid}figure.code figcaption{display:flex;justify-content:space-between;font:8pt var(--mono);background:var(--paper);padding:1mm 3mm;color:var(--soft);border-bottom:1px solid var(--rule)}figure.code figcaption b{color:var(--ink);font-weight:500}figure.code pre{margin:0;padding:2mm 3mm;font:8.5pt/1.45 var(--mono);white-space:pre-wrap;background:#fff}pre mark{background:#ddf0e3;color:var(--moss);font-weight:500}.pair{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.pair figure.code{margin:2mm 0 3mm}.steps{counter-reset:s;list-style:none;padding-left:0}.steps>li{counter-increment:s;position:relative;padding-left:8mm;margin-bottom:2mm}.steps>li::before{content:counter(s);position:absolute;left:0;top:.3mm;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 8pt/5.5mm var(--mono);text-align:center}table{width:100%;border-collapse:collapse;margin:2mm 0 3mm;font-size:9.5pt;break-inside:avoid}th,td{text-align:left;vertical-align:top;padding:1.5mm 2mm;border-bottom:1px solid var(--rule)}th{font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);border-bottom:1.5px solid var(--ink)}.grade td:first-child{font-family:var(--display);font-weight:700;font-size:13pt;width:12mm;color:var(--deep)}.page-break{break-before:page}.foot{margin-top:8mm;padding-top:2mm;border-top:1px solid var(--rule);font-size:8.5pt;color:var(--faint);display:flex;justify-content:space-between}@media screen and (max-width:650px){.top,.passport,.pair{display:block}.top span:last-child{display:block;margin-top:2mm}.passport div:nth-child(odd){border-right:0}.passport div:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}.passport div:last-child{border-bottom:0}}
+:root{--ink:#1b1a19;--soft:#4a4644;--faint:#918a85;--fire:#f05133;--deep:#c8380f;--pale:#fbe0d8;--steel:#2c5d8f;--steel-pale:#dde7f1;--paper:#f4f1ec;--rule:rgba(27,26,25,.16);--body:Inter,system-ui,sans-serif;--display:Literata,Georgia,serif;--mono:"Roboto Mono",Consolas,monospace}@page{size:A4;margin:16mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:10.5pt/1.5 var(--body)}.sheet{max-width:178mm;margin:0 auto}h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0}h1{font-size:23pt;margin:4mm 0 3mm}h2{font-size:15pt;margin:8mm 0 2mm;padding-top:3mm;border-top:2px solid var(--ink);break-after:avoid}h2 .num{color:var(--fire);margin-right:2mm}h3{font-size:11.5pt;margin:5mm 0 1.5mm;break-after:avoid}p{margin:0 0 2.2mm}ul,ol{margin:0 0 2.5mm;padding-left:6mm}li{margin-bottom:1mm}code,kbd,.mono{font-family:var(--mono);font-size:.88em}code{background:var(--paper);padding:.5px 4px;border-radius:3px}kbd{border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 4px;background:#fff;white-space:nowrap}a{color:var(--steel)}.top{display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--soft);border-bottom:3px solid var(--fire);padding-bottom:2mm}.top b{color:var(--ink)}.lead{font-size:11pt;color:var(--soft);margin-bottom:3mm}.passport{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin:0 0 4mm}.passport div{padding:2mm 3mm;border-bottom:1px solid var(--rule)}.passport div:nth-child(odd){border-right:1px solid var(--rule)}.passport div:nth-last-child(-n+2){border-bottom:0}.passport b{display:block;font-size:7.5pt;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}.box{border-radius:4px;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}.box>b:first-child{display:block;margin-bottom:1mm}.stop{background:var(--pale);border-left:4px solid var(--deep)}.info{background:var(--steel-pale);border-left:4px solid var(--steel)}.shot{display:flex;gap:3mm;align-items:flex-start;border:1.5px dashed var(--fire);border-radius:4px;padding:2.5mm 3.5mm;margin:3mm 0;break-inside:avoid}.shot .n{flex:none;background:var(--fire);color:#fff;font-weight:700;border-radius:3px;padding:.5mm 2mm;font-size:9pt;white-space:nowrap}.shot p{margin:0}.shot .cap{font-size:9pt;color:var(--soft);margin-top:1mm}figure.code{margin:2mm 0 3mm;border:1px solid var(--rule);border-radius:4px;overflow:hidden;break-inside:avoid}figure.code figcaption{display:flex;justify-content:space-between;font:8pt var(--mono);background:var(--paper);padding:1mm 3mm;color:var(--soft);border-bottom:1px solid var(--rule)}figure.code pre{margin:0;padding:2mm 3mm;font:8.5pt/1.45 var(--mono);white-space:pre-wrap;background:#fff}.pair{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.pair figure.code{margin:2mm 0 3mm}.steps{counter-reset:s;list-style:none;padding-left:0}.steps>li{counter-increment:s;position:relative;padding-left:8mm;margin-bottom:2mm}.steps>li::before{content:counter(s);position:absolute;left:0;top:.3mm;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 8pt/5.5mm var(--mono);text-align:center}table{width:100%;border-collapse:collapse;margin:2mm 0 3mm;font-size:9.5pt}th,td{text-align:left;vertical-align:top;padding:1.5mm 2mm;border-bottom:1px solid var(--rule)}th{font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);border-bottom:1.5px solid var(--ink)}.grade td:first-child{font-family:var(--display);font-weight:700;font-size:13pt;width:12mm;color:var(--deep)}.foot{margin-top:8mm;padding-top:2mm;border-top:1px solid var(--rule);font-size:8.5pt;color:var(--faint);display:flex;justify-content:space-between}@media screen and (max-width:650px){.top,.passport,.pair{display:block}.top span:last-child{display:block;margin-top:2mm}.passport div:nth-child(odd){border-right:0}.passport div:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}.passport div:last-child{border-bottom:0}}
 </style>
 </head>
 <body><div class="sheet">
-<div class="top"><span><b>Git и GitHub</b> · работа для пересдачи</span><span>Темы 1.1–4.8</span></div>
-<h1>Северный маршрут: полный практический зачёт</h1>
-<p class="lead">Одна работа проверяет путь от первого локального коммита до чтения изменений на GitHub. Вы создадите историю сайта, разберёте ветки и конфликт, опубликуете свой репозиторий и подтвердите результат снимками экрана.</p>
-<div class="passport"><div><b>Темы</b>1.1–1.3 · 2.1–2.6 · 3.1–3.7 · 4.1–4.8</div><div><b>Стартовые файлы</b>Папка <code>start-project</code> рядом с этим заданием</div><div><b>Что нужно</b>Git, VS Code, браузер и свой аккаунт GitHub</div><div><b>Что сдаётся</b>Публичная ссылка, отчёт по шаблону и история коммитов</div><div><b>Оценка</b>До 5 баллов; работа выполняется индивидуально</div><div><b>Время</b>Около 3–4 часов</div></div>
-<div class="box stop"><b>Граница безопасности</b><p>Работайте только в новом репозитории своего аккаунта. Не загружайте токены, SSH-ключи, пароли, файлы <code>.env</code>, личные документы или чужие снимки экрана. Токен никогда не вставляется в код, README, отчёт или снимок. При запросе входа используйте только браузерный экран GitHub.</p></div>
-<div class="box info"><b>Что подготовить до начала</b><p>Создайте на компьютере новую папку <code>peresdacha-git-ivanov</code>, заменив фамилию своей. Не работайте внутри папки курса, чужого репозитория и синхронизируемой папки. Исходные файлы вы создадите сами по структуре и текстам из первого раздела. Папка <code>start-project</code> нужна только преподавателю для проверки исходного состояния. Файл <code>shablon-otcheta.md</code> можно открыть в Word или скопировать в новый документ.</p></div>
-<h3>Как делать снимки</h3><ul><li>Снимайте целое окно VS Code или браузера: должны читаться имя репозитория, ветка и результат действия.</li><li>Под каждым снимком в отчёте поставьте подпись из оранжевой рамки.</li><li>Windows: <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>. macOS: <kbd>Cmd</kbd> + <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>, затем пробел и щелчок по окну.</li><li>Короткие хеши коммитов будут вашими. Их не нужно подгонять под образцы.</li></ul>
-
-<h2><span class="num">1</span>Начать локальную историю</h2>
-<p><b>Темы 1.1–2.4.</b> Git хранит последовательность зафиксированных состояний, а GitHub размещает опубликованный репозиторий. Сначала создадим локальную историю без GitHub.</p>
-<h3>Шаг 1. Проверить Git и автора</h3>
-<p>Откройте терминал VS Code: <kbd>Ctrl</kbd> + <kbd>`</kbd>. Выполните команды. Вместо примера должны быть ваши имя и почта, но личный адрес можно закрыть на снимке.</p>
-<figure class="code"><figcaption><b>терминал</b><span>проверка установки и настроек</span></figcaption><pre>git --version
-git config --global user.name
-git config --global user.email</pre></figure>
-<p>Если имя или почта не заданы, настройте их с помощью преподавателя или по теме 1.3. Не подставляйте вымышленное имя: оно станет автором коммитов.</p>
-<div class="shot"><span class="n">Снимок 1</span><div><p>Терминал с версией Git, вашим именем автора и почтой, у которой при необходимости закрыта часть после символа <code>@</code>.</p><p class="cap">Подпись: «Рисунок 1 — Git настроен для автора коммитов»</p></div></div>
-<h3>Шаг 2. Создать исходную структуру и первый коммит</h3>
-<p>В созданной папке сначала соберите исходные файлы. В проводнике VS Code создайте структуру в точности по образцу. Папка <code>assets</code> пока остаётся пустой: изображение появится после публикации на GitHub.</p>
-<figure class="code"><figcaption><b>структура папки</b><span>до первого коммита</span></figcaption><pre>peresdacha-git-фамилия/
+<div class="top"><span><b>Git и GitHub</b> · зачёт</span><span>Темы 1.1–4.8</span></div>
+<h1>Северный маршрут</h1>
+<p class="lead">За 40 минут создайте небольшой сайт, зафиксируйте историю, разберите конфликт двух веток и опубликуйте результат в собственном репозитории GitHub.</p>
+<div class="passport"><div><b>Время</b>40 минут</div><div><b>Что нужно</b>Git, VS Code, браузер и аккаунт GitHub</div><div><b>Что сдаётся</b>Ссылка на репозиторий и отчёт с пятью снимками</div><div><b>Оценка</b>До 5 баллов, работа индивидуальная</div></div>
+<div class="box stop"><b>Граница работы</b><p>Создайте новый публичный репозиторий только в своём аккаунте. Не добавляйте токены, ключи, пароли, файлы <code>.env</code> и личные документы. Не используйте Force Push.</p></div>
+<h2><span class="num">1</span>Исходные файлы и первый коммит · 10 минут</h2>
+<p>Git хранит последовательность коммитов, а GitHub хранит опубликованный репозиторий. Сначала создайте локальную историю.</p>
+<ol class="steps"><li>Создайте папку <code>zachet-git-фамилия</code> и откройте её в VS Code.</li><li>Создайте файлы по структуре:</li></ol>
+<figure class="code"><figcaption><b>структура</b><span>до инициализации Git</span></figcaption><pre>zachet-git-фамилия/
 ├── index.html
 ├── styles.css
 ├── README.md
-├── assets/          ← пустая папка, Git её пока не запишет
 └── notes/
     └── route.md</pre></figure>
 <div class="pair"><figure class="code"><figcaption><b>index.html</b><span>вставьте целиком</span></figcaption><pre>&lt;!doctype html&gt;
@@ -47,138 +34,53 @@ git config --global user.email</pre></figure>
 &lt;/head&gt;
 &lt;body&gt;
   &lt;main class="page"&gt;
-    &lt;p class="eyebrow"&gt;Маршруты выходного дня&lt;/p&gt;
     &lt;h1&gt;Северный маршрут&lt;/h1&gt;
-    &lt;p class="lead"&gt;Короткая прогулка по лесной тропе до смотровой площадки.&lt;/p&gt;
-    &lt;section&gt;
-      &lt;h2&gt;О маршруте&lt;/h2&gt;
-      &lt;ul&gt;
-        &lt;li&gt;Длина: 6 км&lt;/li&gt;
-        &lt;li&gt;Время в пути: около 2 часов&lt;/li&gt;
-        &lt;li&gt;Старт: у входа в лесопарк&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/section&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Длина: 6 км&lt;/li&gt;
+      &lt;li&gt;Время в пути: около 2 часов&lt;/li&gt;
+    &lt;/ul&gt;
   &lt;/main&gt;
 &lt;/body&gt;
-&lt;/html&gt;</pre></figure><figure class="code"><figcaption><b>notes/route.md</b><span>вставьте целиком</span></figcaption><pre># Карточка маршрута
-
-## Северный маршрут
-
-- Длина: 6 км
-- Покрытие: лесная тропа
-- Сложность: начальный уровень
-
-Возьмите воду, заряженный телефон и одежду по погоде.</pre></figure></div>
-<div class="pair"><figure class="code"><figcaption><b>styles.css</b><span>вставьте целиком</span></figcaption><pre>:root {
+&lt;/html&gt;</pre></figure><figure class="code"><figcaption><b>styles.css</b><span>вставьте целиком</span></figcaption><pre>body {
+  margin: 0;
   font-family: Arial, sans-serif;
   color: #18322a;
-  background: #eef4ed;
 }
-
-body { margin: 0; }
 
 .page {
   max-width: 720px;
   margin: 48px auto;
   padding: 32px;
-  background: #ffffff;
-}
+}</pre></figure></div>
+<div class="pair"><figure class="code"><figcaption><b>README.md</b><span>вставьте целиком</span></figcaption><pre># Северный маршрут
 
-.eyebrow { color: #4b7554; }
-.lead { font-size: 18px; }</pre></figure><figure class="code"><figcaption><b>README.md</b><span>вставьте целиком</span></figcaption><pre># Северный маршрут
+Сайт о прогулке по лесной тропе.</pre></figure><figure class="code"><figcaption><b>notes/route.md</b><span>вставьте целиком</span></figcaption><pre># Карточка маршрута
 
-Небольшой сайт о пешеходных маршрутах рядом с городом.
+- Старт: у входа в лесопарк
+- Сложность: начальный уровень</pre></figure></div>
+<ol class="steps" start="3" style="counter-reset:s 2"><li>В панели Source Control нажмите <b>Initialize Repository</b>. Если ветка называется <code>master</code>, переименуйте её в <code>main</code>.</li><li>Отберите все четыре файла и сделайте коммит <code>Создал сайт Северный маршрут</code>.</li><li>В <code>notes/route.md</code> добавьте строку <code>- Сезон: май — октябрь</code>. Сделайте коммит <code>Добавил сезон маршрута</code>.</li></ol>
+<div class="shot"><span class="n">Снимок 1</span><div><p>Граф VS Code или терминал <code>git log --oneline -2</code>: видны два ваших коммита.</p><p class="cap">Подпись: «Рисунок 1 — Локальная история из двух коммитов»</p></div></div>
 
-## Страницы
+<h2><span class="num">2</span>Ветка, конфликт и слияние · 15 минут</h2>
+<p>Ветки позволяют выполнять две правки независимо. Конфликт возникает, когда обе ветки меняют одну строку разными способами.</p>
+<ol class="steps"><li>Создайте ветку <code>short-route</code>. В <code>index.html</code> замените <code>Длина: 6 км</code> на <code>Длина: 5 км</code>. Сделайте коммит <code>Сократил длину маршрута</code>.</li><li>Вернитесь на <code>main</code>. В той же строке замените <code>Длина: 6 км</code> на <code>Длина: 6 км в одну сторону</code>. Сделайте коммит <code>Уточнил длину маршрута</code>.</li></ol>
+<div class="shot"><span class="n">Снимок 2</span><div><p>Граф VS Code или <code>git log --oneline --graph --all -4</code>: ветки <code>main</code> и <code>short-route</code> расходятся.</p><p class="cap">Подпись: «Рисунок 2 — Две независимые правки одной строки»</p></div></div>
+<ol class="steps" start="3" style="counter-reset:s 2"><li>На ветке <code>main</code> выполните <b>Git: Merge...</b> → <code>short-route</code>. Git остановится с конфликтом.</li><li>В <code>index.html</code> удалите все метки конфликта и оставьте обе правки в одной строке: <code>&lt;li&gt;Длина: 5 км в одну сторону&lt;/li&gt;</code>.</li><li>Отберите <code>index.html</code>, завершите merge и удалите ветку <code>short-route</code>.</li></ol>
+<div class="shot"><span class="n">Снимок 3</span><div><p>Открыт <code>index.html</code> с итоговой строкой «Длина: 5 км в одну сторону»; в графе виден коммит слияния.</p><p class="cap">Подпись: «Рисунок 3 — Конфликт объединён вручную»</p></div></div>
 
-- `index.html` — главная страница;
-- `notes/route.md` — карточка маршрута;
-- `styles.css` — оформление.</pre></figure></div>
-<ol class="steps"><li>В панели Source Control нажмите <b>Initialize Repository</b>. Внизу слева должна появиться ветка <code>main</code>. Если создана <code>master</code>, переименуйте её через палитру: <code>Git: Rename Branch</code> → <code>main</code>.</li><li>Отберите плюсом все четыре созданных файла и сделайте первый коммит: <code>Создал сайт Северный маршрут</code>.</li><li>В <code>index.html</code> после строки о времени в пути добавьте строку <code>&lt;li&gt;Сезон: май — октябрь&lt;/li&gt;</code>. Отберите только этот файл и сделайте второй коммит: <code>Добавил сезон маршрута</code>.</li></ol>
-<figure class="code"><figcaption><b>терминал</b><span>проверка истории</span></figcaption><pre>git log --oneline --decorate -3
-git status -sb</pre></figure>
-<div class="shot"><span class="n">Снимок 2</span><div><p>Граф или терминал: два верхних коммита с сообщениями о создании сайта и сезоне; рабочая папка чистая.</p><p class="cap">Подпись: «Рисунок 2 — Первый коммит стартового проекта»</p></div></div>
-<h3>Шаг 3. Прочитать историю</h3>
-<p>Откройте <code>index.html</code>. Внизу в разделе <b>TIMELINE</b> найдите коммит «Добавил сезон маршрута». Затем выполните:</p>
-<figure class="code"><figcaption><b>терминал</b><span>история и автор строк</span></figcaption><pre>git show --stat --oneline HEAD
-git blame index.html</pre></figure>
-<div class="shot"><span class="n">Снимок 3</span><div><p>Терминал: <code>git show --stat --oneline HEAD</code> и строка с сезоном в ответе <code>git blame index.html</code>, где видно ваше имя или короткий хеш вашего коммита.</p><p class="cap">Подпись: «Рисунок 3 — История и авторы строк»</p></div></div>
-
-<h2><span class="num">2</span>Служебные файлы и отмена</h2>
-<p><b>Темы 2.5–2.6.</b> Не всё, что есть на диске, должно попасть в историю. Ошибки также отменяются разными способами: до коммита, последним коммитом или отдельным обратным коммитом.</p>
-<h3>Шаг 1. Добавить правила .gitignore</h3>
-<p>В корне проекта создайте <code>.gitignore</code>. Затем создайте три файла: <code>.env</code> с одной тестовой строкой, <code>debug.log</code> и <code>notes/private.txt</code>. После сохранения в списке Changes должен остаться только <code>.gitignore</code>.</p>
-<figure class="code"><figcaption><b>.gitignore</b><span>вставьте целиком</span></figcaption><pre># секреты и настройки окружения
-.env
-
-# журналы работы
-*.log
-
-# личные заметки
-notes/private.txt
-
-# файлы системы
-.DS_Store
-Thumbs.db</pre></figure>
-<figure class="code"><figcaption><b>терминал</b><span>проверка правил</span></figcaption><pre>git check-ignore -v .env debug.log notes/private.txt
-git status --short --ignored</pre></figure>
-<p>Отберите <code>.gitignore</code> и сделайте коммит <code>Добавил правила для служебных файлов</code>.</p>
-<div class="shot"><span class="n">Снимок 4</span><div><p>Терминал показывает, какое правило скрывает каждый из трёх файлов; в статусе они помечены <code>!!</code>.</p><p class="cap">Подпись: «Рисунок 4 — Правила .gitignore скрывают служебные файлы»</p></div></div>
-<h3>Шаг 2. Отменить правку и безопасно исправить историю</h3>
-<ol class="steps"><li>Временно замените заголовок <code>Северный маршрут</code> в <code>index.html</code> на <code>Закрытый маршрут</code>. Посмотрите разницу в Changes, затем отмените правку кнопкой <b>Discard Changes</b> или командой <code>git restore index.html</code>.</li><li>В <code>notes/route.md</code> добавьте строку <code>- Проверка снаряжения: обязательна</code>. Сделайте коммит с намеренной опечаткой: <code>Добавил проверку снарежения</code>.</li><li>Исправьте в файле и в сообщении слово «снаряжения». Отберите файл и выполните <b>Commit (Amend)</b>. Итоговое сообщение: <code>Добавил проверку снаряжения</code>.</li></ol>
-<figure class="code"><figcaption><b>терминал</b><span>проверка исправленного последнего коммита</span></figcaption><pre>git show --stat --oneline HEAD
-git status -sb</pre></figure>
-<div class="shot"><span class="n">Снимок 5</span><div><p>Терминал с правильным последним сообщением и чистой рабочей папкой. Сообщения с опечаткой в истории нет.</p><p class="cap">Подпись: «Рисунок 5 — Незафиксированная правка отменена, последний коммит исправлен»</p></div></div>
-
-<h2><span class="num">3</span>Ветки и работа с историей</h2>
-<p><b>Темы 3.1–3.7.</b> Ветка даёт отдельную линию для задачи. Мы создадим расхождение, вручную объединим две правки, временно спрячем работу и перестроим локальную историю.</p>
-<h3>Шаг 1. Две независимые ветки и merge</h3>
-<ol class="steps"><li>Создайте ветку <code>contacts</code>. В конец <code>index.html</code> перед закрывающим <code>&lt;/main&gt;</code> добавьте <code>&lt;p&gt;Вопросы по маршруту: route@example.test&lt;/p&gt;</code>. Сделайте коммит <code>Добавил контакт маршрута</code>.</li><li>Переключитесь на <code>main</code>. В <code>notes/route.md</code> добавьте строку <code>- Точка сбора: парковка у северного входа</code>. Сделайте коммит <code>Уточнил точку сбора</code>.</li><li>Покажите две линии: <code>git log --oneline --graph --all -6</code>. Затем, находясь в <code>main</code>, выполните <code>Git: Merge...</code> → <code>contacts</code>. Удалите ветку <code>contacts</code>.</li></ol>
-<div class="shot"><span class="n">Снимок 6</span><div><p>Граф после создания двух независимых коммитов: ветки <code>main</code> и <code>contacts</code> расходятся от одной точки.</p><p class="cap">Подпись: «Рисунок 6 — Ветки разошлись»</p></div></div>
-<h3>Шаг 2. Создать и разобрать конфликт</h3>
-<p>Конфликт нужен, когда две ветки меняют одну строку по-разному.</p>
-<ol class="steps"><li>Создайте ветку <code>short-route</code>. В <code>index.html</code> замените строку <code>Длина: 6 км</code> на <code>Длина: 5 км</code>. Коммит: <code>Сократил длину маршрута</code>.</li><li>Вернитесь на <code>main</code>. В той же строке замените текст на <code>Длина: 6 км в одну сторону</code>. Коммит: <code>Уточнил длину маршрута</code>.</li><li>На <code>main</code> начните слияние <code>short-route</code>. Git остановится с конфликтом.</li><li>В конфликтном файле оставьте осмысленный итог: <code>&lt;li&gt;Длина: 5 км в одну сторону&lt;/li&gt;</code>. Удалите все метки конфликта, отберите файл, завершите слияние и удалите <code>short-route</code>.</li></ol>
-<figure class="code"><figcaption><b>терминал</b><span>проверка перед и после решения</span></figcaption><pre>git status --short
-git log --oneline --graph -6</pre></figure>
-<div class="shot"><span class="n">Снимок 7</span><div><p>Открыт <code>index.html</code> без меток конфликта, в нём строка «Длина: 5 км в одну сторону»; граф показывает коммит слияния.</p><p class="cap">Подпись: «Рисунок 7 — Конфликт исправлен и слияние завершено»</p></div></div>
-<h3>Шаг 3. Stash, cherry-pick и rebase</h3>
-<ol class="steps"><li>В <code>styles.css</code> добавьте правило <code>li { margin-bottom: 8px; }</code>, но не коммитьте. Выполните <code>git stash push -m "Интервалы списка"</code>. Убедитесь, что правка пропала, затем верните её: <code>git stash pop</code>. Сделайте коммит <code>Настроил интервалы списка</code>.</li><li>Создайте ветку <code>badge</code>. В <code>index.html</code> под строкой <code>Маршруты выходного дня</code> добавьте строку <code>&lt;p&gt;Проверено редакцией&lt;/p&gt;</code>. Коммит: <code>Добавил отметку проверки</code>. Скопируйте хеш этого коммита.</li><li>Переключитесь на <code>main</code> и выполните <code>git cherry-pick ВАШ_ХЕШ</code>. Удалите ветку <code>badge</code> после успешного переноса.</li><li>Создайте ветку <code>about</code>, добавьте в <code>README.md</code> строку <code>Проект создан для пересдачи по Git и GitHub.</code> и сделайте коммит <code>Уточнил назначение проекта</code>. Пока ветка существует, на <code>main</code> добавьте в <code>notes/route.md</code> строку <code>- Формат: самостоятельная прогулка</code> и сделайте коммит <code>Уточнил формат маршрута</code>.</li><li>Переключитесь на <code>about</code> и выполните <code>git rebase main</code>. Затем перейдите на <code>main</code>, слейте <code>about</code> и удалите её. Rebase применяется здесь только к локальной, ещё не опубликованной ветке.</li></ol>
-<div class="shot"><span class="n">Снимок 8</span><div><p>Терминал показывает <code>git stash list</code> до возврата и результат после <code>git stash pop</code>; в файле стилей видна возвращённая правка.</p><p class="cap">Подпись: «Рисунок 8 — Отложенная правка возвращена из stash»</p></div></div>
-<div class="shot"><span class="n">Снимок 9</span><div><p>Граф или терминал подтверждает, что коммит «Добавил отметку проверки» появился в <code>main</code> после <code>cherry-pick</code>.</p><p class="cap">Подпись: «Рисунок 9 — Коммит перенесён командой cherry-pick»</p></div></div>
-<div class="shot"><span class="n">Снимок 10</span><div><p>Граф перед слиянием <code>about</code> или журнал команд показывает успешный <code>git rebase main</code>; коммит ветки <code>about</code> расположен после последнего коммита <code>main</code>.</p><p class="cap">Подпись: «Рисунок 10 — История ветки выровнена rebase»</p></div></div>
-
-<div class="page-break"></div>
-<h2><span class="num">4</span>GitHub: публикация и проверка</h2>
-<p><b>Темы 4.1–4.8.</b> Теперь у локальной истории появится удалённый репозиторий. Сначала опубликуйте её, затем сравните локальное и удалённое состояния, сделаете fork и прочитаете diff на GitHub.</p>
-<h3>Шаг 1. Аккаунт, репозиторий и README</h3>
-<ol class="steps"><li>Войдите в свой GitHub-аккаунт. В профиле укажите только нейтральную строку Name или Bio, если профиль пуст. Не добавляйте телефон, адрес и другие личные данные.</li><li>Создайте <b>пустой</b> публичный репозиторий <code>peresdacha-git-фамилия</code>. Не добавляйте на сайте README, <code>.gitignore</code> или лицензию: локальная история уже существует.</li><li>В терминале свяжите проект с репозиторием и опубликуйте ветку. Вместо адреса используйте адрес своего репозитория.</li></ol>
-<figure class="code"><figcaption><b>терминал в папке проекта</b><span>первая публикация</span></figcaption><pre>git remote add origin https://github.com/ВАШ-ЛОГИН/peresdacha-git-фамилия.git
+<h2><span class="num">3</span>GitHub и проверка результата · 15 минут</h2>
+<p>Опубликуйте созданную историю, затем прочитайте её на GitHub.</p>
+<ol class="steps"><li>На GitHub создайте пустой публичный репозиторий <code>zachet-git-фамилия</code>. Не создавайте в нём README, <code>.gitignore</code> и лицензию.</li><li>В терминале проекта добавьте адрес своего репозитория и отправьте ветку <code>main</code>:</li></ol>
+<figure class="code"><figcaption><b>терминал</b><span>первая публикация</span></figcaption><pre>git remote add origin https://github.com/ВАШ-ЛОГИН/zachet-git-фамилия.git
 git push -u origin main</pre></figure>
-<p>Откройте GitHub-репозиторий. В README добавьте раздел с изображением. Сделайте снимок главной страницы репозитория без личных вкладок браузера, сохраните его как <code>repository.png</code> в <code>assets/</code> и добавьте в конец README:</p>
-<figure class="code"><figcaption><b>README.md</b><span>в конец файла</span></figcaption><pre>## Репозиторий на GitHub
+<ol class="steps" start="3" style="counter-reset:s 2"><li>Откройте репозиторий на GitHub. README и все четыре файла должны быть видны на главной странице.</li><li>Откройте вкладку <b>Commits</b>, затем коммит слияния. В разделе Files changed проверьте, что итоговая строка содержит <code>5 км в одну сторону</code>.</li></ol>
+<div class="shot"><span class="n">Снимок 4</span><div><p>Главная страница собственного репозитория GitHub: видны README и файлы проекта.</p><p class="cap">Подпись: «Рисунок 4 — Локальная история опубликована на GitHub»</p></div></div>
+<div class="shot"><span class="n">Снимок 5</span><div><p>Страница merge-коммита на GitHub: открыт diff <code>index.html</code>, в адресе страницы виден хеш коммита.</p><p class="cap">Подпись: «Рисунок 5 — Проверка итоговой правки по diff»</p></div></div>
 
-![Главная страница репозитория](assets/repository.png)</pre></figure>
-<p>Сделайте коммит <code>Добавил снимок репозитория в README</code> и Push. На GitHub картинка должна отображаться внутри README.</p>
-<div class="shot"><span class="n">Снимок 11</span><div><p>Главная страница вашего репозитория: видны файлы, отрисованный README и изображение из папки <code>assets</code>.</p><p class="cap">Подпись: «Рисунок 11 — README с изображением опубликован на GitHub»</p></div></div>
-<h3>Шаг 2. Fetch, Pull и разошедшиеся ветки</h3>
-<ol class="steps"><li>На GitHub через <b>Add file → Create new file</b> создайте <code>news.md</code> со строкой <code>Новости Северного маршрута.</code>. Сообщение: <code>Добавил новости через GitHub</code>. Ветка — <code>main</code>.</li><li>В VS Code выполните <code>git fetch origin</code>. Посмотрите граф: <code>origin/main</code> уже у нового коммита, а <code>main</code> ещё нет. Выполните <code>git pull</code> и убедитесь, что <code>news.md</code> появился в проводнике.</li><li>В локальном <code>README.md</code> добавьте строку <code>Проверка выполнена в VS Code и GitHub.</code> и сделайте коммит <code>Добавил отметку о проверке</code>, но пока не отправляйте его.</li><li>На GitHub создайте файл <code>contacts.md</code> со строкой <code>Связь: вопросы принимаются в Issues.</code>. Коммит: <code>Добавил контакты через GitHub</code>.</li><li>В VS Code выполните <code>git fetch origin</code>, затем <code>git merge origin/main</code> и <code>git push</code>. Не используйте <b>Force Push</b>: обе независимые правки должны остаться в истории.</li></ol>
-<div class="shot"><span class="n">Снимок 12</span><div><p>После <code>git fetch origin</code> в графе <code>origin/main</code> расположен выше <code>main</code>, а <code>news.md</code> ещё отсутствует в проводнике.</p><p class="cap">Подпись: «Рисунок 12 — Fetch обнаружил удалённый коммит»</p></div></div>
-<div class="shot"><span class="n">Снимок 13</span><div><p>После merge и Push метки <code>main</code> и <code>origin/main</code> совпадают; в проводнике есть <code>contacts.md</code>, а история сохраняет обе линии.</p><p class="cap">Подпись: «Рисунок 13 — Ветки main и origin/main объединены»</p></div></div>
-<h3>Шаг 3. Fork, навигация и проверка diff</h3>
-<ol class="steps"><li>Откройте публичный репозиторий <a href="https://github.com/octocat/Hello-World">octocat/Hello-World</a>. Нажмите <b>Fork</b> и создайте копию в своём аккаунте. Ничего в этом форке не меняйте.</li><li>В своём основном репозитории откройте вкладку <b>Commits</b>. Найдите коммит «Добавил отметку о проверке», откройте его и посмотрите раздел <b>Files changed</b>.</li><li>Объясните по строкам diff, какая строка добавлена в README. Скопируйте постоянную ссылку: адрес страницы должен содержать полный хеш коммита, а не только имя ветки.</li><li>Через поле поиска GitHub найдите в своём репозитории выражение <code>Северный маршрут</code>. В ответах укажите, в каких файлах оно найдено.</li></ol>
-<div class="shot"><span class="n">Снимок 14</span><div><p>Страница форка: вверху видно, что это ваш репозиторий, созданный fork от <code>octocat/Hello-World</code>.</p><p class="cap">Подпись: «Рисунок 14 — Форк создан в моём аккаунте»</p></div></div>
-<div class="shot"><span class="n">Снимок 15</span><div><p>Вкладка Commits вашего основного репозитория с коммитом «Добавил отметку о проверке»; указан автор и дата.</p><p class="cap">Подпись: «Рисунок 15 — Вкладка History показывает мой коммит»</p></div></div>
-<div class="shot"><span class="n">Снимок 16</span><div><p>Страница конкретного коммита GitHub: открыт diff README, адрес содержит полный хеш коммита.</p><p class="cap">Подпись: «Рисунок 16 — Diff и постоянная ссылка на коммит»</p></div></div>
-
-<h2><span class="num">5</span>Финальная проверка и сдача</h2>
-<h3>Проверьте до отправки</h3>
-<ul><li>Репозиторий публичный, ссылка открывается без входа.</li><li>В нём есть <code>README.md</code>, <code>index.html</code>, <code>styles.css</code>, <code>notes/route.md</code>, <code>assets/repository.png</code>, <code>news.md</code> и <code>contacts.md</code>.</li><li>README на GitHub показывает изображение, а не текст пути.</li><li>В истории есть осмысленные сообщения, merge-коммиты и коммит, перенесённый cherry-pick.</li><li>Нет токенов, ключей, паролей, <code>.env</code> или персональных документов.</li><li>Выполнены команды проверки:</li></ul>
-<figure class="code"><figcaption><b>терминал</b><span>итоговое состояние</span></figcaption><pre>git status -sb
-git log --oneline --graph --all -16
-git remote -v</pre></figure>
-<p>Первая команда должна показать <code>## main...origin/main</code> без слов <code>ahead</code> и <code>behind</code>.</p>
-<h3>Что отправить преподавателю</h3><ol><li>Ссылку на публичный репозиторий <code>https://github.com/ваш-логин/peresdacha-git-фамилия</code>.</li><li>Ссылку на fork <code>octocat/Hello-World</code>.</li><li>Заполненный документ по <code>shablon-otcheta.md</code>: 16 снимков и 10 ответов.</li></ol>
-<table class="grade"><tr><th>Баллы</th><th>Критерий</th></tr><tr><td>5</td><td>Репозиторий и отчёт полные: все 16 доказательств, ответы по существу, история и README корректны; нет опасных файлов.</td></tr><tr><td>4</td><td>Главные практики выполнены, но до двух снимков, один ответ или оформление требуют уточнения.</td></tr><tr><td>3</td><td>Есть опубликованный проект и базовая история, но не подтверждена часть работы с ветками, удалённым репозиторием или проверкой изменений.</td></tr><tr><td>2</td><td>Репозиторий недоступен, работа неполная либо большая часть действий не подтверждена.</td></tr></table>
-<div class="box note"><b>Если возникла проблема</b><ul><li><b>Push отклонён.</b> Не выбирайте Force Push. Выполните <code>git fetch origin</code>, прочитайте граф и включите <code>origin/main</code> обычным merge.</li><li><b>README не показывает изображение.</b> Сверьте путь <code>assets/repository.png</code>, имя файла и регистр букв.</li><li><b>Не получается войти.</b> Войдите через официальный браузерный экран GitHub. Не передавайте токен преподавателю и не показывайте его на снимке.</li><li><b>Во время rebase или merge появились незнакомые изменения.</b> Остановитесь, сохраните снимок графа и обратитесь к преподавателю до удаления или переписывания коммитов.</li></ul></div>
-<div class="foot"><span>Git и GitHub · пересдача 1.1–4.8</span><span>Северный маршрут</span></div>
+<h2><span class="num">4</span>Сдача</h2>
+<ul><li>Ссылка на публичный репозиторий формата <code>https://github.com/ваш-логин/zachet-git-фамилия</code>.</li><li>Заполненный <code>shablon-otcheta.md</code>: пять снимков и ответы на вопросы.</li></ul>
+<table><tr><th>Вопрос</th><th>Короткий ответ</th></tr><tr><td>Что хранит Git?</td><td>Последовательность коммитов и изменений файлов.</td></tr><tr><td>Почему возник конфликт?</td><td>Две ветки изменили одну строку разными способами.</td></tr><tr><td>Что показывает diff коммита?</td><td>Строки, добавленные и удалённые этим коммитом.</td></tr></table>
+<table class="grade"><tr><th>Баллы</th><th>Критерий</th></tr><tr><td>5</td><td>Есть публичный репозиторий, пять снимков, два локальных коммита, конфликт решён вручную, merge опубликован и проверен по diff.</td></tr><tr><td>4</td><td>Все действия выполнены, но один снимок или объяснение требует уточнения.</td></tr><tr><td>3</td><td>Есть коммиты и публикация, но конфликт или проверка diff не подтверждены.</td></tr></table>
+<div class="box info"><b>Если Push отклонён</b><p>Не используйте Force Push. Выполните <code>git fetch origin</code>, посмотрите граф и обратитесь к преподавателю, если в удалённой ветке появились незнакомые коммиты.</p></div>
+<div class="foot"><span>Git и GitHub · зачёт 1.1–4.8</span><span>40 минут</span></div>
 </div></body></html>
