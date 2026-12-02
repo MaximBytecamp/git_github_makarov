@@ -1,0 +1,35 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #18322a;
+  background: #eef4ed;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.eyebrow {
+  color: #4b7554;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+.lead {
+  font-size: 18px;
+}
+
+a {
+  color: #1d6f4d;
+}
