@@ -170,12 +170,31 @@
       <figcaption>В поле Remote name указывается имя записи Git. Название репозитория на GitHub от этого не меняется.</figcaption>
     </figure>
     <div class="command">Кнопки выполнили настройку <code>git remote add origin https://github.com/MaximBytecamp/git-publish-demo.git</code>. Команда означает: сохранить этот URL под именем origin. После действий в интерфейсе вводить её повторно не нужно.</div>
+    <details class="more"><summary>Добавление origin по шагам</summary>
+      <ol class="steps"><li>Откройте палитру команд и выберите <b>Git: Add Remote…</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-add-remote.jpg" alt="Выбрана команда добавления удалённого репозитория." loading="lazy"><figcaption>Выбрана команда добавления удалённого репозитория.</figcaption></figure>
+      <ol class="steps" start="2"><li>Вставьте HTTPS-адрес своего репозитория. Подтвердите выбранную строку <b>Add remote from URL</b> клавишей Enter.</li></ol>
+      <figure class="shot"><img src="assets/click-remote-url.jpg" alt="В поле введён адрес репозитория из примера." loading="lazy"><figcaption>В поле введён адрес репозитория из примера.</figcaption></figure>
+      <ol class="steps" start="3"><li>В поле <b>Remote name</b> введите <code>origin</code> и нажмите Enter.</li></ol>
+      <figure class="shot"><img src="assets/click-remote-name.jpg" alt="Для введённого адреса указано имя origin." loading="lazy"><figcaption>Для введённого адреса указано имя origin.</figcaption></figure>
+    </details>
     <h3>Отправка ветки Publish Branch</h3>
     <p>Откройте Source Control. Проверьте, что текущая ветка — <code>main</code>, а нужные файлы уже входят в коммит. Нажмите <b>Publish Branch</b>. Если VS Code предложит выбрать remote, укажите <code>origin</code>.</p>
     <figure class="shot">
       <img src="assets/github-before-publish.png" alt="VS Code перед первой публикацией: кнопка Publish Branch и единственный локальный коммит" width="720" height="1692" loading="lazy">
       <figcaption>Адрес origin уже добавлен. В Graph пока только локальная main. Publish Branch отправит её в существующий пустой репозиторий GitHub.</figcaption>
     </figure>
+    <details class="more"><summary>Отправка ветки по шагам</summary>
+      <p>В этой серии кнопки сняты на копии сайта-визитки. В списке <code>origin</code> указывает на временный репозиторий на диске. При работе с GitHub у этого адреса будет начало <code>https://github.com/</code>.</p>
+      <ol class="steps"><li>В левой панели нажмите значок <b>Source Control</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-source-control.jpg" alt="Рамка выделяет значок панели Git." loading="lazy"><figcaption>Рамка выделяет значок панели Git.</figcaption></figure>
+      <ol class="steps" start="2"><li>Проверьте текущую ветку <code>main</code>. Нажмите <b>Publish Branch</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-publish-branch.jpg" alt="Кнопка отправляет текущую ветку и настраивает отслеживание." loading="lazy"><figcaption>Кнопка отправляет текущую ветку и настраивает отслеживание.</figcaption></figure>
+      <ol class="steps" start="3"><li>Если открылся список адресов, выберите строку <code>origin</code>.</li></ol>
+      <figure class="shot"><img src="assets/click-choose-origin.jpg" alt="Строка origin показывает адрес назначения." loading="lazy"><figcaption>Строка origin показывает адрес назначения.</figcaption></figure>
+      <ol class="steps" start="4"><li>После отправки найдите <code>main</code> и метку удалённой ветки у одной вершины.</li></ol>
+      <figure class="shot"><img src="assets/click-publish-result.jpg" alt="В графе значок облака у синей метки отмечает совпадение с origin/main." loading="lazy"><figcaption>В графе значок облака у синей метки отмечает совпадение с origin/main.</figcaption></figure>
+    </details>
     <p>Если появится запрос входа в GitHub, завершите авторизацию для своего аккаунта. У него должен быть доступ на запись в выбранный репозиторий. Настройка входа разобрана в <a href="../18-vhod-tokeny-ssh/index.html">главе 4.2</a>.</p>
     <div class="command">Первая публикация этой ветки соответствует <code>git push -u origin main</code>. Push отправляет историю ветки main по адресу origin. Параметр <code>-u</code> сохраняет связь веток для следующих обменов.</div>
     <p>При публикации Git отправил коммит и создал на другой стороне ветку <code>main</code>. Параметр <code>-u</code> дополнительно сохранил <span class="term">upstream</span> — связь локальной ветки с отслеживаемой удалённой веткой. В нашем случае локальная <code>main</code> отслеживает <code>origin/main</code>. Теперь для обычного Push и Pull не нужно каждый раз выбирать адрес и ветку.</p>
@@ -220,6 +239,21 @@
     <p>При отправке отчёта передают готовую версию. Черновые заметки на столе остаются у автора. В Git готовая версия зафиксирована коммитом; незавершённые правки находятся в рабочей папке и индексе.</p>
     <p><span class="term">Push</span> передаёт в удалённый репозиторий необходимые объекты истории и предлагает обновить выбранную удалённую ветку. В обычной работе это означает отправку коммитов, которых на другой стороне ещё нет. Push не создаёт коммит из текущего содержимого редактора или индекса.</p>
     <p>В палитре команд выполните <b>Git: Push</b>. Тому же действию соответствует значок <b>Push</b> со стрелкой вверх в Graph. Для проверки отправки используем отдельный Push. Большую кнопку Sync Changes пока оставим.</p>
+    <details class="more"><summary>Коммит и отдельный Push по шагам</summary>
+      <p>Кнопки сняты на копии сайта-визитки. В этой серии отправлен коммит «Уточнить порядок проверки сайта».</p>
+      <ol class="steps"><li>После сохранения правки нажмите <b>README.md</b> в списке <b>Changes</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-open-readme-diff.jpg" alt="Строка README.md открывает сравнение сохранённых изменений." loading="lazy"><figcaption>Строка README.md открывает сравнение сохранённых изменений.</figcaption></figure>
+      <ol class="steps" start="2"><li>У строки файла нажмите плюс <b>Stage Changes</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-stage-readme.jpg" alt="Плюс переносит именно эту версию README.md в индекс." loading="lazy"><figcaption>Плюс переносит именно эту версию README.md в индекс.</figcaption></figure>
+      <ol class="steps" start="3"><li>Нажмите поле <b>Message</b> и введите сообщение коммита.</li></ol>
+      <figure class="shot"><img src="assets/click-commit-message.jpg" alt="Поле находится над кнопкой Commit, а README.md уже в Staged Changes." loading="lazy"><figcaption>Поле находится над кнопкой Commit, а README.md уже в Staged Changes.</figcaption></figure>
+      <ol class="steps" start="4"><li>Нажмите <b>Commit</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-commit-button.jpg" alt="Git запишет подготовленную версию файла с указанным сообщением." loading="lazy"><figcaption>Git запишет подготовленную версию файла с указанным сообщением.</figcaption></figure>
+      <ol class="steps" start="5"><li>В заголовке <b>Graph</b> нажмите стрелку вверх <b>Push</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-graph-push.jpg" alt="Отдельная кнопка Push находится в панели Graph." loading="lazy"><figcaption>Отдельная кнопка Push находится в панели Graph.</figcaption></figure>
+      <ol class="steps" start="6"><li>Проверьте в графе вершину ветки.</li></ol>
+      <figure class="shot"><img src="assets/click-push-result.jpg" alt="После отправки рядом с меткой main отображается облако origin/main." loading="lazy"><figcaption>После отправки рядом с меткой main отображается облако origin/main.</figcaption></figure>
+    </details>
     <div class="command">Обычная отправка в этом опыте: <code>git push origin main:main</code>. Здесь слева от двоеточия локальная ветка, справа — ветка назначения. При настроенной связи обычный <code>git push</code> также может выбрать эту пару автоматически.</div>
     <p>В момент отправки у нас есть две последовательные версии истории. На удалённой стороне появится только новый коммит <code>ed46543</code>; содержимое незакоммиченных файлов в эту передачу не входит.</p>
     <figure class="scheme diagram" aria-label="Push: коммит ed46543 отправлен из локальной main в удалённую main, незакоммиченные правки остаются в рабочей папке">
@@ -261,6 +295,12 @@
     <p class="step-done"><b>Что получилось.</b> Коммит из второй копии получен для просмотра; файл появится в первой рабочей папке после включения коммита в ветку.</p>
     <p>В примере на кадрах коллега получил опубликованную историю в своей копии репозитория. Затем добавил <code>news.txt</code> со строкой «Понедельник: занятие по Git». Он отправил коммит <code>8ac8f46</code> — «Добавить новость о занятии». В удалённой <code>main</code> он уже есть. У нас пока <code>main</code> и <code>origin/main</code> указывают на <code>ed46543</code>.</p>
     <p>Отсутствие числа у стрелки вниз ещё ничего не доказывает: локальные сведения могли устареть. В палитре команд выберите <b>Git: Fetch</b> и, если предложено, укажите <code>origin</code>. В Graph также есть действие <b>Fetch From All Remotes</b>. Оно обновляет сведения из всех remotes; у нас настроен только origin.</p>
+    <details class="more"><summary>Fetch в графе по шагам</summary>
+      <ol class="steps"><li>В заголовке <b>Graph</b> нажмите <b>Fetch From All Remotes</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-graph-fetch.jpg" alt="Эта кнопка получает сведения об удалённых ветках." loading="lazy"><figcaption>Эта кнопка получает сведения об удалённых ветках.</figcaption></figure>
+      <ol class="steps" start="2"><li>Найдите <b>Incoming Changes</b> и сравните положение <code>main</code> и <code>origin/main</code>.</li></ol>
+      <figure class="shot"><img src="assets/click-fetch-result.jpg" alt="Новый коммит находится у origin/main. Метка main осталась у прежней вершины." loading="lazy"><figcaption>Новый коммит находится у origin/main. Метка main осталась у прежней вершины.</figcaption></figure>
+    </details>
     <div class="command">Кнопка Graph в опыте выполнила <code>git fetch --all</code> — обновление из всех настроенных remotes. Для одного <code>origin</code> соответствует задаче <code>git fetch origin</code>.</div>
     <p>Копию нового документа можно получить для просмотра, пока свой экземпляр остаётся прежним. Так же можно сначала получить историю коллеги, сохранив положение своей ветки.</p>
     <p><span class="term">Fetch</span> получает недостающие объекты и обновляет локальные ссылки на удалённые ветки. Он не включает полученную историю в текущую локальную ветку и не переписывает её рабочие файлы. Поэтому после Fetch мы можем увидеть новый коммит в Graph, хотя его файла ещё нет в рабочей папке.</p>
@@ -304,6 +344,18 @@
     </figure>
     <p>После получения новой редакции документа её можно принять в свой рабочий экземпляр. В Git этому соответствует включение полученных коммитов в текущую ветку.</p>
     <p><span class="term">Pull</span> сначала получает удалённую историю, а затем включает её в текущую ветку. Отдельный Fetch перед ним не обязателен: мы выполнили его в предыдущем разделе, чтобы разделить два механизма и увидеть промежуточное состояние.</p>
+    <details class="more"><summary>Отдельный Pull и проверка файла по шагам</summary>
+      <ol class="steps"><li>В панели <b>Graph</b> нажмите отдельную стрелку вниз <b>Pull</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-graph-pull.jpg" alt="У origin/main есть входящий коммит, который предстоит включить." loading="lazy"><figcaption>У origin/main есть входящий коммит, который предстоит включить.</figcaption></figure>
+      <ol class="steps" start="2"><li>После завершения проверьте обе метки в графе.</li></ol>
+      <figure class="shot"><img src="assets/click-pull-result.jpg" alt="Метка main и облако origin/main теперь у нового коммита." loading="lazy"><figcaption>Метка main и облако origin/main теперь у нового коммита.</figcaption></figure>
+      <ol class="steps" start="3"><li>Перейдите в <b>Explorer</b> через верхний значок слева.</li></ol>
+      <figure class="shot"><img src="assets/click-open-explorer.jpg" alt="Explorer показывает файлы, доступные в текущей рабочей папке." loading="lazy"><figcaption>Explorer показывает файлы, доступные в текущей рабочей папке.</figcaption></figure>
+      <ol class="steps" start="4"><li>Нажмите файл <b>news.txt</b> в списке.</li></ol>
+      <figure class="shot"><img src="assets/click-open-news.jpg" alt="После Pull этот файл содержит полученное изменение." loading="lazy"><figcaption>После Pull этот файл содержит полученное изменение.</figcaption></figure>
+      <ol class="steps" start="5"><li>Проверьте добавленную строку в редакторе.</li></ol>
+      <figure class="shot"><img src="assets/click-news-result.jpg" alt="В этой серии пришла строка «Вторник: практика по веткам»." loading="lazy"><figcaption>В этой серии пришла строка «Вторник: практика по веткам».</figcaption></figure>
+    </details>
     <div class="command">При нажатии Pull VS Code выполнил: <code>git pull --tags origin main</code>. На уровне обычной задачи — <code>git pull</code> с уже настроенным upstream. Дополнительный <code>--tags</code> относится к получению тегов; он не означает отправку тегов.</div>
     <p>В этом опыте наша ветка не содержит собственных новых коммитов. Поэтому Git передвигает <code>main</code> вперёд по уже существующей линии — это fast-forward, знакомый по слиянию веток. Нового коммита слияния не возникает.</p>
     <figure class="scheme diagram" aria-label="Pull после fetch: локальная main перемещается с ed46543 к 8ac8f46 и получает файл news.txt">
@@ -379,6 +431,23 @@ git push origin main:main</pre>
       <img src="assets/14-final-file.png" alt="Файл news.txt после второго Sync: Понедельник: занятие по Git; Вторник: практика по веткам" width="1440" height="270" loading="lazy">
       <figcaption>В news.txt теперь две строки. Вторая пришла вместе с коммитом ace6723.</figcaption>
     </figure>
+    <details class="more"><summary>Sync Changes по шагам в обоих направлениях</summary>
+      <p>Это отдельная серия кадров на копии сайта-визитки. В ней второй Sync получает третью запись расписания.</p>
+      <ol class="steps"><li>При одном исходящем коммите нажмите <b>Sync Changes</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-sync-button.jpg" alt="Стрелка вверх рядом с единицей показывает исходящий коммит." loading="lazy"><figcaption>Стрелка вверх рядом с единицей показывает исходящий коммит.</figcaption></figure>
+      <ol class="steps" start="2"><li>В предупреждении о получении и отправке для <code>origin/main</code> нажмите <b>OK</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-sync-confirm.jpg" alt="Рамка выделяет подтверждение текущей операции." loading="lazy"><figcaption>Рамка выделяет подтверждение текущей операции.</figcaption></figure>
+      <ol class="steps" start="3"><li>Сверьте вершину отправленной ветки в графе.</li></ol>
+      <figure class="shot"><img src="assets/click-sync-result.jpg" alt="После отправки main и origin/main совпадают у нового коммита." loading="lazy"><figcaption>После отправки main и origin/main совпадают у нового коммита.</figcaption></figure>
+      <ol class="steps" start="4"><li>Когда коллега отправил изменение, нажмите <b>Fetch From All Remotes</b> в графе.</li></ol>
+      <figure class="shot"><img src="assets/click-pre-sync-fetch.jpg" alt="Кнопка обновляет сведения о коммитах на удалённой стороне." loading="lazy"><figcaption>Кнопка обновляет сведения о коммитах на удалённой стороне.</figcaption></figure>
+      <ol class="steps" start="5"><li>При одном входящем коммите нажмите <b>Sync Changes</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-incoming-sync.jpg" alt="Стрелка вниз рядом с единицей показывает входящий коммит." loading="lazy"><figcaption>Стрелка вниз рядом с единицей показывает входящий коммит.</figcaption></figure>
+      <ol class="steps" start="6"><li>Подтвердите второй обмен кнопкой <b>OK</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-second-sync-confirm.jpg" alt="VS Code показывает подтверждение для того же origin/main." loading="lazy"><figcaption>VS Code показывает подтверждение для того же origin/main.</figcaption></figure>
+      <ol class="steps" start="7"><li>Сверьте полученную строку в <code>news.txt</code>.</li></ol>
+      <figure class="shot"><img src="assets/click-second-sync-result.jpg" alt="После второго Sync в файле появилась строка «Среда: проверка удалённой ветки»." loading="lazy"><figcaption>После второго Sync в файле появилась строка «Среда: проверка удалённой ветки».</figcaption></figure>
+    </details>
     <details class="more"><summary>Почему перед Sync полезно отдельно выполнить Fetch</summary>
       <p>Fetch обновляет граф, и вы видите, ожидается ли только отправка, только получение или обе стороны ушли вперёд. Если одновременно есть входящие и исходящие коммиты, ветки разошлись. Такой случай требует отдельного разбора; здесь мы его не выполняем.</p>
       <p>Отдельный Fetch не блокирует удалённый репозиторий: после него коллега всё ещё может отправить новый коммит. Поэтому результат каждой операции нужно проверять, даже если до нажатия граф был понятен.</p>
@@ -404,6 +473,12 @@ git push origin main:main</pre>
       </table>
     </div>
     <p>После Push откройте <b>нужный репозиторий и нужную ветку</b> в браузере. Обновите страницу. Найдите сообщение и короткий хеш последнего коммита. Откройте изменённый файл: опубликованная версия должна содержать строки из отправленного коммита. Короткий хеш отображается рядом с последним сообщением коммита — как на кадрах GitHub выше. В Graph откройте сведения о своём последнем коммите и сравните хеши.</p>
+    <details class="more"><summary>Как открыть журнал Git</summary>
+      <ol class="steps"><li>В палитре команд выберите <b>Git: Show Git Output</b>.</li></ol>
+      <figure class="shot"><img src="assets/click-show-git-output.jpg" alt="Команда открывает канал Git во вкладке Output." loading="lazy"><figcaption>Команда открывает канал Git во вкладке Output.</figcaption></figure>
+      <ol class="steps" start="2"><li>В журнале найдите строку последней операции.</li></ol>
+      <figure class="shot"><img src="assets/click-git-output.jpg" alt="Строка git pull показывает команду получения для ветки main." loading="lazy"><figcaption>Строка git pull показывает команду получения для ветки main.</figcaption></figure>
+    </details>
     <p>Если что-то не сошлось, откройте палитру → <b>Git: Show Git Output</b>. Журнал показывает конкретную команду и ответ Git. Ошибка доступа, отклонённый Push и требование разрешить конфликт — разные ситуации. Ни для одной из них не нужно сразу выбирать Force Push.</p>
     <details class="more"><summary>Положение веток после каждого действия</summary>
       <p>В таблице — устойчивые состояния последовательного опыта. Содержимое каждой ячейки — короткий хеш коммита на вершине соответствующей ветки. В истории все пять коммитов идут по одной линии.</p>

@@ -8,7 +8,7 @@
 <header class="chapter-head"><span class="chapter-num">4.5</span><h1>Если ветки<br>разошлись</h1><p class="lead">В главе разобрано, почему Git отклоняет отправку, когда в двух рабочих копиях появились разные коммиты. На локальном стенде проверены Fetch, слияние и rebase, разрешение конфликта, отмена операции и повторный Push.</p>
 </header>
 <dl class="passport"><div><dt>Категория</dt><dd>Связь с удалённым репозиторием</dd></div><div><dt>Уже знакомо</dt><dd>Коммит, ветка, merge, конфликт, rebase, push / pull / fetch</dd></div><div><dt>Что получится</dt><dd>Объединённая история без принудительной отправки</dd></div><div><dt>Время</dt><dd>Около часа; Git, Python 3 и VS Code</dd></div></dl>
-<aside class="notice45" aria-label="Статус проверки материала"><b>Редакторская версия: проверка интерфейса не завершена</b><p>Опыты и хеши проверены запуском. Настоящие кадры редактора конфликта сняты в VS Code 1.138.0. Съёмка Push, Fetch, графа и запуска merge/rebase заблокирована Restricted Mode; изменение доверия запрещено средой. Эти действия описаны по встроенным командам VS Code, но не выданы за проверенные нажатия. До включения главы в книгу нужны кадры и очная проверка этих шагов.</p>
+<aside class="notice45" aria-label="Как читать кадры и схемы"><b>Кадры VS Code и схемы Git</b><p>Нажмите на кадр, чтобы увеличить его. Схемы и фрагменты вывода взяты из автоматического повтора. В нём время создания коммитов зафиксировано, поэтому итоговые хеши merge и rebase могут отличаться от хешей на кадрах и в вашей копии. Связи между коммитами проверяются по графу.</p>
 </aside>
 <section class="gist45" aria-label="Суть за две минуты"><div><b>Два экземпляра плана</b><p>В каждый внесли свою правку. Новая дата одного экземпляра не делает второй ненужным.</p>
 </div><div><b>Сначала сверка</b><p>Fetch получает чужие коммиты. После этого видно, какие изменения есть только с одной стороны.</p>
@@ -22,7 +22,7 @@
 <li><a href="#s5">Включить изменения через merge</a></li>
 <li><a href="#s6">Проверить и отправить</a></li>
 <li><a href="#s7">Независимый вариант: rebase</a></li>
-<li><a href="#s8">Конфликт, продолжение и отмена</a></li>
+<li><a href="#s8">Конфликт, отмена и продолжение</a></li>
 <li><a href="#s9">Новые хеши и повторная отправка</a></li>
 <li><a href="#s10">Частые ошибки</a></li>
 <li><a href="#s11">Проверьте себя</a></li>
@@ -49,8 +49,17 @@
 
 <p><code>python3</code> запускает Python. Файл <code>lab.py</code> — скачанный сценарий. Параметр <code>--root</code> задаёт папку стенда, действие <code>setup</code> создаёт bare и два клона. В Windows команда Python может называться <code>python</code>. Для подготовки нужен терминал. Команда Clone в VS Code не создаёт bare. Сценарий также воспроизводит две расходящиеся истории с фиксированными датами.</p>
 
-<ol class="steps"><li>В VS Code выберите <b>File → Open Folder…</b> и откройте только <code>git45-lab/work-a</code>. В названии папки проверьте <code>work-a</code>.</li>
-<li>До любых Git-действий проверьте путь удалённого репозитория. Во внешнем терминале перейдите в <code>work-a</code> и выполните команду ниже. Конец ответа должен быть <code>git45-lab/origin.git</code>, без <code>https://</code> и <code>git@github.com</code>.</li>
+<ol class="steps">
+<li>В VS Code нажмите <b>F1</b>, чтобы открыть палитру команд. Введите <b>File: Open Folder</b> и выберите <b>File: Open Folder…</b>.
+<figure class="shot"><img src="assets/click-open-folder.jpg" alt="Команда File: Open Folder в палитре VS Code" loading="lazy"><figcaption>Команда открытия папки в палитре.</figcaption></figure>
+</li>
+<li>В окне выбора перейдите в папку стенда и выберите <code>work-a</code>. В macOS сочетание <b>⇧⌘G</b> открывает поле, в которое можно ввести полный путь.
+<figure class="shot"><img src="assets/click-folder-path.jpg" alt="Пути к work-a и work-b в диалоге перехода в папку macOS" loading="lazy"><figcaption>Путь к рабочей копии <code>git45-lab/work-a</code>.</figcaption></figure>
+</li>
+<li>Нажмите <b>Открыть</b> и проверьте, что в VS Code открылась папка <code>work-a</code>.
+<figure class="shot"><img src="assets/click-open-folder-button.jpg" alt="Кнопка «Открыть» для выбранной папки work-a" loading="lazy"><figcaption>Подтверждение выбора папки <code>work-a</code>.</figcaption></figure>
+</li>
+<li>Перед первым Push проверьте адрес <code>origin</code>. Во внешнем терминале перейдите в <code>work-a</code> и выполните команду ниже. Ответ должен быть локальным путём, который заканчивается на <code>git45-lab/origin.git</code>.</li>
 </ol><figure class="code code--out"><figcaption>Проверка: только локальный адрес</figcaption><pre><code>git remote get-url origin</code></pre></figure>
 
 <p><code>remote get-url origin</code> печатает адрес, ничего не отправляя. Все дальнейшие команды Git выполняются из <code>work-a</code>, кроме явно помеченной проверки второй копии. Рабочие файлы перед началом чистые. На реальном проекте сначала сохраните свою работу отдельным коммитом или stash; незакоммиченные правки нельзя терять при устранении расхождения.</p>
@@ -61,7 +70,7 @@
 <figure class="code code--out"><figcaption>Автоматический повтор в другой новой папке</figcaption><pre><code>python3 lab.py --root ../git45-repeat setup
 python3 replay.py --root ../git45-repeat</code></pre></figure>
 
-<p><code>replay.py</code> проверяет, что <code>origin</code> — bare внутри выбранного стенда. Воспроизведение использует команды вместо кнопок только для автоматической проверки. <a href="assets/setup.log">Журнал подготовки</a>, <a href="assets/replay.log">журнал опыта</a> и <a href="assets/states.json">состояния Git</a> сохранены с реального запуска. Пути в журналах относятся к авторскому временному стенду. Имена, даты и хеши фиксированы для Git 2.51.1; другой алгоритм слияния или версия Git могут изменить итоговый хеш.</p>
+<p><code>replay.py</code> проверяет, что <code>origin</code> — bare внутри выбранного стенда. Затем сценарий проводит опыт командами Git. <a href="assets/setup.log">Журнал подготовки</a>, <a href="assets/replay.log">журнал повтора</a> и <a href="assets/states.json">состояния Git</a> записаны при запуске с Git 2.51.1. Пути в журналах относятся к временному стенду автора.</p>
 </details>
 
 <p class="step-done"><b>Что получилось.</b> Открыта копия <code>work-a</code>, а её <code>origin</code> указывает на локальную папку стенда. Подготовленные изменения сайта не касаются.</p>
@@ -96,14 +105,23 @@ python3 replay.py --root ../git45-repeat</code></pre></figure>
 
 <p>На общей странице расписания уже записан кабинет из экземпляра B. Замена страницы только экземпляром A убрала бы запись B. Для обычного Push текущая удалённая вершина должна входить в историю отправляемой вершины. Тогда удалённую ссылку можно передвинуть вперёд с сохранением всех прежних коммитов. Это обновление <b>fast-forward</b>.</p>
 
-<ol class="steps"><li>В панели <b>Source Control</b> откройте меню <b>… → Pull, Push → Push</b>. Если расположение меню отличается, откройте палитру команд через <b>F1</b> и найдите <b>Git: Push</b>. Это одна операция — отправка текущей ветки.</li>
-<li>При отказе не соглашайтесь на автоматическую синхронизацию и не выбирайте <b>Push (Force)</b>. Для разбора нам нужен отдельный Fetch.</li>
+<ol class="steps">
+<li>Откройте <b>Source Control</b> на боковой панели. Проверьте, что в левом нижнем углу указана ветка <code>merge-demo</code>.
+<figure class="shot"><img src="assets/click-source-control.jpg" alt="Значок Source Control на боковой панели VS Code" loading="lazy"><figcaption>Переключатель <b>Source Control</b> открывает панель Git.</figcaption></figure>
+</li>
+<li>Вызовите палитру через <b>F1</b> и выполните <b>Git: Push</b>. Команда отправляет текущую ветку.
+<figure class="shot"><img src="assets/click-rejected-push.jpg" alt="Команда Git: Push в палитре VS Code" loading="lazy"><figcaption>Первая попытка отправки <code>merge-demo</code>.</figcaption></figure>
+</li>
+<li>В диалоге отказа нажмите <b>Show Command Output</b>. В журнале найдите строку с <code>[rejected]</code>.
+<figure class="shot"><img src="assets/click-show-command-output.jpg" alt="Кнопка Show Command Output в диалоге отказа Push" loading="lazy"><figcaption>Кнопка открывает журнал команды Git.</figcaption></figure>
+<figure class="shot"><img src="assets/click-rejected-output.jpg" alt="Строка rejected с причиной non-fast-forward в журнале Git" loading="lazy"><figcaption>Отказ отправки <code>merge-demo</code> с причиной <code>non-fast-forward</code>.</figcaption></figure>
+</li>
 </ol>
-<p>Операции соответствует <code>git push origin merge-demo</code>. Реальный первый запуск дал следующий фрагмент:</p>
-<figure class="code code--out"><figcaption>Отказ до Fetch; точная причина в этом прогоне</figcaption><pre><code>! [rejected]        merge-demo -&gt; merge-demo (fetch first)
+<p>Операции соответствует <code>git push origin merge-demo</code>. В автоматическом повторе до Fetch Git вывел <code>fetch first</code> («сначала получите изменения»).</p>
+<figure class="code code--out"><figcaption>Отказ до Fetch в автоматическом повторе</figcaption><pre><code>! [rejected]        merge-demo -&gt; merge-demo (fetch first)
 error: failed to push some refs</code></pre></figure>
 
-<p>Это отказ от non-fast-forward обновления: <code>c6438d4</code> не является предком <code>d6d9d74</code>. В нашем прогоне Git напечатал <code>fetch first</code>, потому что чужого коммита ещё не было в A. После Fetch при той же попытке формулировка может быть <code>non-fast-forward</code>. Отказ не изменил коммиты, локальную ветку или bare: действует предыдущая схема.</p>
+<p>Оба сообщения относятся к одному расхождению. У двух вершин общий предок, а коммит <code>c6438d4</code> находится на отдельной линии от <code>d6d9d74</code>. Обновление удалённой ветки на коммит A исключило бы коммит B из её истории.</p>
 
 <details class="more"><summary>Почему не нажимаем Sync и не используем force push</summary><p><b>Sync</b> объединяет получение/включение изменений и отправку. Способ включения зависит от настроек, в том числе <code>git.rebaseWhenSync</code>. Здесь мы сначала смотрим историю и сами выбираем merge либо rebase.</p>
 <p>Принудительная отправка может переставить удалённую ветку так, что коммиты B перестанут быть достижимы из неё. Это не включение чужой работы. В обоих вариантах достаточно обычного Push: переносим только свои неопубликованные коммиты.</p>
@@ -116,10 +134,15 @@ error: failed to push some refs</code></pre></figure>
 
 <p>При сверке двух экземпляров можно сначала прочитать чужие правки, не вписывая их в свой экземпляр. <b>Fetch</b> получает объекты Git и обновляет remote-tracking ссылки. Обычный Fetch в нашем опыте не переставляет текущую локальную ветку и не меняет рабочие файлы.</p>
 
-<ol class="steps"><li>Через <b>F1</b> выполните <b>Git: Fetch</b>. Соответствующая команда — <code>git fetch origin</code>.</li>
-<li>В панели Source Control откройте представление <b>Source Control Graph</b>. Найдите подписи <code>merge-demo</code> и <code>origin/merge-demo</code>. В журнале есть обе ветки стенда; для этого шага рассматривайте только <code>merge-demo</code>.</li>
+<ol class="steps">
+<li>Через <b>F1</b> выполните <b>Git: Fetch</b>. Этой операции соответствует <code>git fetch origin</code>.
+<figure class="shot"><img src="assets/click-merge-fetch.jpg" alt="Команда Git: Fetch в палитре VS Code" loading="lazy"><figcaption>Получение коммитов из <code>origin</code>.</figcaption></figure>
+</li>
+<li>В разделе <b>Graph</b> панели Source Control найдите вершины локальной и полученной линий <code>merge-demo</code>. Сверьте их с родителями на схеме ниже.
+<figure class="shot"><img src="assets/click-diverged-graph.jpg" alt="Граф разошедшихся линий merge-demo в Source Control" loading="lazy"><figcaption>Граф <code>merge-demo</code> после Fetch.</figcaption></figure>
+</li>
 </ol>
-<p>После Fetch ссылка <code>origin/merge-demo</code> передвинулась с <code>ed8f2b4</code> на <code>c6438d4</code>. HEAD и локальная ветка остались на <code>d6d9d74</code>. Вот обновлённая схема.</p>
+<p>В графе <b>Outgoing Changes</b> отмечает свою линию, а <b>Incoming Changes</b> — полученную. Ссылка <code>origin/merge-demo</code> передвинулась с <code>ed8f2b4</code> на <code>c6438d4</code>. HEAD и локальная ветка остались на <code>d6d9d74</code>.</p>
 <figure class="scheme hist45"><svg viewBox="0 0 320 205" role="img" aria-label="После Fetch: в A получены оба потомка общего коммита."><defs><marker id="arrow-4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M77 62 L160 133" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-4)"/><path d="M243 62 L160 133" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-4)"/><g><title>d6d9d74: локальный</title><rect x="15" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="77" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">d6d9d74</text><text x="77" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">локальный</text></g><g><title>c6438d4: удалённый</title><rect x="181" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="243" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">c6438d4</text><text x="243" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">удалённый</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="133" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="152" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="168" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>merge-demo → d6d9d74</code></div><div><b>Копия</b><code>origin/merge-demo → c6438d4</code></div><div><b>HEAD</b><code>→ merge-demo → d6d9d74</code></div><div><b>Bare</b><code>merge-demo → c6438d4</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
 <figcaption>После Fetch: в A получены оба потомка общего коммита.</figcaption></figure>
 
@@ -133,7 +156,7 @@ git rev-list --left-right --count HEAD...@{u}
 <p>Если ветка не имеет upstream, выражение <code>@{u}</code> не сработает. В нашем стенде связь локальной ветки с upstream уже настроена. Для явного сравнения можно заменить его на <code>origin/merge-demo</code>.</p>
 </details>
 
-<details class="more simple"><summary>По-простому: что обновил Fetch</summary><p>У вас есть свой экземпляр плана и записка «какой экземпляр сейчас общий». Fetch приносит новую копию общей истории и исправляет записку. Ваш экземпляр пока не переделан. Что есть что: свой экземпляр — <code>merge-demo</code>, записка — <code>origin/merge-demo</code>, общий экземпляр — ветка внутри bare. В отличие от бумажной записки Git также загружает сами недостающие коммиты.</p>
+<details class="more simple"><summary>Какие данные обновляет Fetch</summary><p>У вас есть свой экземпляр плана и записка «какой экземпляр сейчас общий». Fetch приносит новую копию общей истории и исправляет записку. Ваш экземпляр пока не переделан. Что есть что: свой экземпляр — <code>merge-demo</code>, записка — <code>origin/merge-demo</code>, общий экземпляр — ветка внутри bare. В отличие от бумажной записки Git также загружает сами недостающие коммиты.</p>
 </details>
 
 <p>Обе правки нужны. Сначала включим их способом, сохраняющим исходные коммиты.</p>
@@ -143,17 +166,24 @@ git rev-list --left-right --count HEAD...@{u}
 
 <p>К двум экземплярам плана можно составить согласованный третий, в котором учтены оба. <b>Merge</b> в разошедшейся истории создаёт коммит с двумя родителями. В нашем случае правки затронули разные файлы, поэтому конфликт не возник.</p>
 
-<ol class="steps"><li>Проверьте текущую ветку: <code>merge-demo</code>.</li>
-<li>Через <b>F1 → Git: Merge…</b> выберите <code>origin/merge-demo</code>. Выбор <code>merge-demo</code> означал бы слияние ветки с самой собой.</li>
-<li>Если откроется сообщение коммита, сохраните сообщение слияния и подтвердите завершение. Проверьте, что появился новый коммит и нет незавершённой операции.</li>
+<ol class="steps">
+<li>Оставаясь на <code>merge-demo</code>, через <b>F1</b> выполните <b>Terminal: Create New Terminal</b>. Терминал откроется в рабочей папке <code>work-a</code>.
+<figure class="shot"><img src="assets/click-new-terminal.jpg" alt="Команда Terminal: Create New Terminal в палитре VS Code" loading="lazy"><figcaption>Открытие встроенного терминала VS Code.</figcaption></figure>
+</li>
+<li>Введите <code>git merge --no-edit origin/merge-demo</code> и нажмите <b>Enter</b>. Имя <code>origin/merge-demo</code> задаёт полученную линию. Параметр <code>--no-edit</code> оставляет стандартное сообщение коммита слияния.
+<figure class="shot"><img src="assets/click-merge-typed.jpg" alt="В терминале набрана команда git merge --no-edit origin/merge-demo" loading="lazy"><figcaption>Команда слияния в терминале <code>work-a</code>.</figcaption></figure>
+</li>
+<li>Проверьте результат в разделе <b>Graph</b>. На вершине <code>merge-demo</code> появился коммит слияния с сообщением <code>Merge remote-tracking branch…</code>. От него расходятся линии к двум родительским коммитам.
+<figure class="shot"><img src="assets/click-merge-result.jpg" alt="Коммит слияния на вершине merge-demo в графе VS Code" loading="lazy"><figcaption>Коммит слияния над исходными линиями.</figcaption></figure>
+</li>
 </ol>
-<p>Эквивалент проверочного запуска — <code>git merge --no-edit origin/merge-demo</code>: <code>--no-edit</code> принимает стандартное сообщение без запуска редактора. Результат — <code>Merge made by the 'ort' strategy.</code> Новая вершина имеет два родителя:</p>
+<p>В автоматическом повторе новый коммит получил хеш <code>a1597da</code>. Две стрелки на схеме показывают его родителей.</p>
 <figure class="scheme hist45"><svg viewBox="0 0 320 275" role="img" aria-label="После merge: a1597da объединяет d6d9d74 и c6438d4."><defs><marker id="arrow-5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M160 57 L77 108" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-5)"/><path d="M160 57 L243 108" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-5)"/><path d="M77 152 L160 203" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-5)"/><path d="M243 152 L160 203" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-5)"/><g><title>a1597da: слияние</title><rect x="98" y="13" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="32" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">a1597da</text><text x="160" y="48" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">слияние</text></g><g><title>d6d9d74: локальный</title><rect x="15" y="108" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="77" y="127" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">d6d9d74</text><text x="77" y="143" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">локальный</text></g><g><title>c6438d4: удалённый</title><rect x="181" y="108" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="243" y="127" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">c6438d4</text><text x="243" y="143" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">удалённый</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="203" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="222" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="238" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>merge-demo → a1597da</code></div><div><b>Копия</b><code>origin/merge-demo → c6438d4</code></div><div><b>HEAD</b><code>→ merge-demo → a1597da</code></div><div><b>Bare</b><code>merge-demo → c6438d4</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
 <figcaption>После merge: a1597da объединяет d6d9d74 и c6438d4.</figcaption></figure>
 
 <p>От <code>a1597da</code> идут две стрелки: к своей линии и к полученной. Исходные хеши <code>d6d9d74</code> и <code>c6438d4</code> сохранились. В рабочей папке теперь есть и <code>notes.txt</code>, и <code>contact.txt</code>. Remote-tracking ссылка ещё на B: операция merge ничего не отправляет.</p>
 
-<details class="more simple"><summary>По-простому: почему ahead теперь равен двум</summary><p>От полученной вершины B в локальной истории добавились два достижимых коммита: прежний локальный <code>d6d9d74</code> и само слияние <code>a1597da</code>. Поэтому результат сравнения — <code>2 / 0</code>, хотя после Fetch была выполнена одна команда merge. Что есть что: два исходных экземпляра — родители, согласованный экземпляр — коммит слияния. Git хранит ссылки на родителей; слияние не склеивает два старых коммита в один.</p>
+<details class="more simple"><summary>Почему ahead теперь равен двум</summary><p>От полученной вершины B в локальной истории добавились два достижимых коммита: прежний локальный <code>d6d9d74</code> и само слияние <code>a1597da</code>. Поэтому результат сравнения — <code>2 / 0</code>, хотя после Fetch была выполнена одна команда merge. Что есть что: два исходных экземпляра — родители, согласованный экземпляр — коммит слияния. Git хранит ссылки на родителей; слияние не склеивает два старых коммита в один.</p>
 </details>
 
 <p>Граф объединён, но перед отправкой нужно проверить содержимое результата.</p>
@@ -163,11 +193,16 @@ git rev-list --left-right --count HEAD...@{u}
 
 <p>После согласования расписания проверяют содержание записей. В Git успешное слияние тоже не заменяет проверку файлов.</p>
 
-<ol class="steps"><li>Откройте в проводнике VS Code <code>notes.txt</code> и <code>contact.txt</code>: ожидаются строки <code>Bring laptop</code> и <code>Room 204</code>. Source Control должен быть без незакоммиченных файлов.</li>
-<li>У проекта с кодом запустите его тесты или сборку. Наш стенд содержит только текст; здесь проверяется содержимое обоих файлов и отсутствие ошибок пробелов командой <code>git diff --check</code>.</li>
-<li>Повторите <b>Git: Push</b>. Затем выполните <b>Git: Fetch</b> и снова сравните ветки.</li>
+<ol class="steps">
+<li>Проверьте оба файла. В <code>notes.txt</code> должна быть строка <code>Bring laptop</code>, в <code>contact.txt</code> — <code>Room 204</code>. Команда <code>git status --short</code> при чистом рабочем дереве ничего не выводит.</li>
+<li>Через <b>F1</b> снова выполните <b>Git: Push</b>.
+<figure class="shot"><img src="assets/click-merge-push.jpg" alt="Команда Git: Push после слияния в merge-demo" loading="lazy"><figcaption>Отправка истории с новым коммитом слияния.</figcaption></figure>
+</li>
+<li>Проверьте положение веток после отправки. Для обновления сведений выполните <code>git fetch origin</code>. Затем сравните ссылки в графе или в терминале.
+<figure class="shot"><img src="assets/click-merge-pushed.jpg" alt="Граф merge-demo без группы Outgoing Changes после Push" loading="lazy"><figcaption>После Push в графе <code>merge-demo</code> исчезла группа <b>Outgoing Changes</b>.</figcaption></figure>
+</li>
 </ol>
-<p>В проверочном запуске <code>git push origin merge-demo</code> ответил <code>c6438d4..a1597da merge-demo → merge-demo</code>. Две точки обозначают обычное продвижение, без принудительной замены. Теперь обе ссылки на одном коммите.</p>
+<p>В автоматическом повторе <code>git push origin merge-demo</code> ответил <code>c6438d4..a1597da merge-demo → merge-demo</code>. Две точки обозначают обычное продвижение. Обе ссылки указывают на один коммит.</p>
 <figure class="scheme hist45"><svg viewBox="0 0 320 275" role="img" aria-label="После успешного Push: обе стороны на a1597da."><defs><marker id="arrow-6" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M160 57 L77 108" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-6)"/><path d="M160 57 L243 108" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-6)"/><path d="M77 152 L160 203" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-6)"/><path d="M243 152 L160 203" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-6)"/><g><title>a1597da: слияние</title><rect x="98" y="13" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="32" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">a1597da</text><text x="160" y="48" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">слияние</text></g><g><title>d6d9d74: локальный</title><rect x="15" y="108" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="77" y="127" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">d6d9d74</text><text x="77" y="143" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">локальный</text></g><g><title>c6438d4: удалённый</title><rect x="181" y="108" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="243" y="127" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">c6438d4</text><text x="243" y="143" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">удалённый</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="203" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="222" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="238" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>merge-demo → a1597da</code></div><div><b>Копия</b><code>origin/merge-demo → a1597da</code></div><div><b>HEAD</b><code>→ merge-demo → a1597da</code></div><div><b>Bare</b><code>merge-demo → a1597da</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
 <figcaption>После успешного Push: обе стороны на a1597da.</figcaption></figure>
 
@@ -183,8 +218,13 @@ git rev-list --left-right --count HEAD...@{u}
 
 <p>Свою ещё не переданную правку расписания можно заново внести в уже обновлённый общий экземпляр. Так работает <b>rebase</b>: Git повторно применяет изменения локальных коммитов поверх выбранной базы. Для опубликованной общей ветки такой перенос без согласования не подходит.</p>
 
-<ol class="steps"><li>В левом нижнем углу VS Code нажмите имя ветки и переключитесь на <code>rebase-demo</code>. Рабочее дерево перед переключением должно быть чистым.</li>
-<li>Выполните <b>Git: Fetch</b> и рассмотрите <code>rebase-demo</code> с <code>origin/rebase-demo</code>. Это другая ветка от исходного плана; коммиты опыта merge в неё не входят.</li>
+<ol class="steps">
+<li>При чистом рабочем дереве нажмите имя ветки в левом нижнем углу VS Code.
+<figure class="shot"><img src="assets/click-branch-switcher.jpg" alt="Имя текущей ветки merge-demo в строке состояния VS Code" loading="lazy"><figcaption>Переключатель веток в строке состояния.</figcaption></figure>
+</li>
+<li>Выберите локальную ветку <code>rebase-demo</code>. Последний Fetch получил из <code>origin</code> коммиты обеих веток стенда.
+<figure class="shot"><img src="assets/click-choose-rebase-branch.jpg" alt="Локальная ветка rebase-demo в списке выбора веток" loading="lazy"><figcaption>Выбор локальной ветки <code>rebase-demo</code>.</figcaption></figure>
+</li>
 </ol>
 <details class="more"><summary>Как подготовлена независимая ветка</summary><p>От общего исходного коммита A изменила время с 10:00 на 11:00 и получила <code>1e0264a</code>. До отправки B состояние было таким:</p>
 <figure class="scheme hist45"><svg viewBox="0 0 320 185" role="img" aria-label="После локального коммита A в rebase-demo."><defs><marker id="arrow-7" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M160 62 L160 113" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-7)"/><g><title>1e0264a: локальный</title><rect x="98" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">1e0264a</text><text x="160" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">локальный</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="113" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="132" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="148" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>rebase-demo → 1e0264a</code></div><div><b>Копия</b><code>origin/rebase-demo → ed8f2b4</code></div><div><b>HEAD</b><code>→ rebase-demo → 1e0264a</code></div><div><b>Bare</b><code>rebase-demo → ed8f2b4</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
@@ -197,77 +237,111 @@ git rev-list --left-right --count HEAD...@{u}
 <figure class="scheme hist45"><svg viewBox="0 0 320 205" role="img" aria-label="До rebase: 11:00 только у A, 12:00 только у B."><defs><marker id="arrow-8" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M77 62 L160 133" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-8)"/><path d="M243 62 L160 133" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-8)"/><g><title>1e0264a: локальный</title><rect x="15" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="77" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">1e0264a</text><text x="77" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">локальный</text></g><g><title>a36fc4c: удалённый</title><rect x="181" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="243" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">a36fc4c</text><text x="243" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">удалённый</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="133" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="152" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="168" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>rebase-demo → 1e0264a</code></div><div><b>Копия</b><code>origin/rebase-demo → a36fc4c</code></div><div><b>HEAD</b><code>→ rebase-demo → 1e0264a</code></div><div><b>Bare</b><code>rebase-demo → a36fc4c</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
 <figcaption>До rebase: 11:00 только у A, 12:00 только у B.</figcaption></figure>
 
-<ol class="steps"><li>Оставаясь на <code>rebase-demo</code>, выполните <b>F1 → Git: Rebase Branch…</b> и выберите <code>origin/rebase-demo</code> как базу. Не выбирайте локальную <code>merge-demo</code>.</li>
-<li>При остановке на конфликте не запускайте новый merge или pull. Откройте <code>plan.txt</code> и разрешите текущую операцию либо отмените её.</li>
+<ol class="steps">
+<li>Оставаясь на <code>rebase-demo</code>, откройте палитру через <b>F1</b> и выполните <b>Git: Rebase Branch…</b>.
+<figure class="shot"><img src="assets/click-rebase-command.jpg" alt="Команда Git: Rebase Branch в палитре VS Code" loading="lazy"><figcaption>Запуск rebase для текущей ветки.</figcaption></figure>
+</li>
+<li>Выберите <code>origin/rebase-demo (upstream)</code> как новую базу. Это отслеживаемая ссылка, полученная при Fetch.
+<figure class="shot"><img src="assets/click-rebase-origin.jpg" alt="Строка origin/rebase-demo в списке баз для rebase" loading="lazy"><figcaption>Выбор полученной линии <code>origin/rebase-demo</code>.</figcaption></figure>
+</li>
 </ol>
-<p>В проверочном запуске использована команда <code>git rebase origin/rebase-demo</code>. Она остановилась с сообщением <code>could not apply 1e0264a... Move start to 11:00</code>. Разберём эту остановку и безопасный выход из неё.</p>
+<p>Этому действию соответствует <code>git rebase origin/rebase-demo</code>. В автоматическом повторе команда остановилась с сообщением <code>could not apply 1e0264a... Move start to 11:00</code>. Сначала проверим отмену операции, затем разрешим тот же конфликт.</p>
 
-<h2 id="s8"><span class="sec">§8</span>Конфликт, продолжение и отмена</h2>
-<p class="purpose"><b>Зачем этот шаг.</b> Сохранить нужный смысл обеих правок и не потерять исходное состояние при отмене.</p>
+<h2 id="s8"><span class="sec">§8</span>Конфликт, отмена и продолжение</h2>
+<p class="purpose"><b>Зачем этот шаг.</b> Восстановить исходное состояние после отмены и сохранить обе правки после повторного запуска.</p>
 
-<p>В одном расписании нельзя автоматически выбрать между двумя разными часами начала. При rebase Git уже переключился на полученную базу и пытается применить локальную правку к ней. Поэтому в нашем конфликте <b>Current</b> — время из B, а <b>Incoming</b> — повторно применяемая локальная правка A. Слова «текущий» и «входящий» здесь нельзя заменять правилом «мой» и «чужой».</p>
+<p>В расписании можно указать только одно время начала. Git приостанавливает rebase, потому что обе стороны изменили одну строку <code>plan.txt</code>. В редакторе <b>Current</b> показывает текст полученной базы, а <b>Incoming</b> — переносимую локальную правку.</p>
 
-<p>Откройте <code>plan.txt</code> в обычном редакторе VS Code. На настоящем кадре верхняя часть содержит 12:00 из базы, нижняя — 11:00 из переносимого коммита. Над блоком расположены команды выбора.</p>
-<figure class="shot shot--detail45"><img src="assets/rebase-conflict-detail.png" alt="Конфликт plan.txt: HEAD содержит Start 12:00, incoming-коммит 1e0264a содержит Start 11:00; видны Accept Current Change, Accept Incoming Change, Accept Both Changes, Compare Changes" loading="lazy"><figcaption>Обычный редактор конфликтующего файла в VS Code 1.138.0. <b>Current</b> — «Текущее»: здесь уже полученное время 12:00; <b>Incoming</b> — «Входящее»: переносимый коммит с 11:00. Для этого опыта нажмите выделенную <b>Accept Both Changes</b> («Принять оба изменения»), затем исправьте смысл текста по шагам ниже. Кадр редактора доступен даже при заблокированной панели Git.</figcaption></figure>
-
-<p>Во время этой остановки файловый конфликт ещё не стал новым коммитом. HEAD временно отделён от ветки и находится на базе; сама ветка сохраняет прежнюю вершину до завершения rebase.</p>
+<ol class="steps">
+<li>В панели <b>Source Control</b> откройте <code>plan.txt</code> из группы <b>Merge Changes</b>.
+<figure class="shot"><img src="assets/click-open-conflict.jpg" alt="Файл plan.txt в группе Merge Changes" loading="lazy"><figcaption>Конфликтующий файл <code>plan.txt</code> в Source Control.</figcaption></figure>
+</li>
+<li>Прочитайте обе версии строки. В <b>Current</b> указано <code>Start: 12:00</code>, в <b>Incoming</b> — <code>Start: 11:00</code>.
+<figure class="shot"><img src="assets/click-conflict-preview.jpg" alt="В редакторе видны Start: 12:00 из текущей базы и Start: 11:00 из переносимого коммита" loading="lazy"><figcaption>Два времени начала в конфликтующем файле.</figcaption></figure>
+</li>
+</ol>
+<p>Во время остановки HEAD указывает прямо на коммит базы. Такое положение называется <b>отделённым HEAD</b>. На схеме ветка <code>rebase-demo</code> всё ещё указывает на прежний локальный коммит.</p>
 <figure class="scheme hist45"><svg viewBox="0 0 320 205" role="img" aria-label="Rebase остановлен: HEAD на базе, ветка пока на 1e0264a."><defs><marker id="arrow-9" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M77 62 L160 133" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-9)"/><path d="M243 62 L160 133" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-9)"/><g><title>1e0264a: локальный</title><rect x="15" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="77" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">1e0264a</text><text x="77" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">локальный</text></g><g><title>a36fc4c: удалённый</title><rect x="181" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="243" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">a36fc4c</text><text x="243" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">удалённый</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="133" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="152" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="168" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>rebase-demo → 1e0264a</code></div><div><b>Копия</b><code>origin/rebase-demo → a36fc4c</code></div><div><b>HEAD</b><code>→ a36fc4c (отделён)</code></div><div><b>Bare</b><code>rebase-demo → a36fc4c</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
 <figcaption>Rebase остановлен: HEAD на базе, ветка пока на 1e0264a.</figcaption></figure>
+<p>Схема показывает ту же пару коммитов, что и до запуска. Новый коммит ещё не появился. Команда <code>git status -sb</code> показывает <code>HEAD (no branch)</code> и <code>UU plan.txt</code>. Запись <code>UU</code> отмечает конфликт изменений с обеих сторон.</p>
 
-<p>Две стрелки к общему предку остались прежними; новый коммит ещё не создан. <code>git status -sb</code> выводит <code>HEAD (no branch)</code> и <code>UU plan.txt</code>. Это ожидаемая остановка операции. Команда с <code>@{u}</code> в этот момент не подходит: отделённый HEAD не имеет upstream.</p>
-
-<ol class="steps"><li>Для сравнения нажмите <b>Accept Both Changes</b>. На кадре ниже — фактический результат: обе строки сохранены одна за другой.</li>
-</ol><figure class="shot shot--detail45"><img src="assets/rebase-accept-both.png" alt="После Accept Both Changes в редакторе две строки: Start 12:00 и Start 11:00" loading="lazy"><figcaption>Результат <b>Accept Both Changes</b>: маркеры конфликта исчезли, но остались два времени начала — <b>Start: 12:00</b> и <b>Start: 11:00</b>. Это ещё не согласованный план. Следующее действие — переименовать вторую строку в Preparation: 11:00 («Подготовка: 11:00»).</figcaption></figure>
-
-<p>Для опыта принято решение: занятие начинается в 12:00, подготовка — в 11:00. Исправьте вторую строку на <code>Preparation: 11:00</code> и сохраните файл. Удаление маркеров конфликта само по себе не гарантирует правильный текст.</p>
-<figure class="shot shot--detail45"><img src="assets/rebase-resolution.png" alt="Согласованное содержимое plan.txt в VS Code: Start 12:00 и Preparation 11:00" loading="lazy"><figcaption>Проверьте итог: <b>Start: 12:00</b> — начало мероприятия, <b>Preparation: 11:00</b> — подготовка. Противоречия между строками больше нет. В проверочном прогоне финальная правка записана внешним инструментом после сбоя автоматизации ввода; кадр подтверждает содержимое файла. Ручное сохранение через Save не проверено.</figcaption></figure>
-
-<ol class="steps"><li>В Source Control перенесите <code>plan.txt</code> в индекс кнопкой <b>+</b> (<b>Stage Changes</b>). Это соответствует <code>git add plan.txt</code>: вы отмечаете текущий текст как разрешение конфликта.</li>
-<li>Продолжите <code>git rebase --continue</code>. Для этого шага приведена явная команда: она продолжает уже начатый rebase. Если откроется редактор сообщения, сохраните сообщение переносимого коммита и закройте файл сообщения.</li>
+<h3>Проверить отмену</h3>
+<ol class="steps">
+<li>Откройте палитру через <b>F1</b> и выполните <b>Git: Abort Rebase</b>.
+<figure class="shot"><img src="assets/click-abort-rebase.jpg" alt="Команда Git: Abort Rebase в палитре VS Code" loading="lazy"><figcaption>Отмена начатого rebase.</figcaption></figure>
+</li>
+<li>Проверьте восстановленное состояние. Активна ветка <code>rebase-demo</code>, в файле снова одна строка <code>Start: 11:00</code>, незакоммиченных изменений нет.
+<figure class="shot"><img src="assets/click-aborted-result.jpg" alt="Состояние rebase-demo после отмены rebase" loading="lazy"><figcaption>Рабочая копия после отмены rebase.</figcaption></figure>
+</li>
 </ol>
-<details class="more"><summary>Почему в проверочном прогоне команды выполнялись во внешнем терминале</summary><p>Изолированный профиль VS Code открыл стенд в Restricted Mode; панель Source Control сообщила, что зарегистрированные провайдеры там не работают. Среда запретила менять доверие. Поэтому выполнение Git-команд проверено во внешнем терминале, а выбор текста — кнопкой редактора. Отключать защиту ради повтора не требуется: если ваша среда тоже запрещает доверие, используйте команды в отдельном стенде и считайте Git-кнопки непроверенными.</p>
-<figure class="code code--out"><figcaption>Из work-a, после сохранения согласованного plan.txt</figcaption><pre><code>git add plan.txt
+<p>В схеме после отмены HEAD снова указывает через ветку на <code>1e0264a</code>. Ссылка <code>origin/rebase-demo</code> осталась на полученном коммите <code>a36fc4c</code>.</p>
+<figure class="scheme hist45"><svg viewBox="0 0 320 205" role="img" aria-label="После проверенной отмены: исходное расхождение восстановлено."><defs><marker id="arrow-10" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M77 62 L160 133" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-10)"/><path d="M243 62 L160 133" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-10)"/><g><title>1e0264a: локальный</title><rect x="15" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="77" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">1e0264a</text><text x="77" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">локальный</text></g><g><title>a36fc4c: удалённый</title><rect x="181" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="243" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">a36fc4c</text><text x="243" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">удалённый</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="133" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="152" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="168" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>rebase-demo → 1e0264a</code></div><div><b>Копия</b><code>origin/rebase-demo → a36fc4c</code></div><div><b>HEAD</b><code>→ rebase-demo → 1e0264a</code></div><div><b>Bare</b><code>rebase-demo → a36fc4c</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
+<figcaption>После проверенной отмены: исходное расхождение восстановлено.</figcaption></figure>
+<p>Значит, rebase можно повторить с той же базой. Если во время разрешения вы уже написали нужный текст, сохраните его отдельно перед отменой.</p>
+
+<h3>Повторить rebase и разрешить конфликт</h3>
+<ol class="steps">
+<li>Снова выполните <b>Git: Rebase Branch…</b> через <b>F1</b> и выберите <code>origin/rebase-demo</code>.
+<figure class="shot"><img src="assets/click-restart-rebase.jpg" alt="Пункт origin/rebase-demo при повторном выборе базы" loading="lazy"><figcaption>Выбор той же базы для повторного rebase.</figcaption></figure>
+</li>
+<li>Снова откройте <code>plan.txt</code> из группы <b>Merge Changes</b>.
+<figure class="shot"><img src="assets/click-reopen-conflict.jpg" alt="Строка plan.txt в Merge Changes после повторного запуска rebase" loading="lazy"><figcaption>Открытие файла после повторной остановки rebase.</figcaption></figure>
+</li>
+<li>В редакторе нажмите <b>Accept Both Changes</b> («Принять оба изменения»). VS Code уберёт маркеры конфликта и оставит обе строки.
+<figure class="shot"><img src="assets/click-accept-both.jpg" alt="Команда Accept Both Changes над конфликтом в plan.txt" loading="lazy"><figcaption>Команда принятия обеих версий текста.</figcaption></figure>
+<figure class="shot"><img src="assets/click-two-starts.jpg" alt="Две строки Start: 12:00 и Start: 11:00 после принятия обеих версий" loading="lazy"><figcaption>Две записи <code>Start</code> после принятия обеих версий.</figcaption></figure>
+</li>
+<li>Занятие начинается в 12:00, подготовка — в 11:00. Исправьте вторую строку на <code>Preparation: 11:00</code> и сохраните файл.
+<figure class="shot"><img src="assets/click-edited-plan.jpg" alt="Строки Start: 12:00 и Preparation: 11:00 в файле plan.txt" loading="lazy"><figcaption>Согласованное время начала и подготовки.</figcaption></figure>
+</li>
+<li>Нажмите <b>+</b> у <code>plan.txt</code> в Source Control. Кнопка <b>Stage Changes</b> помещает исправленный текст в индекс Git, то есть подготавливает его для коммита.
+<figure class="shot"><img src="assets/click-stage-resolved.jpg" alt="Кнопка Stage Changes у разрешённого файла plan.txt" loading="lazy"><figcaption>Добавление исправленного файла в индекс.</figcaption></figure>
+</li>
+<li>Нажмите <b>Continue</b> в Source Control, чтобы Git закончил перенос текущего коммита.
+<figure class="shot"><img src="assets/click-continue-rebase.jpg" alt="Кнопка Continue в Source Control после подготовки plan.txt" loading="lazy"><figcaption>Продолжение rebase после подготовки файла.</figcaption></figure>
+</li>
+</ol>
+
+<details class="more"><summary>Команды для продолжения и отмены</summary>
+<p>После сохранения согласованного текста <code>git add</code> помещает файл в индекс, а <code>git diff --cached --check</code> проверяет добавленные строки на ошибки пробелов. Содержание расписания проверяется по двум строкам файла. Команда <code>git rebase --continue</code> завершает остановленный перенос.</p>
+<figure class="code code--out"><figcaption>Продолжение rebase после сохранения файла</figcaption><pre><code>git add plan.txt
 git diff --cached --check
 git rebase --continue</code></pre></figure>
 
-<p><code>add</code> записывает разрешённый файл в индекс. <code>diff --cached --check</code> проверяет пробельные ошибки в подготовленном содержимом. Смысл расписания нужно проверить по тексту. <code>rebase --continue</code> продолжает перенос. До этой последней команды коммиты и ссылки всё ещё соответствуют схеме остановки; поменялся только индекс.</p>
-</details>
-
-<details class="more"><summary>Вместо продолжения: отмена rebase и отмена merge</summary><p>Если решение не согласовано, отмените текущую операцию. Для rebase есть <b>Git: Abort Rebase</b>, для merge — <b>Git: Abort Merge</b>. Однозначные команды ниже относятся к разным операциям; выполняется только подходящая.</p>
-<figure class="code code--out"><figcaption>Выбор отмены зависит от git status</figcaption><pre><code>git rebase --abort
+<p>Команда отмены зависит от операции, показанной в <code>git status</code>. Для rebase используйте <code>git rebase --abort</code>, а для merge — <code>git merge --abort</code>. У merge HEAD остаётся на локальной ветке, и после разрешения конфликтов создаётся коммит слияния. Команда <code>git rebase --skip</code> пропускает перенос текущего коммита.</p>
+<figure class="code code--out"><figcaption>Команды отмены для двух разных операций</figcaption><pre><code>git rebase --abort
 # либо, только во время merge:
 git merge --abort</code></pre></figure>
-
-<p>В нашем опыте обе отмены проверены. На той же независимой ветке сначала выполнены <code>git merge --no-edit origin/rebase-demo</code> → конфликт → <code>git merge --abort</code>. Затем rebase доведён до конфликта и отменён через <code>git rebase --abort</code>. Каждый раз вернулись ветка <code>1e0264a</code>, HEAD на ней и чистый файл <code>Start: 11:00</code>. Полученная ссылка осталась на B:</p>
-<figure class="scheme hist45"><svg viewBox="0 0 320 205" role="img" aria-label="После проверенной отмены: исходное расхождение восстановлено."><defs><marker id="arrow-10" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M77 62 L160 133" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-10)"/><path d="M243 62 L160 133" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-10)"/><g><title>1e0264a: локальный</title><rect x="15" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="77" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">1e0264a</text><text x="77" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">локальный</text></g><g><title>a36fc4c: удалённый</title><rect x="181" y="18" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="243" y="37" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">a36fc4c</text><text x="243" y="53" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">удалённый</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="133" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="152" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="168" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>rebase-demo → 1e0264a</code></div><div><b>Копия</b><code>origin/rebase-demo → a36fc4c</code></div><div><b>HEAD</b><code>→ rebase-demo → 1e0264a</code></div><div><b>Bare</b><code>rebase-demo → a36fc4c</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
-<figcaption>После проверенной отмены: исходное расхождение восстановлено.</figcaption></figure>
-
-<p>При конфликте merge HEAD остаётся на своей ветке; во время rebase он отделяется. Поэтому команда продолжения тоже отличается: после разрешения merge — индекс и обычный коммит слияния; после разрешения rebase — индекс и <code>rebase --continue</code>. Не подменяйте продолжение rebase командой <code>rebase --skip</code>: skip исключает текущий переносимый коммит.</p>
-<p>Отмена возвращает состояние до операции. Незакоммиченные правки, внесённые уже во время разрешения конфликта, не следует считать сохранёнными. В стенде перед началом операций дерево было чистым. В реальной работе сохраните нужный текст отдельно до отмены. После проверки отмены опыт заново запущен из того же расхождения и завершён.</p>
 </details>
 
-<p>После продолжения появится новая вершина. Сравним её с прежним локальным коммитом.</p>
+<p>После продолжения у <code>rebase-demo</code> появится новая вершина. Сравним её с прежним локальным коммитом.</p>
 
 <h2 id="s9"><span class="sec">§9</span>Новые хеши и повторная отправка</h2>
 <p class="purpose"><b>Зачем этот шаг.</b> Проверить, что перенос не исключил удалённый коммит и не требует force push.</p>
 
 <p>Правка, заново внесённая в другой экземпляр расписания, имеет другую основу. У Git родитель входит в данные коммита, поэтому после rebase меняется идентификатор даже при одинаковом сообщении. В нашем опыте также изменился текст разрешения конфликта.</p>
 
-<p>Проверенный ответ — <code>Successfully rebased and updated refs/heads/rebase-demo.</code> Ветка теперь указывает на <code>0a140dd</code>. Родитель нового коммита — <code>a36fc4c</code>; у старого локального коммита родителем был <code>ed8f2b4</code>.</p>
+<p>После <b>Continue</b> проверьте файл и граф ветки. В <code>plan.txt</code> должны быть строки <code>Start: 12:00</code> и <code>Preparation: 11:00</code>. В графе поверх <code>origin/rebase-demo</code> должен быть один локальный коммит.</p>
+<figure class="shot"><img src="assets/click-rebase-result.jpg" alt="Граф rebase-demo с одним локальным коммитом поверх полученной линии" loading="lazy"><figcaption>Граф <code>rebase-demo</code> после завершения переноса.</figcaption></figure>
+<p>В автоматическом повторе Git ответил <code>Successfully rebased and updated refs/heads/rebase-demo.</code> Новый коммит <code>0a140dd</code> стоит на <code>a36fc4c</code>. Родителем прежнего локального коммита был <code>ed8f2b4</code>.</p>
 <figure class="scheme hist45"><svg viewBox="0 0 320 275" role="img" aria-label="После rebase: локальный коммит перенесён поверх a36fc4c."><defs><marker id="arrow-11" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M160 57 L160 108" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-11)"/><path d="M160 152 L160 203" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-11)"/><g><title>0a140dd: новый коммит</title><rect x="98" y="13" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="32" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">0a140dd</text><text x="160" y="48" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">новый коммит</text></g><g><title>a36fc4c: удалённый</title><rect x="98" y="108" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="127" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">a36fc4c</text><text x="160" y="143" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">удалённый</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="203" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="222" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="238" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>rebase-demo → 0a140dd</code></div><div><b>Копия</b><code>origin/rebase-demo → a36fc4c</code></div><div><b>HEAD</b><code>→ rebase-demo → 0a140dd</code></div><div><b>Bare</b><code>rebase-demo → a36fc4c</code></div><div><b>Раньше</b><code>1e0264a — вне новой линии ветки</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
 <figcaption>После rebase: локальный коммит перенесён поверх a36fc4c.</figcaption></figure>
 
-<p>Новая линия последовательно включает общий план, удалённую правку и согласованную локальную правку. Старый <code>1e0264a</code> больше не входит в эту ветку; немедленного удаления объекта rebase не обещает. Удалённый <code>a36fc4c</code> сохранил хеш и теперь является предком нашей вершины. Поэтому обычный Push будет fast-forward.</p>
+<p>Новая линия последовательно включает общий план, удалённую правку и согласованную локальную правку. Прежний <code>1e0264a</code> находится вне истории ветки. Удалённый <code>a36fc4c</code> сохранил хеш и теперь входит в историю вершины. Поэтому обычный Push будет fast-forward.</p>
 
-<ol class="steps"><li>Проверьте файл: <code>Start: 12:00</code> и <code>Preparation: 11:00</code>. Убедитесь, что в Source Control нет незакоммиченных изменений и rebase завершён.</li>
-<li>Сверьте историю: только один локальный коммит поверх <code>origin/rebase-demo</code>, без лишнего merge-коммита.</li>
-<li>Выполните <b>Git: Push</b>, затем <b>Git: Fetch</b>. Эквиваленты — <code>git push origin rebase-demo</code> и <code>git fetch origin</code>.</li>
+<ol class="steps">
+<li>Убедитесь, что <code>git status --short</code> даёт пустой результат. Затем через <b>F1</b> выполните <b>Git: Push</b>.
+<figure class="shot"><img src="assets/click-rebase-push.jpg" alt="Команда Git: Push при активной ветке rebase-demo" loading="lazy"><figcaption>Отправка ветки <code>rebase-demo</code> после переноса.</figcaption></figure>
+</li>
+<li>Выполните <code>git fetch origin</code> и снова сравните вершины.
+<figure class="shot"><img src="assets/click-rebase-pushed.jpg" alt="Граф rebase-demo без группы Outgoing Changes после Push" loading="lazy"><figcaption>После Push в графе <code>rebase-demo</code> исчезла группа <b>Outgoing Changes</b>.</figcaption></figure>
+</li>
 </ol>
-<p>В прогоне обычная отправка ответила <code>a36fc4c..0a140dd rebase-demo → rebase-demo</code>. После неё положение ссылок такое:</p>
+<p>В автоматическом повторе <code>git push origin rebase-demo</code> вывел <code>a36fc4c..0a140dd rebase-demo → rebase-demo</code>. На итоговой схеме локальная ветка и полученная ссылка указывают на одну вершину.</p>
 <figure class="scheme hist45"><svg viewBox="0 0 320 275" role="img" aria-label="После Push: локальная и удалённая стороны на 0a140dd."><defs><marker id="arrow-12" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M160 57 L160 108" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-12)"/><path d="M160 152 L160 203" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-12)"/><g><title>0a140dd: новый коммит</title><rect x="98" y="13" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="32" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">0a140dd</text><text x="160" y="48" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">новый коммит</text></g><g><title>a36fc4c: удалённый</title><rect x="98" y="108" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="127" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">a36fc4c</text><text x="160" y="143" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">удалённый</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="203" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="222" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="238" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>rebase-demo → 0a140dd</code></div><div><b>Копия</b><code>origin/rebase-demo → 0a140dd</code></div><div><b>HEAD</b><code>→ rebase-demo → 0a140dd</code></div><div><b>Bare</b><code>rebase-demo → 0a140dd</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
 <figcaption>После Push: локальная и удалённая стороны на 0a140dd.</figcaption></figure>
 
-<p>Получены чистое дерево и сравнение <code>0 / 0</code>. Чужая опубликованная история сохранена. Реальный репозиторий в опыте не изменялся. Опубликован только новый потомок в одноразовый локальный bare.</p>
+<p>Команда <code>git rev-list --left-right --count HEAD...@{u}</code> дала <code>0 / 0</code>. Новый потомок отправлен в локальный <code>origin.git</code>, где сохранилась история обеих правок.</p>
 
 <details class="more"><summary>Где увидеть чистое behind: вторая рабочая копия</summary><p>Во второй копии после Fetch ветка <code>rebase-demo</code> всё ещё на <code>a36fc4c</code>, а её <code>origin/rebase-demo</code> уже на <code>0a140dd</code>. Это проверенное <code>[behind 1]</code>: своих уникальных коммитов нет, один полученный коммит ещё не включён.</p>
 <figure class="scheme hist45"><svg viewBox="0 0 320 275" role="img" aria-label="Work-b после Fetch: локальная ветка отстаёт на один коммит."><defs><marker id="arrow-13" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="var(--ink)"/></marker></defs><path d="M160 57 L160 108" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-13)"/><path d="M160 152 L160 203" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-13)"/><g><title>0a140dd: новый коммит</title><rect x="98" y="13" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="32" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">0a140dd</text><text x="160" y="48" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">новый коммит</text></g><g><title>a36fc4c: удалённый</title><rect x="98" y="108" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="127" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">a36fc4c</text><text x="160" y="143" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">удалённый</text></g><g><title>ed8f2b4: общий</title><rect x="98" y="203" width="124" height="44" rx="4" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><text x="160" y="222" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="15" fill="var(--ink)">ed8f2b4</text><text x="160" y="238" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--ink-soft)">общий</text></g></svg><div class="refs45"><div><b>Ветка</b><code>rebase-demo → a36fc4c</code></div><div><b>Копия</b><code>origin/rebase-demo → 0a140dd</code></div><div><b>HEAD</b><code>→ rebase-demo → a36fc4c</code></div><div><b>Bare</b><code>rebase-demo → 0a140dd</code></div></div><p class="legend45">Стрелка от коммита ведёт к его родителю. «Копия» — локальная remote-tracking ссылка; это не прямое чтение bare. Показана только ветка этого опыта.</p>
@@ -292,7 +366,7 @@ git merge --abort</code></pre></figure>
 <tr><td>После Accept Both Changes сразу выполнено продолжение</td><td>Проверить смысл файла: две строки Start могут противоречить друг другу. Только после правки — индекс и продолжение.</td></tr>
 <tr><td>Начат новый Pull во время конфликта</td><td><code>git status</code> покажет незавершённую операцию. Закончить или отменить эту операцию.</td></tr>
 <tr><td>После rebase опубликованной ветки требуется force</td><td>Остановиться: этот случай выходит за границы опыта. Согласовать восстановление с командой, не перезаписывать общий remote.</td></tr>
-<tr><td>Source Control недоступен в Restricted Mode</td><td>Соблюдать правила среды. Не отключать защиту в обход запрета; использовать разрешённый одноразовый стенд и отметить непроверенные кнопки.</td></tr></tbody></table>
+<tr><td>Source Control недоступен в Restricted Mode</td><td>Выполнить команды Git во внешнем терминале из папки <code>work-a</code>. Граф можно прочитать через <code>git log</code>.</td></tr></tbody></table>
 <p>Теперь те же ситуации можно разобрать без подсказки из последовательности действий.</p>
 
 <h2 id="s11"><span class="sec">§11</span>Проверьте себя</h2>
@@ -333,9 +407,9 @@ git merge --abort</code></pre></figure>
 <h2 id="s13"><span class="sec">§13</span>Шпаргалка</h2>
 <div class="cheat"><div><b>Сначала сведения</b><code>Git: Fetch</code><code>git fetch origin</code><p>Не меняет текущую локальную ветку в этом опыте.</p>
 </div><div><b>Прочитать расхождение</b><code>HEAD...@{u}</code><code>ahead / behind</code><p>Уникальные коммиты с каждой стороны, относительно полученной ссылки.</p>
-</div><div><b>Сохранить две линии</b><code>Git: Merge… → origin/ветка</code><code>git merge origin/ветка</code><p>При расхождении создаёт коммит слияния.</p>
+</div><div><b>Сохранить две линии</b><code>git merge --no-edit origin/ветка</code><p>При расхождении создаёт коммит слияния.</p>
 </div><div><b>Перенести свои коммиты</b><code>Git: Rebase Branch…</code><code>git rebase origin/ветка</code><p>Только неопубликованная локальная работа; хеши меняются.</p>
-</div><div><b>Конфликт rebase</b><code>исправить → сохранить → Stage</code><code>git rebase --continue</code><code>git rebase --abort</code><p>Продолжение и отмена — альтернативы. Skip исключает коммит.</p>
+</div><div><b>Конфликт rebase</b><code>исправить → сохранить → Stage → Continue</code><code>Git: Abort Rebase</code><p>Continue после подготовки файла завершает перенос. Abort возвращает исходное состояние.</p>
 </div><div><b>Завершить</b><code>файлы → проверки → чистый status</code><code>Git: Push → Git: Fetch</code><code>0 / 0</code><p>При новом отказе снова получить историю; без force.</p>
 </div></div>
 <h3>Итог</h3><ul class="checklist"><li>Fetch отделён от изменения своей истории.</li>
@@ -351,15 +425,15 @@ git merge --abort</code></pre></figure>
 <li><a href="https://git-scm.com/docs/git-rev-list">Git rev-list: left-right и count</a>.</li>
 <li><a href="https://code.visualstudio.com/docs/sourcecontrol/overview">VS Code: Source Control и команды Git</a>.</li>
 <li><a href="https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts">VS Code: разрешение конфликтов</a>.</li>
-<li><a href="assets/replay.log">Фактический журнал стенда</a> — Git 2.51.1; <a href="assets/states.json">снимки ссылок и файлов</a>. Имена кнопок сверены с локальным пакетом встроенного расширения Git VS Code 1.138.0; это не заменяет проверку их работы в интерфейсе.</li>
+<li><a href="assets/replay.log">Журнал автоматического повтора с Git 2.51.1</a> и <a href="assets/states.json">сохранённые ссылки и файлы</a>. Кадры сняты при прохождении той же практики в VS Code 1.138.0.</li>
 </ul></details>
 
 <h2 id="return-site">Вернуться к сайту-визитке</h2>
 <p>Опыт с <code>plan.txt</code> выполнен в отдельном локальном стенде. Чтобы продолжить работу над сайтом, снова откройте его репозиторий и проверьте адрес перед следующим действием.</p>
 <ol class="steps">
-<li>В VS Code выберите <b>File → Open Folder…</b> и откройте папку своего сайта-визитки, с которой работали в 4.4. Убедитесь в Explorer, что открыты <code>index.html</code> и <code>README.md</code> сайта, а не файлы <code>work-a</code>.</li>
+<li>В VS Code откройте палитру через <b>F1</b> и выполните <b>File: Open Folder</b>. Выберите папку сайта-визитки из главы 4.4. В ней должны быть <code>index.html</code> и <code>README.md</code>.</li>
 <li>В терминале этой папки выполните <code>git remote -v</code>. Адрес должен указывать на ваш репозиторий сайта на GitHub. Проверьте текущую ветку и Source Control; состояние стенда на сайте не отображается.</li>
-<li>Откройте страницу своего публичного репозитория сайта на GitHub. В следующей главе для работы с другого аккаунта создадим его копию через Fork.</li>
+<li>Откройте страницу своего публичного репозитория сайта на GitHub.</li>
 </ol>
 <p class="step-done"><b>Что получилось.</b> Вы вернулись к сайту и проверили его удалённый адрес. Стенд с конфликтом остаётся отдельной папкой.</p>
 <div class="pager"><a href="../20-push-pull-fetch-sync/index.html">← 4.4 Публикация и обмен</a><a href="../22-forki/index.html">4.6 Форки →</a></div>
