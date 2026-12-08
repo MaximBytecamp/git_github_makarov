@@ -515,6 +515,23 @@ git push origin main:main</pre>
         <li>Выполните Pull. Проверьте новый файл и совпадение меток веток.</li>
         <li>Создайте ещё один локальный коммит и выполните Sync Changes. Проверьте, что исходящих больше нет и коммит появился на другой стороне.</li>
       </ol>
+      <details class="more"><summary>Вторая рабочая копия по шагам</summary>
+        <p>Обе копии должны отслеживать один и тот же репозиторий. На кадрах показан публичный сайт-визитка. Для опыта используйте адрес своего репозитория из первой копии.</p>
+        <ol class="steps">
+          <li>Откройте палитру команд и выберите <b>Git: Clone</b>.
+            <figure class="shot"><img src="assets/click-clone-command.jpg" alt="Команда Git: Clone в палитре VS Code" loading="lazy"><figcaption>Команда запускает создание рабочей копии.</figcaption></figure></li>
+          <li>Вставьте HTTPS-адрес. Выберите строку <b>Clone from URL</b>.
+            <figure class="shot"><img src="assets/click-clone-url.jpg" alt="Строка Clone from URL с HTTPS-адресом сайта-визитки" loading="lazy"><figcaption>Git возьмёт историю по указанному адресу.</figcaption></figure></li>
+          <li>В диалоге выбора перейдите в отдельную папку, например <code>clone-demo</code>. В macOS путь можно ввести через <b>⌘⇧G</b>.
+            <figure class="shot"><img src="assets/click-clone-folder-path.jpg" alt="Строка пути к отдельной папке clone-demo" loading="lazy"><figcaption>Путь заканчивается папкой <code>clone-demo</code>.</figcaption></figure></li>
+          <li>В macOS нажмите <b>Select as Repository Destination</b>. На другой системе подтвердите выбранную папку кнопкой диалога.
+            <figure class="shot"><img src="assets/click-choose-clone-folder.jpg" alt="Кнопка Select as Repository Destination" loading="lazy"><figcaption>Git создаст папку сайта внутри выбранной папки.</figcaption></figure></li>
+          <li>После завершения нажмите <b>Open in New Window</b>.
+            <figure class="shot"><img src="assets/click-clone-open-new-window.jpg" alt="Кнопка Open in New Window в диалоге Git Clone" loading="lazy"><figcaption>Вторая копия откроется в своём окне VS Code.</figcaption></figure></li>
+          <li>Проверьте папку в <b>Explorer</b> нового окна. В ней должны быть файлы сайта.
+            <figure class="shot"><img src="assets/click-clone-result.jpg" alt="Файлы сайта-визитки в Explorer новой копии" loading="lazy"><figcaption>Здесь появится <code>news.txt</code> после того, как вы добавите его во вторую копию.</figcaption></figure></li>
+        </ol>
+      </details>
       <details class="more"><summary>Проверьте понимание: четыре коротких случая</summary>
         <ol>
           <li><b>В Source Control нет изменённых файлов, но видно 1↑. Всё уже отправлено?</b> Нет. Рабочая папка чистая, но один коммит ещё не опубликован.</li>
