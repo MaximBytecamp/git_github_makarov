@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "capture": "Кадры Chrome до отдельного действия или после его результата. Красные рамки нанесены по координатам элементов в видимой странице. Небольшие фрагменты вырезаны из подлинных кадров.",
-  "capture_count": 159,
+  "capture_count": 172,
   "accounts": [
     "MaximBytecamp",
     "Maxim200402"
@@ -14,12 +14,13 @@
     "codeowners_pr": "https://github.com/MaximBytecamp/sait-vizitka/pull/7",
     "templates_pr": "https://github.com/MaximBytecamp/sait-vizitka/pull/8",
     "existing_diff": "https://github.com/MaximBytecamp/git_github_makarov/commit/5fc8b7c",
-    "forum": "https://github.com/orgs/community/discussions"
+    "forum": "https://github.com/orgs/community/discussions",
+    "signup": "https://github.com/signup"
   },
   "bounds": [
     "Репетиции создания репозитория, повторного форка и коммита, метки, ruleset и Discussion завершены без сохранения.",
     "PR №7 и №8 созданы на отдельных ветках форка и оставлены открытыми.",
-    "Форма регистрации остановлена проверкой GitHub. Экран восстановления и выдача токена или ключа не снимались.",
+    "После подтверждения пользователем в Chrome форма регистрации снята пустой. Перед Create account остановились. Экран восстановления и выдача токена или ключа не снимались.",
     "Сняты обе ветви Collaborators: экран Confirm access и открытая форма под владельцем. Выбран Maxim200402, затем форма закрыта кнопкой Cancel. Приглашения не отправлялись.",
     "При открытии отдельного временного проекта VS Code оставался в Restricted Mode. Новых кадров заблокированной панели Git нет."
   ],
