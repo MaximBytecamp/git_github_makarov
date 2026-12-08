@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-09",
+  "source": "Подлинные кадры GitHub в Chrome. Для указателей добавлены рамки, отдельные кадры обрезаны по области действия.",
+  "upstream": "https://github.com/MaximBytecamp/sait-vizitka",
+  "fork": "https://github.com/Maxim200402/sait-vizitka",
+  "branch": "docs/first-local-check",
+  "issue": "https://github.com/MaximBytecamp/sait-vizitka/issues/5",
+  "pull_request": "https://github.com/MaximBytecamp/sait-vizitka/pull/6",
+  "commits": {
+    "first": "46170aa",
+    "revision": "34d9652294b077d30ff4d5e40cb84c9ba494e365",
+    "merge": "526acc1"
+  },
+  "captures": [
+    {"chapters": ["4.6", "4.7", "4.8"], "account": "Maxim200402", "states": ["исходник и Fork", "создание форка", "создание ветки", "редактирование README", "коммит в ветку", "переход к PR", "поиск файла", "постоянная ссылка", "история файла", "diff первого коммита"]},
+    {"chapters": ["5.1", "5.2"], "account": "MaximBytecamp", "states": ["форма Issue", "открытая Issue", "запрос исправления", "проверка второго коммита", "одобрение", "подтверждение merge", "закрытая Issue"]},
+    {"chapters": ["4.8", "5.2"], "account": "Maxim200402", "states": ["сравнение между форком и исходником", "открытый PR"]}
+  ]
+}

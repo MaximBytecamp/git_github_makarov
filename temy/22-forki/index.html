@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F1EC">
+  <title>4.6 Форки: своя копия проекта на GitHub · Справочник по Git и GitHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<div class="book"><div class="book__body">
+  <div class="spine"><span>Модуль 4 · GitHub</span></div>
+  <main class="leaf">
+    <div class="running">
+      <p class="eyebrow"><a href="../../index.html">Справочник по Git и GitHub</a> · модуль 4 · GitHub</p>
+      <p class="running__folio">Глава 4.6</p>
+    </div>
+    <header class="chapter-head">
+      <span class="chapter-num">4.6</span>
+      <h1>Форк: своя копия проекта на GitHub</h1>
+      <p class="lead">Участник предлагает уточнить инструкцию к сайту-визитке. Для этого он создаёт свою копию проекта на GitHub и записывает правку в отдельную ветку.</p>
+    </header>
+    <dl class="passport">
+      <div><dt>Понадобится</dt><dd>Браузер и аккаунт GitHub</dd></div>
+      <div><dt>Исходник</dt><dd>Сайт-визитка напарника или согласованный демонстрационный репозиторий</dd></div>
+      <div><dt>Что получится</dt><dd>Свой форк и один коммит в ветке <code>docs/first-local-check</code></dd></div>
+      <div><dt>Сколько занимает</dt><dd>Около двадцати минут</dd></div>
+    </dl>
+    <nav class="contents"><b>Порядок действий</b><ol>
+      <li><a href="#s1">Выбрать исходный репозиторий</a></li>
+      <li><a href="#s2">Создать форк</a></li>
+      <li><a href="#s3">Создать ветку в форке</a></li>
+      <li><a href="#s4">Изменить README и записать коммит</a></li>
+      <li><a href="#s5">Сверить две копии</a></li>
+      <li><a href="#s6">Самостоятельная проверка</a></li>
+    </ol></nav>
+
+    <h2 id="s1"><span class="sec">§1</span>Выбрать исходный репозиторий</h2>
+    <p>Если другой участник предлагает правку к вашей инструкции, ему нужна копия, в которой можно работать. <b>Форк</b> — отдельный репозиторий на GitHub со связью с исходным проектом. Локальная копия на компьютере появляется после команды <code>git clone</code>.</p>
+    <div class="table-scroll">
+      <table><thead><tr><th>Где</th><th>Кто работает</th><th>Что там будет</th></tr></thead><tbody>
+        <tr><td><code>MaximBytecamp/sait-vizitka</code></td><td>Сопровождающий</td><td>Исходная ветка <code>main</code></td></tr>
+        <tr><td><code>Maxim200402/sait-vizitka</code></td><td>Автор правки</td><td>Ветка <code>docs/first-local-check</code> с новой строкой README</td></tr>
+      </tbody></table>
+    </div>
+    <ol class="steps">
+      <li>Договоритесь с напарником, какой сайт будет исходником. Можно читать <a href="https://github.com/MaximBytecamp/sait-vizitka">демонстрационный сайт-визитку</a>. Для командной работы используйте согласованный с напарником репозиторий.</li>
+      <li>Откройте исходник на вкладке <b>Code</b>. Убедитесь, что видны <code>README.md</code> и <code>index.html</code>.</li>
+      <li>Проверьте логин в меню аватара. Форк создаётся из аккаунта автора правки. На кадрах это <code>Maxim200402</code>.</li>
+    </ol>
+    <p class="step-done"><b>Что получилось.</b> Вы определили исходник и аккаунт, которому будет принадлежать копия.</p>
+
+    <h2 id="s2"><span class="sec">§2</span>Создать форк</h2>
+    <p class="purpose"><b>Цель шага.</b> Получить отдельный репозиторий с исходными файлами и историей.</p>
+    <ol class="steps"><li>На странице исходника нажмите <b>Fork</b> в верхней части страницы.</li></ol>
+    <figure class="shot"><img src="assets/fork-origin.jpg" alt="Страница исходного репозитория MaximBytecamp/sait-vizitka с выделенной кнопкой Fork" loading="lazy"><figcaption>Кнопка <b>Fork</b> находится справа над списком файлов. Рядом с названием проекта указана видимость <b>Public</b>.</figcaption></figure>
+    <ol class="steps" start="2">
+      <li>В форме проверьте <b>Owner</b>. Оставьте имя <code>sait-vizitka</code>, если в аккаунте оно свободно.</li>
+      <li>Оставьте флажок <b>Copy the main branch only</b>. Для этой правки достаточно основной ветки. Нажмите <b>Create fork</b>.</li>
+    </ol>
+    <figure class="shot"><img src="assets/fork-form.jpg" alt="Фрагмент формы форка с именем sait-vizitka и кнопкой Create fork" loading="lazy"><figcaption>В форме указаны аккаунт участника и имя <code>sait-vizitka</code>. Кнопка <b>Create fork</b> создаёт копию в выбранном аккаунте.</figcaption></figure>
+    <ol class="steps" start="4"><li>Когда откроется репозиторий, сравните владельца в адресе и строку <b>forked from</b> под названием.</li></ol>
+    <figure class="shot"><img src="assets/fork-file-search.jpg" alt="В репозитории Maxim200402/sait-vizitka строка forked from указывает исходный проект" loading="lazy"><figcaption>Под именем форка есть ссылка на <code>MaximBytecamp/sait-vizitka</code>. В верхней строке владельцем копии указан <code>Maxim200402</code>. На этом кадре в форке уже создана ветка для правки.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> У исходника и форка разные адреса. Связь между ними указана на странице форка.</p>
+
+    <h2 id="s3"><span class="sec">§3</span>Создать ветку в форке</h2>
+    <p class="purpose"><b>Цель шага.</b> Сохранить <code>main</code> форка в исходном состоянии до работы над правкой.</p>
+    <ol class="steps">
+      <li>На вкладке <b>Code</b> нажмите кнопку текущей ветки <b>main</b> над списком файлов.</li>
+      <li>В поле <b>Find or create a branch…</b> введите <code>docs/first-local-check</code>.</li>
+      <li>Нажмите <b>Create branch docs/first-local-check from main</b>. Если ветка уже есть, выберите её из списка.</li>
+    </ol>
+    <figure class="shot"><img src="assets/fork-branch.jpg" alt="Переключатель веток форка с введённым именем docs/first-local-check и действием создания от main" loading="lazy"><figcaption>В меню веток действие <b>Create branch</b> указывает <code>main</code> как исходную ветку.</figcaption></figure>
+    <ol class="steps" start="4"><li>Проверьте имя ветки над файлами. В адресе страницы после <code>/tree/</code> появится <code>docs/first-local-check</code>.</li></ol>
+    <p class="step-done"><b>Что получилось.</b> Вы открыли рабочую ветку в своём форке. Теперь можно менять файл.</p>
+
+    <h2 id="s4"><span class="sec">§4</span>Изменить README и записать коммит</h2>
+    <p class="purpose"><b>Цель шага.</b> Добавить один раздел с первой версией проверки сайта.</p>
+    <ol class="steps">
+      <li>В списке файлов откройте <b>README.md</b>. Над текстом нажмите значок карандаша <b>Edit this file</b>.</li>
+      <li>В конец файла добавьте следующий раздел. Если раздел уже есть, согласуйте с напарником другое небольшое уточнение.</li>
+    </ol>
+    <figure class="code"><figcaption>Добавьте в README.md</figcaption><pre><code>## Проверка после клонирования
+
+Откройте `index.html` в браузере и убедитесь, что главная страница загрузилась.</code></pre></figure>
+    <figure class="shot"><img src="assets/readme-edit.jpg" alt="Редактор GitHub с новой секцией README и кнопкой Commit changes" loading="lazy"><figcaption>В редакторе под старой инструкцией появился заголовок и одна строка проверки. Сверьте имя ветки перед сохранением.</figcaption></figure>
+    <ol class="steps" start="3">
+      <li>Нажмите <b>Commit changes…</b>. В поле <b>Commit message</b> введите <code>Document first local check</code>.</li>
+      <li>Проверьте вариант <b>Commit directly to the docs/first-local-check branch</b> и нажмите <b>Commit changes</b>.</li>
+    </ol>
+    <figure class="shot"><img src="assets/readme-commit.jpg" alt="Окно коммита с сообщением Document first local check и выбором рабочей ветки" loading="lazy"><figcaption>Под сообщением выбран коммит прямо в <code>docs/first-local-check</code>. Кнопка <b>Commit changes</b> записывает правку на GitHub.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> В рабочей ветке появился коммит <code>Document first local check</code>.</p>
+
+    <h2 id="s5"><span class="sec">§5</span>Сверить две копии</h2>
+    <ol class="steps">
+      <li>Откройте список файлов своей ветки. У <code>README.md</code> появилось сообщение нового коммита.</li>
+      <li>В новой вкладке откройте исходный репозиторий и выберите <code>main</code>. До принятия правки коммит форка в исходнике отсутствует.</li>
+      <li>Сохраните ссылку на ветку форка. Если на странице есть <b>Compare &amp; pull request</b>, оставьте этот переход до командной практики.</li>
+    </ol>
+    <figure class="shot"><img src="assets/fork-branch-result.jpg" alt="Рабочая ветка форка на один коммит впереди main исходника и кнопка Compare and pull request" loading="lazy"><figcaption>Ветка на один коммит впереди <code>main</code> исходника. Баннер <b>Compare &amp; pull request</b> открывает сравнение этих двух сторон.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> Правка есть в рабочей ветке автора. Изменения попадут в исходный проект после отдельного запроса и его принятия.</p>
+
+    <h2 id="s6"><span class="sec">§6</span>Самостоятельная проверка</h2>
+    <ol class="steps">
+      <li>Передайте напарнику две ссылки: на форк и его ветку документации.</li>
+      <li>Попросите открыть обе. У названия форка должна быть ссылка на исходник, а в рабочей ветке должен открываться README с вашим разделом.</li>
+    </ol>
+    <details class="more"><summary>Если проект открывается, но нет кнопки Fork</summary><p>Проверьте, где вы находитесь и под каким аккаунтом вошли. Репозиторий может уже принадлежать вам, а для некоторых проектов создание форков ограничено. Для практики возьмите другой согласованный публичный репозиторий.</p></details>
+    <div class="sources"><p>Документация GitHub: <a href="https://docs.github.com/en/get-started/git-basics/fork-a-repo">Fork a repository</a>.</p></div>
+    <div class="pager"><a href="../21-esli-vetki-razoshlis/index.html">← 4.5 Если ветки разошлись</a><a href="../23-navigaciya-i-poisk/index.html">4.7 Навигация и поиск →</a></div>
+    <div class="colophon"><span>Глава 4.6 · Форки</span><span class="author-line">Автор: Макаров Максим Николаевич</span></div>
+  </main>
+</div></div>
+<script src="../../book.js"></script>
+</body>
+</html>

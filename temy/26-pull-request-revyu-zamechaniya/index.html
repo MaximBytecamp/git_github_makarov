@@ -1,117 +1,152 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F4F1EC">
-  <title>5.2 Практика Pull request: ревью, комментарии и merge · Справочник по Git и GitHub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../styles.css">
-  <style>
-    .route,.review-types{display:grid;gap:12px;margin:22px 0}.route__item,.review-type{padding:14px 16px;border:2px solid var(--ink);background:var(--page)}.route__item b,.route__item small,.review-type b,.review-type small{display:block}.route__item small,.review-type small{margin-top:5px;color:var(--ink-soft);font-size:13px}.route__item--done{border-width:4px}.copy-card{margin:18px 0;border:3px solid var(--ink);background:var(--page)}.copy-card__head{padding:11px 14px;border-bottom:2px solid var(--ink);background:#d9e6f4;font:700 13px/1.4 var(--mono)}.copy-card pre{margin:0;padding:16px;white-space:pre-wrap;font:14px/1.65 var(--mono)}.review-type:nth-child(1){border-top:5px solid #6c92b8}.review-type:nth-child(2){border-top:5px solid #d86b4a}.review-type:nth-child(3){border-top:5px solid #7b9a54}.review-type:nth-child(4){border-top:5px solid #a0769d}.review-log{display:grid;gap:0;margin:20px 0;border:3px solid var(--ink)}.review-log div{padding:13px 16px;border-bottom:1px solid var(--ink)}.review-log div:last-child{border-bottom:0}.review-log b{display:inline-block;min-width:154px}@media(max-width:560px){.review-log b{display:block;margin-bottom:4px}}
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F1EC">
+  <title>5.2 Pull request: ревью, исправление и слияние · Справочник по Git и GitHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
 </head>
-<body><div class="book"><div class="book__body"><div class="spine"><span>Модуль 5 · Командная работа</span></div><main class="leaf">
-<div class="running"><p class="eyebrow"><a href="../../index.html" style="text-decoration:none;color:inherit">Справочник по Git и GitHub</a> · модуль 5 · Командная работа</p><p class="running__folio">Практика 5.2</p></div>
-<header class="chapter-head"><span class="chapter-num">5.2</span><h1>Практика Pull request: ревью,<br>комментарии и merge</h1><p class="lead">В этой практике одна правка README проходит полный командный маршрут: отдельная ветка, pull request, комментарий к строке, исправляющий коммит, повторное чтение diff, завершённое обсуждение и merge в main.</p></header>
-<dl class="passport"><div><dt>Результат</dt><dd>Слитый PR, два коммита, комментарий к строке и связанная закрытая Issue</dd></div><div><dt>Нужно</dt><dd>Свой репозиторий, Issue из практики 5.1, Git и GitHub</dd></div><div><dt>Практическая цель</dt><dd>Научиться давать проверяемую обратную связь по изменённой строке</dd></div><div><dt>Проверка</dt><dd>Conversation, Files changed, история коммитов и состояние Merged</dd></div></dl>
-<section class="gist"><h2>Маршрут одной правки</h2><div class="scheme route"><div class="route__item"><b>Ветка</b><small>Изменяется только README, чтобы diff можно было прочитать за один проход.</small></div><div class="route__item"><b>Review</b><small>Замечание содержит наблюдение, причину и действие.</small></div><div class="route__item"><b>Новый коммит</b><small>Автор исправляет строку в той же ветке и отвечает в обсуждении.</small></div><div class="route__item"><b>Merge</b><small>После повторной проверки PR попадает в main, а задача закрывается.</small></div></div></section>
-<h2 id="s0"><span class="sec">До практики</span>Как выглядит pull request в большом репозитории</h2>
-<p class="purpose"><b>Зачем посмотреть.</b> В крупном проекте pull request объединяет много файлов, обсуждений, проверок и участников. Практика ниже начинается с одной строки README, чтобы каждое действие можно было прочитать и повторить.</p>
-<figure class="shot"><img src="assets/vscode-pr-many-files.png" alt="Полная страница открытого pull request в публичном репозитории microsoft vscode: заголовок, ветки, вкладки Conversation, Commits, Checks и Files changed, обсуждение и сведения об изменениях" loading="lazy"><figcaption><b>Pull request в большом публичном репозитории.</b> На странице видны ветки, описание, вкладки, участники и события. Это чужой проект: кадр показывает устройство интерфейса; практические действия выполняйте только в собственном репозитории.</figcaption></figure>
-<p>Большая правка требует больше времени на чтение и проверку. Далее тот же маршрут показан на одном файле, одном комментарии и двух коммитах.</p>
-<nav class="contents"><b>Практический маршрут</b><ol><li><a href="#s0">Как выглядит pull request в большом репозитории</a></li><li><a href="#s1">Подготовить ветку и связать её с Issue</a></li><li><a href="#s2">Изменить README и сделать первый коммит</a></li><li><a href="#s3">Открыть pull request</a></li><li><a href="#s4">Прочитать Conversation и Files changed</a></li><li><a href="#s5">Написать комментарий к строке</a></li><li><a href="#s6">Разобрать типы комментариев ревью</a></li><li><a href="#s7">Исправить замечание отдельным коммитом</a></li><li><a href="#s8">Провести повторное ревью и завершить обсуждение</a></li><li><a href="#s9">Слить pull request и проверить Issue</a></li><li><a href="#s10">Частые ошибки</a></li><li><a href="#s11">Что сдать и источники</a></li></ol></nav>
+<body>
+<div class="book"><div class="book__body">
+  <div class="spine"><span>Модуль 5 · Командная работа</span></div>
+  <main class="leaf">
+    <div class="running">
+      <p class="eyebrow"><a href="../../index.html">Справочник по Git и GitHub</a> · модуль 5 · командная работа</p>
+      <p class="running__folio">Практика 5.2</p>
+    </div>
+    <header class="chapter-head">
+      <span class="chapter-num">5.2</span>
+      <h1>Pull request: ревью, исправление и слияние</h1>
+      <p class="lead">Автор предлагает правку README из своего форка. Сопровождающий проверяет инструкцию и просит назвать точный заголовок страницы. Автор уточняет текст, после чего правка попадает в исходный проект.</p>
+    </header>
+    <dl class="passport">
+      <div><dt>Автор правки</dt><dd><code>Maxim200402</code> · рабочая ветка в форке</dd></div>
+      <div><dt>Сопровождающий</dt><dd><code>MaximBytecamp</code> · исходный репозиторий сайта</dd></div>
+      <div><dt>Что нужно</dt><dd>Форк с коммитом из 4.6 и открытая задача из 5.1</dd></div>
+      <div><dt>Что получится</dt><dd>Два коммита, два решения ревью и запись о закрытии Issue</dd></div>
+    </dl>
+    <nav class="contents"><b>Порядок действий</b><ol>
+      <li><a href="#s1">Проверить задачу и ветку</a></li>
+      <li><a href="#s2">Открыть pull request из форка</a></li>
+      <li><a href="#s3">Прочитать diff и запросить уточнение</a></li>
+      <li><a href="#s4">Исправить README и ответить</a></li>
+      <li><a href="#s5">Проверить результат и одобрить PR</a></li>
+      <li><a href="#s6">Слить правку и проверить задачу</a></li>
+      <li><a href="#s7">Самостоятельная работа</a></li>
+    </ol></nav>
 
-<h2 id="s1"><span class="sec">§1</span>Подготовить ветку и связать её с Issue</h2>
-<p class="purpose"><b>Цель шага.</b> Оставить целевую ветку неизменной до проверки и связать изменение с причиной работы.</p>
-<p>Откройте локальную копию своего репозитория. В практике используется Issue о запуске сайта из главы 5.1. Замените номер <code>1</code> номером вашей Issue. Создайте ветку от актуальной <code>main</code>.</p>
-<div class="copy-card scheme"><div class="copy-card__head">Терминал</div><pre>git switch main
-git pull
-git switch -c docs/readme-clone-link</pre></div>
-<ol class="steps"><li>Выполните три команды из блока.</li><li>Проверьте <code>git status</code>: активна ветка <code>docs/readme-clone-link</code>, незаписанных изменений нет.</li><li>Откройте Issue в браузере. Её текст остаётся критерием будущей проверки.</li></ol>
-<figure class="shot"><img src="assets/step-check-branch.png" alt="Страница Branches публичного репозитория sait-vizitka: main и ветка docs readme clone link" loading="lazy"><figcaption><b>Проверка ветки на GitHub.</b> После первого push ветка появляется в списке рядом с <code>main</code>. У ветки будет ссылка на pull request после его создания.</figcaption></figure><p class="step-done"><b>Что получилось.</b> Локальная ветка <code>docs/readme-clone-link</code> создана от <code>main</code>; Issue остаётся критерием будущей правки.</p><p>Ветка содержит коммиты с правкой. Issue хранит цель. Pull request свяжет эти две записи после первого коммита.</p>
+    <h2 id="s1"><span class="sec">§1</span>Проверить задачу и ветку</h2>
+    <p>Перед принятием правки её можно прочитать и обсудить отдельно от основной ветки. Для этого открывают <b>pull request</b>, или <b>PR</b>. В нём видны цель, коммиты и разница между версиями файлов.</p>
+    <ol class="steps">
+      <li><b>Сопровождающий.</b> Откройте Issue о проверке сайта после клонирования. Она должна содержать критерий готовности и оставаться открытой.</li>
+      <li><b>Автор.</b> Откройте вкладку <b>Code</b> своего форка и выберите <code>docs/first-local-check</code>. В ней уже есть коммит <code>Document first local check</code> из 4.6.</li>
+      <li>Запишите номер задачи из адреса. На стенде это <a href="https://github.com/MaximBytecamp/sait-vizitka/issues/5">Issue #5</a>. При повторении используйте номер своей задачи.</li>
+    </ol>
+    <figure class="shot"><img src="../25-issues-metki-ispolniteli-vehi/assets/first-local-check-open.jpg" alt="Открытая Issue 5 с текстом проверки сайта после клонирования" loading="lazy"><figcaption>Задача задаёт проверку: открыть <code>index.html</code> после клонирования и сверить заголовок страницы с инструкцией.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> Вы знаете, какую задачу закроет правка и в какой ветке находится её первый вариант.</p>
 
-<h2 id="s2"><span class="sec">§2</span>Изменить README и сделать первый коммит</h2>
-<p class="purpose"><b>Цель шага.</b> Сделать небольшую правку, которую другой человек сможет проверить по строкам.</p>
-<p>В README найдите раздел «Как открыть». Сначала добавьте ссылку на репозиторий и назовите файл <code>index.html</code>. Этот первый вариант намеренно неполный: ревью обнаружит, что команды клонирования в нём нет.</p>
-<div class="copy-card scheme"><div class="copy-card__head">Первый вариант строки README</div><pre>Склонируйте [репозиторий сайта-визитки](https://github.com/ВАШ-АККАУНТ/ВАШ-РЕПОЗИТОРИЙ), затем откройте файл `index.html` в браузере.</pre></div>
-<div class="copy-card scheme"><div class="copy-card__head">Терминал</div><pre>git add README.md
-git commit -m "Clarify website launch instructions"
-git push -u origin docs/readme-clone-link</pre></div>
-<p>После push GitHub получает ветку и показывает кнопку <b>Compare &amp; pull request</b>. Коммит относится только к README, поэтому вкладка Files changed не должна содержать другие файлы.</p><p class="step-done"><b>Что получилось.</b> В ветке есть один коммит с изменением <code>README.md</code>; GitHub может сравнить его с <code>main</code>.</p>
+    <h2 id="s2"><span class="sec">§2</span>Открыть pull request из форка</h2>
+    <p class="purpose"><b>Действует автор правки.</b> В форме нужно указать, откуда взять коммиты и куда их предложить.</p>
+    <ol class="steps">
+      <li>На странице рабочей ветки нажмите <b>Compare &amp; pull request</b>. Если баннера нет, откройте <b>Contribute</b> → <b>Open pull request</b> или выберите <b>compare across forks</b> на странице сравнения исходника.</li>
+      <li>Слева проверьте <b>base repository</b> и <b>base</b>: исходный проект и <code>main</code>. Справа проверьте <b>head repository</b> и <b>compare</b>: ваш форк и <code>docs/first-local-check</code>.</li>
+    </ol>
+    <figure class="shot"><img src="assets/cross-fork-form.jpg" alt="Форма PR из форка: исходный MaximBytecamp/sait-vizitka main слева, ветка форка Maxim200402 справа" loading="lazy"><figcaption>Слева указан получатель коммитов. Справа указана ветка автора. В описании есть <code>Closes #5</code>.</figcaption></figure>
+    <ol class="steps" start="3">
+      <li>В поле <b>Add a title</b> введите «Описать проверку сайта после клонирования». В описание вставьте текст ниже. Подставьте номер открытой Issue исходного репозитория.</li>
+    </ol>
+    <figure class="code"><figcaption>Описание PR</figcaption><pre><code>В README появился короткий раздел о проверке сайта после клонирования.
 
-<h2 id="s3"><span class="sec">§3</span>Открыть pull request</h2>
-<p class="purpose"><b>Цель шага.</b> Предложить перенести коммиты из ветки с правкой в <code>main</code> и записать способ проверки.</p>
-<ol class="steps"><li>На GitHub нажмите <b>Compare &amp; pull request</b> или откройте <b>Pull requests</b> → <b>New pull request</b>.</li><li>Проверьте селекторы: <b>base</b> — <code>main</code>; <b>compare</b> — <code>docs/readme-clone-link</code>.</li><li>Вставьте заголовок и описание.</li><li>Нажмите <b>Create pull request</b>.</li></ol>
-<div class="copy-card scheme"><div class="copy-card__head">Title и Description pull request</div><pre>Title: Уточнить запуск сайта в README
+Проверка: открыть `index.html` в браузере и сверить содержимое страницы с инструкцией.
 
-## Что изменено
-В README добавлена ссылка на репозиторий и точное действие после клонирования.
+Closes #5</code></pre></figure>
+    <ol class="steps" start="4">
+      <li>Проверьте сравнение внизу страницы. Для этого опыта должен измениться только <code>README.md</code>. Нажмите <b>Create pull request</b>.</li>
+      <li>Во вкладке <b>Conversation</b> проверьте автора, целевую ветку и ссылку на задачу. Передайте адрес PR сопровождающему.</li>
+    </ol>
+    <figure class="shot"><img src="assets/cross-fork-open.jpg" alt="Открытый PR из ветки автора в main сопровождающего с одним коммитом и ссылкой Closes 5" loading="lazy"><figcaption>В первом состоянии PR есть один коммит. Ссылка после <b>Closes</b> ведёт к задаче исходного проекта.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> Запрос открыт в исходном репозитории. Ветка автора остаётся в форке.</p>
 
-Fixes #1
+    <h2 id="s3"><span class="sec">§3</span>Прочитать diff и запросить уточнение</h2>
+    <p class="purpose"><b>Действует сопровождающий.</b> Сравните правку с критерием из задачи. <b>Diff</b> показывает строки, которые добавились, изменились или удалились.</p>
+    <ol class="steps">
+      <li>Откройте полученную ссылку. Проверьте, что в меню аватара активен аккаунт владельца исходника.</li>
+      <li>Нажмите вкладку <b>Files changed</b>. Откройте <code>README.md</code> и найдите добавленный раздел «Проверка после клонирования».</li>
+      <li>Сравните строку «главная страница загрузилась» с задачей. По этой фразе невозможно сверить конкретный заголовок.</li>
+      <li>Нажмите <b>Submit review</b>. Введите замечание, выберите <b>Request changes</b> и нажмите <b>Submit review</b> в открывшейся форме. В другом виде интерфейса первая кнопка может называться <b>Review changes</b>.</li>
+    </ol>
+    <figure class="code"><figcaption>Замечание сопровождающего</figcaption><pre><code>В README строка «главная страница загрузилась» не даёт точного признака проверки.
+Укажите текст заголовка, который должен быть виден после открытия `index.html`.</code></pre></figure>
+    <figure class="shot"><img src="assets/review-request-form.jpg" alt="Поле замечания в форме Finish your review" loading="lazy"><figcaption>Замечание называет строку, объясняет проблему и уточняет нужное действие. Решение <b>Request changes</b> находится под полем комментария.</figcaption></figure>
+    <figure class="shot"><img src="assets/review-requested.jpg" alt="Замечание MaximBytecamp с просьбой указать точный заголовок страницы" loading="lazy"><figcaption>Текст сопровождающего появился в обсуждении того же PR.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> В PR зафиксировано, что нужно исправить перед слиянием.</p>
+    <details class="more"><summary>Замечание к строке и три решения ревью</summary>
+      <p>Замечание можно оставить и рядом со строкой. В <b>Files changed</b> наведите указатель на номер строки и нажмите появившийся <b>+</b>. Такой комментарий привязан к месту в diff. На кадре ниже отдельный пример из PR №4.</p>
+      <figure class="shot"><img src="assets/pr-4-files-and-comment.png" alt="Другой PR: комментарий к строке README в Files changed" loading="lazy"><figcaption>В PR №4 обсуждение открыто под строкой, к которой относится замечание.</figcaption></figure>
+      <ul><li><b>Comment</b> отправляет обратную связь без решения о принятии.</li><li><b>Request changes</b> фиксирует правку, которую нужно внести. Блокировка merge зависит от правил репозитория.</li><li><b>Approve</b> фиксирует одобрение просмотренных изменений.</li></ul>
+    </details>
 
-## Проверка
-Открыть README на GitHub, перейти по ссылке на репозиторий и проверить, что инструкция называет `index.html`.</pre></div>
-<figure class="shot"><img src="assets/pr-4-conversation-before-merge.png" alt="Полная страница открытого pull request номер 4 с описанием, связью с Issue, коммитом и событиями review" loading="lazy"><figcaption><b>Открытый pull request.</b> Полный кадр показывает описание, номер, ветки, историю коммитов и события ревью. В вашем PR имена и номера будут другими, но должны совпадать base, compare, цель и проверка.</figcaption></figure>
-<p class="step-done"><b>Что получилось.</b> Создан открытый pull request: <code>compare</code> указывает на ветку с правкой, а <code>base</code> — на <code>main</code>.</p><p>Строка <code>Fixes #1</code> связывает PR с задачей. После merge GitHub может закрыть Issue автоматически. В следующем шаге проверяющий читает описание и реальную разницу строк.</p>
+    <h2 id="s4"><span class="sec">§4</span>Исправить README и ответить</h2>
+    <p class="purpose"><b>Действует автор правки.</b> Новый коммит в той же ветке добавится в открытый PR.</p>
+    <ol class="steps">
+      <li>В форке откройте <code>docs/first-local-check</code>. В файле <code>index.html</code> найдите текст между тегами <code>&lt;h1&gt;</code> и <code>&lt;/h1&gt;</code>.</li>
+      <li>Откройте <code>README.md</code> → <b>Edit this file</b>. Замените первую формулировку проверяемым условием. Если в вашем сайте другой заголовок, подставьте его.</li>
+    </ol>
+    <figure class="code"><figcaption>Уточнение в README</figcaption><pre><code>Откройте `index.html` в браузере. На странице должен появиться заголовок «Привет, это моя страница».</code></pre></figure>
+    <ol class="steps" start="3">
+      <li>Нажмите <b>Commit changes…</b>, введите <code>Specify expected page heading</code> и сохраните коммит прямо в <code>docs/first-local-check</code>.</li>
+      <li>В том же PR откройте <b>Commits</b>. Проверьте, что появились два коммита. Вернитесь в <b>Conversation</b> и нажмите <b>Comment</b> после ввода ответа.</li>
+    </ol>
+    <figure class="shot"><img src="assets/cross-fork-commits.jpg" alt="В PR №6 два коммита автора: Document first local check и Specify expected page heading" loading="lazy"><figcaption>В списке остаётся первый вариант. Второй коммит уточняет ожидаемый заголовок.</figcaption></figure>
+    <figure class="code"><figcaption>Ответ автора</figcaption><pre><code>Уточнил инструкцию во втором коммите: теперь в README указан заголовок «Привет, это моя страница».
+Сверил его с `&lt;h1&gt;` в `index.html`.</code></pre></figure>
+    <p class="step-done"><b>Что получилось.</b> Исправление и ответ появились в существующем PR. Можно повторить проверку.</p>
 
-<h2 id="s4"><span class="sec">§4</span>Прочитать Conversation и Files changed</h2>
-<p class="purpose"><b>Цель шага.</b> Проверить, что изменение соответствует описанию, и только затем комментировать строку.</p>
-<ol class="steps"><li>На вкладке <b>Conversation</b> прочитайте цель, связь с Issue и проверку.</li><li>Перейдите на <b>Files changed</b>.</li><li>Убедитесь, что меняется только <code>README.md</code>.</li><li>Сравните добавленную строку с целью: новый человек должен суметь выполнить действие без догадки.</li></ol><figure class="shot"><img src="assets/step-check-files-changed.png" alt="Вкладка Files changed pull request публичного репозитория sait-vizitka с изменением README" loading="lazy"><figcaption><b>Проверка Files changed.</b> Вкладка показывает файл, строки до и после изменения. Сверьте здесь состав правки с описанием pull request.</figcaption></figure>
-<figure class="shot"><img src="assets/pr-4-files-and-comment.png" alt="Полная вкладка Files changed pull request номер 4: diff README и комментарий к строке с предложением добавить команду git clone" loading="lazy"><figcaption><b>Изменённая строка README и комментарий.</b> Виден один изменённый файл, старая и новая строка, а также комментарий проверяющего. Комментарий связан с конкретной строкой README.</figcaption></figure>
-<h3>Проверить Commits и Checks</h3>
-<p>До комментария откройте ещё две вкладки. <b>Commits</b> показывает, какие сохранённые редакции войдут в PR. <b>Checks</b> показывает запуск автоматических проверок, когда они есть в репозитории.</p>
-<figure class="shot"><img src="assets/pr-4-commits.png" alt="Полная вкладка Commits pull request номер 4 с двумя коммитами Clarify website launch instructions и Add clone command to README" loading="lazy"><figcaption><b>Вкладка Commits.</b> В PR два коммита: первоначальная правка и отдельный коммит, отвечающий на замечание. Если здесь появились неожиданные коммиты, остановите review и проверьте ветку compare.</figcaption></figure>
-<figure class="shot"><img src="assets/pr-4-checks.png" alt="Полная вкладка Checks pull request номер 4 без настроенных автоматических проверок" loading="lazy"><figcaption><b>Вкладка Checks этого стенда.</b> Автоматические проверки для репозитория не настроены. Отсутствие checks означает, что результат нужно проверить вручную по описанию Issue и pull request.</figcaption></figure>
-<p class="step-done"><b>Что получилось.</b> Проверяющий прочитал цель и состав diff. Замечание можно писать только о наблюдаемом несоответствии критерию Issue.</p><p>В первом варианте инструкция называет репозиторий, но не даёт команду <code>git clone</code>. Это наблюдение проверяется по diff и критерию Issue. Теперь запишите его так, чтобы автор понимал причину и ожидаемое действие.</p>
+    <h2 id="s5"><span class="sec">§5</span>Проверить результат и одобрить PR</h2>
+    <p class="purpose"><b>Действует сопровождающий.</b> Повторите проверку на новом коммите.</p>
+    <ol class="steps">
+      <li>В PR заново откройте <b>Files changed</b>. В правой части diff проверьте точную формулировку в <code>README.md</code>.</li>
+      <li>Склонируйте ветку автора в отдельную папку, откройте <code>index.html</code> в браузере и сверьте заголовок. Для своего опыта подставьте адрес своего форка.</li>
+    </ol>
+    <figure class="shot"><img src="assets/cross-fork-diff.jpg" alt="Вкладка Files changed после второго коммита: зелёные строки README с точным заголовком" loading="lazy"><figcaption>В diff остался один файл. В новой строке есть текст «Привет, это моя страница».</figcaption></figure>
+    <figure class="code"><figcaption>Команда для отдельной копии на проверку</figcaption><pre><code>git clone --branch docs/first-local-check https://github.com/Maxim200402/sait-vizitka.git sait-vizitka-review</code></pre></figure>
+    <ol class="steps" start="3">
+      <li>Если условие выполнено, нажмите <b>Submit review</b>. Напишите, что сверили, выберите <b>Approve</b> и отправьте ревью.</li>
+      <li>Если обсуждение было привязано к строке, используйте <b>Resolve conversation</b> после проверки. Этот шаг завершает обсуждение строки. В PR №6 замечание отправлено как общее ревью.</li>
+    </ol>
+    <figure class="shot"><img src="assets/review-approve.jpg" alt="Сопровождающий выбирает Approve после проверки нового diff" loading="lazy"><figcaption>В форме одобрения записано, с каким файлом сверили заголовок.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> Сопровождающий одобрил правку после повторной проверки.</p>
 
-<h2 id="s5"><span class="sec">§5</span>Написать комментарий к строке</h2>
-<p class="purpose"><b>Цель шага.</b> Связать обратную связь с местом в diff и назвать способ исправления.</p>
-<ol class="steps"><li>На Files changed наведите указатель на номер изменённой строки.</li><li>Нажмите значок <b>+</b> возле номера строки.</li><li>Вставьте комментарий и нажмите <b>Add single comment</b>.</li><li>Вернитесь на Conversation и убедитесь, что комментарий появился в ленте.</li></ol>
-<div class="copy-card scheme"><div class="copy-card__head">Комментарий к строке README</div><pre>В инструкции есть ссылка на репозиторий, но команда клонирования остаётся неявной.
+    <h2 id="s6"><span class="sec">§6</span>Слить правку и проверить задачу</h2>
+    <ol class="steps">
+      <li>Во вкладке <b>Conversation</b> проверьте результат ревью и состояние блока слияния. Если настроены обязательные проверки, дождитесь их успешного результата.</li>
+      <li>При доступном слиянии нажмите <b>Merge pull request</b>.</li>
+    </ol>
+    <figure class="shot"><img src="assets/cross-fork-merge-ready.jpg" alt="Блок слияния PR с одобрением и доступной кнопкой Merge pull request" loading="lazy"><figcaption>В блоке есть одобрение и сообщение <b>No conflicts with base branch</b>. Кнопка <b>Merge pull request</b> открывает подтверждение.</figcaption></figure>
+    <ol class="steps" start="3"><li>Проверьте назначение слияния и нажмите <b>Confirm merge</b>.</li></ol>
+    <figure class="shot"><img src="assets/cross-fork-merge-confirm.jpg" alt="Кнопка Confirm merge в форме подтверждения слияния" loading="lazy"><figcaption>Кнопка <b>Confirm merge</b> записывает слияние в исходный репозиторий.</figcaption></figure>
+    <ol class="steps" start="4">
+      <li>Проверьте фиолетовый статус <b>Merged</b>. Откройте <code>README.md</code> в <code>main</code> исходника и найдите новый раздел.</li>
+      <li>Откройте связанную Issue. В опыте она закрылась при слиянии в ветку по умолчанию. В ленте задачи есть ссылка на PR. Если Issue осталась открыта, проверьте номер в <code>Closes</code> и целевую ветку.</li>
+    </ol>
+    <figure class="shot"><img src="assets/cross-fork-merged.jpg" alt="PR №6 со статусом Merged и ветками исходника и форка" loading="lazy"><figcaption>Слева в заголовке видно <b>Merged</b>. Рядом указана целевая ветка <code>MaximBytecamp:main</code>.</figcaption></figure>
+    <figure class="shot"><img src="../25-issues-metki-ispolniteli-vehi/assets/first-local-check-closed.jpg" alt="Issue №5 закрыта как выполненная ссылкой на PR №6" loading="lazy"><figcaption>В задаче есть событие закрытия через PR №6. Метка и веха остались у задачи.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> Исходный README обновлён, а задача связана с проверенным изменением.</p>
 
-Предложение: добавить блок `git clone` с тем же адресом. Тогда человек сможет скопировать действие без поиска команды.</pre></div>
-<figure class="shot"><img src="assets/pr-4-files-and-comment.png" alt="Diff README pull request с inline-комментарием к изменённой строке" loading="lazy"><figcaption><b>Комментарий в diff.</b> После отправки комментарий привязан к конкретной строке. На Conversation он появится как отдельное обсуждение.</figcaption></figure><p class="step-done"><b>Что получилось.</b> В pull request появился комментарий, который указывает место, причину и ожидаемое исправление.</p><div class="review-log" aria-label="Состав комментария ревью"><div><b>Наблюдение</b>Команды клонирования в строке нет.</div><div><b>Причина</b>Человеку придётся самому искать синтаксис команды.</div><div><b>Действие</b>Добавить копируемый блок <code>git clone</code> с тем же адресом.</div><figcaption>Состав замечания, которое можно проверить и исправить</figcaption></div>
-<p>Фраза «переделай README» не указывает место, причину и ожидаемый результат. Комментарий выше можно проверить по одной строке и по описанию Issue.</p>
-
-<h2 id="s6"><span class="sec">§6</span>Разобрать типы комментариев ревью</h2>
-<p class="purpose"><b>Цель шага.</b> Отличить обязательную правку от вопроса, предложения и положительной фиксации результата.</p>
-<div class="scheme review-types"><div class="review-type"><b>Блокирующее замечание</b><small>«Ссылка ведёт на другой репозиторий. До merge замените адрес и проверьте переход.» Используют, когда критерий готовности не выполнен.</small></div><div class="review-type"><b>Предложение</b><small>«Можно вынести команду в блок кода, чтобы её было легче копировать.» Автор и команда решают, нужно ли менять строку.</small></div><div class="review-type"><b>Вопрос</b><small>«Инструкция рассчитана на Windows и macOS одинаково?» Вопрос собирает недостающий контекст до решения.</small></div><div class="review-type"><b>Подтверждение</b><small>«Проверил после клонирования: README ведёт к index.html.» Такой комментарий фиксирует выполненную проверку.</small></div></div>
-<p>На кнопке <b>Review changes</b> доступны итоговые решения. <b>Comment</b> отправляет замечания без решения о слиянии. <b>Request changes</b> используют для обязательных исправлений. <b>Approve</b> означает, что в проверенной области нет блокирующих причин для merge. Одобрение не заменяет повторную проверку после нового коммита.</p><p class="step-done"><b>Что получилось.</b> Тип review выбран по последствиям: обязательная правка блокирует merge, вопрос и предложение собирают контекст, подтверждение фиксирует проверку.</p>
-
-<h2 id="s7"><span class="sec">§7</span>Исправить замечание отдельным коммитом</h2>
-<p class="purpose"><b>Цель шага.</b> Показать автору и проверяющему, какое изменение отвечает на комментарий.</p>
-<p>Вернитесь в ту же ветку. Замените одну строку README на команду и действие после клонирования. Затем создайте второй коммит и отправьте его. Открывать новый pull request не нужно: GitHub добавит коммит в существующий PR.</p>
-<div class="copy-card scheme"><div class="copy-card__head">Исправленный раздел README</div><pre>Склонируйте репозиторий:
-
-```bash
-git clone https://github.com/ВАШ-АККАУНТ/ВАШ-РЕПОЗИТОРИЙ.git
-```
-
-Перейдите в папку репозитория и откройте файл `index.html` в браузере.</pre></div>
-<div class="copy-card scheme"><div class="copy-card__head">Терминал</div><pre>git add README.md
-git commit -m "Add clone command to README"
-git push</pre></div>
-<ol class="steps"><li>После push откройте Conversation.</li><li>Ответьте на комментарий: назовите хеш нового коммита, изменение и способ проверки.</li><li>Откройте Files changed и перечитайте обновлённый diff.</li></ol>
-<div class="copy-card scheme"><div class="copy-card__head">Ответ автора в обсуждении</div><pre>Исправлено в коммите HASH: добавил копируемую команду `git clone` и назвал папку, в которой находится `index.html`. Проверил инструкцию после клонирования.</pre></div>
-<figure class="shot"><img src="assets/step-open-pr-conversation.png" alt="Страница Conversation pull request публичного репозитория sait-vizitka с описанием, коммитами и обсуждением" loading="lazy"><figcaption><b>Conversation после исправления.</b> В ленте видны описание, связанные события, ответ автора и новые коммиты. После push проверяющий читает именно обновлённое состояние.</figcaption></figure><p class="step-done"><b>Что получилось.</b> Второй коммит и ответ автора связаны с исходным замечанием в том же pull request.</p><p>Коммит и ответ остаются в ленте PR. Поэтому проверяющий видит связь между замечанием, правкой и проверкой.</p>
-
-<h2 id="s8"><span class="sec">§8</span>Провести повторное ревью и завершить обсуждение</h2>
-<p class="purpose"><b>Цель шага.</b> Проверить исправление в новом diff и подтвердить результат запуска.</p>
-<ol class="steps"><li>Откройте Files changed после второго коммита.</li><li>Проверьте, что адрес в <code>git clone</code> совпадает с URL вашего репозитория.</li><li>Склонируйте репозиторий в пустую папку и откройте <code>index.html</code>.</li><li>Если результат соответствует Issue, вернитесь к обсуждению и нажмите <b>Resolve conversation</b>.</li><li>Оставьте подтверждение проверки или выберите <b>Approve</b>, если правила вашего репозитория позволяют это сделать.</li></ol>
-<figure class="scheme review-log" aria-label="Порядок повторного ревью"><div><b>Новый коммит</b>GitHub добавил исправление в тот же pull request.</div><div><b>Повторное чтение diff</b>Проверяющий сверяет новую строку и адрес репозитория.</div><div><b>Проверка результата</b>Репозиторий клонируется, index.html открывается в браузере.</div><div><b>Resolve conversation</b>Разговор закрывают после подтверждённого результата.</div><figcaption>Порядок повторного ревью после комментария</figcaption></figure>
-<p class="step-done"><b>Что получилось.</b> Обсуждение завершено после повторной проверки. Pull request остаётся открытым до merge.</p><p><b>Resolve conversation</b> завершает один разговор. Кнопка не меняет файл и не сливает PR. Закрывайте обсуждение только после проверки нового diff и результата запуска.</p>
-
-<h2 id="s9"><span class="sec">§9</span>Слить pull request и проверить Issue</h2>
-<p class="purpose"><b>Цель шага.</b> Перенести проверенную правку в main и зафиксировать итог связанной задачи.</p>
-<ol class="steps"><li>На Conversation проверьте, что обязательные обсуждения завершены, а способ проверки из Issue пройден.</li><li>Нажмите доступную в вашем репозитории кнопку <b>Merge pull request</b> и подтвердите действие.</li><li>Откройте связанную Issue. Если GitHub её закрыл автоматически, прочитайте событие закрытия. Если нет, убедитесь, что PR слит и результат проверен, затем оставьте комментарий и закройте Issue вручную.</li><li>Вернитесь в список Issues и на страницу вехи из главы 5.1.</li></ol>
-<figure class="shot"><img src="assets/pr-4-merged.png" alt="Полная страница pull request номер 4 после merge: состояние Merged, два коммита, комментарий к строке, ответ автора и завершённое обсуждение" loading="lazy"><figcaption><b>Итоговый PR.</b> Состояние <b>Merged</b> показывает слияние в main. На странице остаются описание, два коммита, замечание, ответ автора и история review.</figcaption></figure>
-<figure class="shot"><img src="assets/step-check-linked-issue.png" alt="Закрытая связанная Issue публичного репозитория sait-vizitka с историей проверки" loading="lazy"><figcaption><b>Проверка связанной Issue.</b> После merge откройте задачу из блока Development или по номеру. В её ленте видно состояние closed и историю работы.</figcaption></figure><p class="step-done"><b>Что получилось.</b> Правка находится в <code>main</code>, а связанная Issue проверена и закрыта.</p><p>После merge история не исчезает. Она объясняет, почему строка README стала такой и как команда проверила изменение. Связанная Issue и её веха показывают этот же результат с точки зрения задачи и цели.</p>
-
-<h2 id="s10"><span class="sec">§10</span>Частые ошибки</h2>
-<div class="table-scroll"><table><thead><tr><th>Ошибка</th><th>Как заметить</th><th>Действие</th></tr></thead><tbody><tr><td>compare и base перепутаны</td><td>Diff содержит чужие или неожиданные изменения</td><td>Выбрать ветку с правкой как compare, <code>main</code> как base</td></tr><tr><td>В PR попали несвязанные файлы</td><td>Files changed содержит больше одного ожидаемого файла</td><td>Разделить работу на отдельные ветки и PR</td></tr><tr><td>Комментарий не содержит причины</td><td>Автору непонятно, зачем менять строку</td><td>Добавить наблюдение, причину и действие</td></tr><tr><td>Ответ есть, нового коммита нет</td><td>Diff не изменился</td><td>Проверить ветку, push и вкладку Commits</td></tr><tr><td>Разговор завершён без проверки</td><td>Не повторён способ проверки из Issue</td><td>Сначала проверить обновлённый результат</td></tr><tr><td>Merge выполнен по зелёным checks</td><td>Описание и diff не были прочитаны человеком</td><td>Повторить условия из Issue и review</td></tr></tbody></table></div>
-
-<h2 id="s11"><span class="sec">§11</span>Что сдать и источники</h2>
-<ul><li>Ссылку на слитый PR с двумя коммитами.</li><li>Ссылку на Files changed, где виден комментарий к строке и исправленный diff.</li><li>Короткую записку с текстом замечания, ссылкой на исправляющий коммит и результатом проверки.</li><li>Ссылку на закрытую Issue из главы 5.1 и её веху.</li></ul>
-<details class="more"><summary>Короткая справка</summary><p><b>base</b> — ветка-получатель, обычно <code>main</code>. <b>compare</b> — ветка с коммитами. <b>Conversation</b> хранит цель и обсуждение. <b>Files changed</b> показывает diff. <b>Review</b> содержит комментарии и решение: Comment, Request changes или Approve. <b>Merge</b> переносит проверенную правку в base.</p></details>
-<div class="sources"><ol><li>GitHub Docs: <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests">About pull requests</a>.</li><li>GitHub Docs: <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews">About pull request reviews</a>.</li><li>GitHub Docs: <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/commenting-on-a-pull-request">Commenting on a pull request</a>.</li><li>GitHub Docs: <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/resolving-conversations">Resolving conversations</a>.</li></ol><p>Права на review и merge зависят от настроек репозитория. Не публикуйте в комментариях токены, пароли и личные данные.</p></div>
-<div class="pager"><a href="../../index.html">← К содержанию справочника</a></div><div class="colophon"><span>Практика 5.2 · Pull request: ревью, комментарии и merge</span><span class="author-line">Автор: Макаров Максим Николаевич</span></div>
-</main></div></div><script src="../../book.js"></script></body></html>
+    <h2 id="s7"><span class="sec">§7</span>Самостоятельная работа</h2>
+    <p>На согласованном сайте повторите цикл с другой правкой документации. Сохраните ссылку на Issue, PR, два коммита и отзыв сопровождающего. Запишите, как проверили результат после слияния.</p>
+    <details class="more"><summary>Если шаг не получился</summary>
+      <ul><li>В diff несколько файлов. Проверьте, какая ветка выбрана в <b>compare</b>.</li><li>После исправления вкладка <b>Commits</b> не изменилась. Сверьте имя ветки коммита с веткой автора в шапке PR.</li><li>Кнопка merge недоступна. Прочитайте причину в блоке слияния и проверьте, под каким аккаунтом открыт PR.</li></ul>
+    </details>
+    <div class="sources"><p>Стенд: <a href="https://github.com/MaximBytecamp/sait-vizitka/pull/6">PR №6</a> и <a href="https://github.com/MaximBytecamp/sait-vizitka/issues/5">Issue №5</a>. Документация GitHub: <a href="https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork">PR из форка</a>.</p></div>
+    <div class="pager"><a href="../25-issues-metki-ispolniteli-vehi/index.html">← 5.1 Issues</a><a href="../27-zashchita-vetok-codeowners/index.html">5.3 Защита веток →</a></div>
+    <div class="colophon"><span>Практика 5.2 · Pull request</span><span class="author-line">Автор: Макаров Максим Николаевич</span></div>
+  </main>
+</div></div>
+<script src="../../book.js"></script>
+</body>
+</html>

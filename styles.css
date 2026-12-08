@@ -488,6 +488,7 @@ details p:last-child, details ul:last-child { margin-bottom: 0; }
   background: var(--ink); color: var(--fire);
   font: 700 15px/1 var(--mono);
 }
+ol.steps > li::before { content: counter(list-item); }
 
 @media (max-width: 560px) {
   .hashes__row, .hashes__head { grid-template-columns: minmax(150px, 1fr) 26px minmax(0, 1fr); }

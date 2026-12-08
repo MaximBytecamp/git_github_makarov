@@ -70,6 +70,7 @@
       <p><b>За пару:</b> найдите изменение, объясните его по строкам и сохраните ссылку, которая не будет зависеть от движения ветки.</p>
     </section>
     <nav class="contents"><b>Порядок действий</b><ol>
+      <li><a href="#site-check">Практика: проверить ветку документации</a></li>
       <li><a href="#s1">Какие примеры будем читать</a></li>
       <li><a href="#s2">Выбрать ветку и открыть историю</a></li>
       <li><a href="#s3">Прочитать сведения о коммите</a></li>
@@ -85,10 +86,31 @@
       <li><a href="#s13">Шпаргалка и источники</a></li>
     </ol></nav>
 
+    <h2 id="site-check"><span class="sec">Практика</span>Проверить изменения в копии сайта</h2>
+    <p>В 4.6 вы изменили документацию в ветке <code>docs/first-local-check</code> своей копии сайта. В 4.7 вы нашли файл и сохранили ссылку на его версию. Теперь проверим состав правки: откроем коммит, прочитаем строки и сравним ветку с исходной.</p>
+    <ol class="steps">
+      <li><b>Откройте свою копию сайта и выберите ветку документации.</b> На вкладке <b>Code</b> проверьте владельца репозитория и название ветки над файлами. Выбирайте <code>docs/first-local-check</code>.</li>
+      <li><b>Откройте историю.</b> В файле <code>README.md</code> нажмите <b>History</b>. На странице <b>Commits</b> проверьте выбранную ветку и найдите первый коммит <code>Document first local check</code>. Нажмите его сообщение.</li>
+    </ol>
+    <figure class="shot"><img src="assets/fork-readme-history.jpg" alt="История README в ветке docs/first-local-check" loading="lazy"><figcaption>Под заголовком <b>Commits</b> указаны файл и ветка. Выберите строку <b>Document first local check</b>. Строка выше относится к более позднему уточнению README.</figcaption></figure>
+    <ol class="steps" start="3">
+      <li><b>Прочитайте коммит.</b> Сверьте автора и изменённый файл. Зелёные строки со знаком <code>+</code> показывают новый текст. В первом коммите изменён один файл.</li>
+    </ol>
+    <figure class="shot"><img src="assets/fork-commit-diff.jpg" alt="Первый коммит Maxim200402: добавлен раздел README без удаления строк" loading="lazy"><figcaption>Открыт коммит <code>46170aa</code>. В <code>README.md</code> добавлен раздел «Проверка после клонирования».</figcaption></figure>
+    <ol class="steps" start="4">
+      <li><b>Сравните ветки.</b> В рабочей ветке форка нажмите <b>Compare &amp; pull request</b>, если есть баннер. В <b>base</b> укажите <code>main</code> исходника, в <b>compare</b> — <code>docs/first-local-check</code> форка. Проверьте обе стороны и список файлов. На этом шаге достаточно открыть сравнение.</li>
+    </ol>
+    <figure class="shot"><img src="../26-pull-request-revyu-zamechaniya/assets/cross-fork-form.jpg" alt="Сравнение ветки main исходника и docs/first-local-check форка" loading="lazy"><figcaption>В верхней строке слева указан исходный проект, справа — форк. В практике 4.8 достаточно сверить эти поля и прочитать diff ниже.</figcaption></figure>
+    <ol class="steps" start="5">
+      <li><b>Сохраните результат.</b> Скопируйте адрес страницы своего коммита. В заметке запишите название ветки, путь к файлу и своими словами опишите добавленный или заменённый текст. Сопоставьте его с изменением, которое собирались внести в 4.6.</li>
+    </ol>
+    <p class="step-done"><b>Что получилось.</b> Вы проверили конкретный коммит и сравнение своей ветки. Названия файлов, числа строк и хеши зависят от выполненной вами правки; их нужно брать со своей страницы.</p>
+    <p>Далее разберём дополнительные случаи на публичных примерах с известными коммитами. Кадры и числа Hello-World относятся к этому репозиторию, а не к вашей копии сайта.</p>
+
     <h2 id="s1"><span class="sec">§1</span>Какие примеры будем читать</h2>
   <p class="purpose"><b>Зачем этот шаг.</b> Различить примеры из разных проектов. У каждого свои файлы, коммиты и числа изменений.</p>
     <p>Изменение приветствия можно проверить по ссылке на коммит. Для этого нужны его идентификатор, изменённые строки и исходное состояние для сравнения.</p>
-    <p>Основной пример — публичный репозиторий <a href="https://github.com/octocat/Hello-World">octocat/Hello-World</a>. В нём достаточно двух коротких файлов. Ветка <code>octocat-patch-1</code> меняет <code>Hello World!</code> на <code>Hello world!</code> в README. Ветка <code>test</code> добавляет <code>CONTRIBUTING.md</code> с одной строкой. Эти изменения уже существовали; для главы в чужом репозитории ничего не создавалось.</p>
+    <p>Для подробного разбора используется публичный репозиторий <a href="https://github.com/octocat/Hello-World">octocat/Hello-World</a>. В нём достаточно двух коротких файлов. Ветка <code>octocat-patch-1</code> меняет <code>Hello World!</code> на <code>Hello world!</code> в README. Ветка <code>test</code> добавляет <code>CONTRIBUTING.md</code> с одной строкой. Эти изменения уже существовали; для главы в чужом репозитории ничего не создавалось.</p>
     <p>HTML-разметку с контекстом посмотрим в отдельном публичном проекте <a href="https://github.com/MaximBytecamp/sait-vizitka">sait-vizitka</a>. А случай «файлы совпадают, история различается» — на одноразовом <b>локальном стенде</b>. У каждого примера свои хеши и числа; локальный стенд не опубликован на GitHub и не выдаётся за его интерфейс.</p>
     <p>Примеры разделены по тому, что в них проверяется:</p>
     <div class="table-scroll"><table><thead><tr><th>Пример</th><th>Что проверяем</th></tr></thead><tbody><tr><td>GitHub · Hello-World</td><td>История, README, CONTRIBUTING.md и направления сравнения</td></tr><tr><td>GitHub · sait-vizitka</td><td>Контекст HTML и номера строк</td></tr><tr><td>Локальный Git-стенд</td><td>Одинаковые деревья при разных коммитах; переименование</td></tr></tbody></table></div>
@@ -257,7 +279,8 @@
       <li>Построчная разница и режимы — <a href="https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/differences-between-commit-views">Differences between commit views</a>.</li>
       <li>Локальная семантика diff — <a href="https://git-scm.com/docs/git-diff">git-diff</a>; поля коммита и дерево — <a href="https://git-scm.com/docs/git-cat-file">git-cat-file</a>; общий предок — <a href="https://git-scm.com/docs/git-merge-base">git-merge-base</a>.</li>
     </ol><p>В главе не проверяются создание pull request, комментарии ревью и одобрение. Переименование воспроизведено только локально. Для больших diff зафиксировано наблюдавшееся скрытие; предельные размеры GitHub не измерялись. Возможности интерфейса при входе в аккаунт могут отличаться.</p></div></details>
-    <div class="pager"><a href="../../index.html">← К содержанию справочника</a></div>
+    <p>Если при проверке вы заметили задачу для сайта, её можно описать в <a href="../25-issues-metki-ispolniteli-vehi/index.html">главе 5.1 об Issues</a>. Ссылка на коммит или файл поможет указать место, к которому относится задача.</p>
+    <div class="pager"><a href="../23-navigaciya-i-poisk/index.html">← Навигация и поиск</a><a href="../25-issues-metki-ispolniteli-vehi/index.html">Далее: Issues →</a></div>
     <div class="colophon"><span>Глава 4.8 · Проверка изменений на GitHub</span><span class="author-line">Автор: Макаров Максим Николаевич</span></div>
   </main>
 </div></div>
