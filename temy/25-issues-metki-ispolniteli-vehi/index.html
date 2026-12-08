@@ -72,9 +72,22 @@ README предлагает клонировать репозиторий, но 
 
 <h2 id="s4"><span class="sec">§4</span>Заполнить метку, исполнителя и веху</h2>
 <p class="purpose"><b>Цель шага.</b> Сделать тип задачи, ответственность и общую цель отдельными, проверяемыми полями.</p>
-<ol class="steps"><li>Если в репозитории нет нужной метки, в левой панели Issues откройте <b>Labels</b>, нажмите <b>New label</b>, заполните форму и сохраните её.</li></ol>
-<figure class="shot"><img src="assets/step-open-labels-clean.png" alt="Страница Labels собственного репозитория с кнопкой New label" loading="lazy"><figcaption><b>Шаг 1: откройте Labels.</b> На странице видны существующие метки и кнопка <b>New label</b>. Создавайте новую только если подходящей метки нет.</figcaption></figure>
-<figure class="shot"><img src="assets/step-new-label-form.png" alt="Форма создания метки на GitHub с полями Label name, description и выбором цвета" loading="lazy"><figcaption><b>Шаг 1: заполните форму новой метки.</b> Кнопка <b>New label</b> открывает поля названия, описания и цвета. В новом репозитории стандартные метки, включая <code>documentation</code>, уже есть.</figcaption></figure>
+<ol class="steps"><li>В левой панели Issues откройте <b>Labels</b> и проверьте, есть ли метка <code>documentation</code>.</li></ol>
+<figure class="shot"><img src="assets/click-labels-page.jpg" alt="Переход к списку Labels на странице Issues" loading="lazy"><figcaption>Откройте список меток репозитория.</figcaption></figure>
+<figure class="shot"><img src="assets/step-open-labels-clean.png" alt="Страница Labels собственного репозитория с кнопкой New label" loading="lazy"><figcaption>На странице видны существующие метки и кнопка <b>New label</b>. Если <code>documentation</code> уже есть, переходите к шагу 2.</figcaption></figure>
+<details class="more"><summary>Если нужной метки нет: создать её</summary>
+<p>На кадрах форма заполнена примером <code>readme-check</code>. Для этой задачи, если метка отсутствует, создайте <code>documentation</code>.</p>
+<ol class="steps"><li>Нажмите <b>New label</b>.</li></ol>
+<figure class="shot"><img src="assets/click-new-label.jpg" alt="Кнопка New label на странице меток" loading="lazy"><figcaption>Откройте форму новой метки.</figcaption></figure>
+<ol class="steps" start="2"><li>В поле <b>Label name</b> введите <code>documentation</code>.</li></ol>
+<figure class="shot"><img src="assets/click-label-name.jpg" alt="Поле названия метки" loading="lazy"><figcaption>На кадре в поле показано примерное название readme-check.</figcaption></figure>
+<ol class="steps" start="3"><li>В поле описания кратко укажите, что метка относится к документации.</li></ol>
+<figure class="shot"><img src="assets/click-label-description.jpg" alt="Поле описания метки" loading="lazy"><figcaption>Описание помогает понять назначение метки.</figcaption></figure>
+<ol class="steps" start="4"><li>Выберите цвет метки.</li></ol>
+<figure class="shot"><img src="assets/click-label-color.jpg" alt="Поле цвета метки" loading="lazy"><figcaption>Задайте цвет в поле формы.</figcaption></figure>
+<ol class="steps" start="5"><li>Нажмите <b>Create label</b>.</li></ol>
+<figure class="shot"><img src="assets/click-label-save.jpg" alt="Кнопка Create label" loading="lazy"><figcaption>Сохраните метку и вернитесь к странице Issue.</figcaption></figure>
+</details>
 <ol class="steps" start="2"><li>На странице Issue нажмите строку под <b>Labels</b>, выберите <code>documentation</code> и закройте список.</li></ol>
 <figure class="shot"><img src="assets/step-choose-label.png" alt="Открытый список меток Issue с отмеченной меткой documentation" loading="lazy"><figcaption><b>Шаг 2: выберите метку.</b> Поставьте галочку у <code>documentation</code>.</figcaption></figure>
 <ol class="steps" start="3"><li>Под <b>Assignees</b> выберите себя. Не назначайте другого человека без договорённости.</li></ol>
@@ -146,19 +159,28 @@ README предлагает клонировать репозиторий, но 
 <h2 id="s8"><span class="sec">§8</span>Связать Issue с pull request</h2>
 <p class="purpose"><b>Цель шага.</b> Передать техническое изменение в отдельный маршрут проверки и сохранить связь с причиной работы.</p>
 <p>Сопровождающий готовит открытую задачу для автора, который в главе 4.6 записал первый вариант инструкции в форке. Задача фиксирует, что именно проверять, прежде чем принять изменение.</p>
-<ol class="steps">
-  <li>В исходном репозитории откройте <b>Issues</b> и нажмите <b>New issue</b>.</li>
-  <li>В поле <b>Add a title</b> введите «Описать проверку сайта после клонирования». В описание вставьте приведённый текст.</li>
-</ol>
+<ol class="steps"><li>В исходном репозитории откройте <b>Issues</b> и нажмите <b>New issue</b>.</li></ol>
+<figure class="shot"><img src="assets/click-new-issue.jpg" alt="Кнопка New issue на странице Issues" loading="lazy"><figcaption>Нажмите выделенную кнопку, чтобы открыть форму задачи.</figcaption></figure>
+<ol class="steps" start="2"><li>В поле <b>Add a title</b> введите «Описать проверку сайта после клонирования».</li></ol>
+<figure class="shot"><img src="assets/click-issue-title.jpg" alt="Поле заголовка новой Issue" loading="lazy"><figcaption>Укажите название задачи в выделенном поле.</figcaption></figure>
+<ol class="steps" start="3"><li>В поле описания вставьте текст ниже.</li></ol>
 <div class="copy-card scheme"><div class="copy-card__head">Описание задачи</div><pre>Добавить в README раздел «Проверка после клонирования». В нём указать, какой файл открыть и по какому признаку проверить результат.
 
 Готово, если после клонирования можно открыть `index.html` и сверить заголовок страницы с инструкцией.</pre></div>
-<figure class="shot"><img src="assets/first-local-check-form.jpg" alt="Форма новой Issue с заголовком и описанием проверки сайта" loading="lazy"><figcaption>В форме указаны ожидаемая правка README и способ проверить результат.</figcaption></figure>
-<ol class="steps" start="3">
-  <li>Выберите метку <code>documentation</code> и веху «Сайт-визитка: понятная инструкция». Нажмите <b>Create</b>.</li>
-  <li>Проверьте номер, метку и веху на странице задачи. На стенде это <a href="https://github.com/MaximBytecamp/sait-vizitka/issues/5">Issue №5</a>. Передайте автору адрес своей Issue и оставьте её открытой.</li>
-</ol>
-<figure class="shot"><img src="assets/first-local-check-open.jpg" alt="Открытая задача №5 с меткой документации и вехой" loading="lazy"><figcaption>Issue уже имеет номер. Справа видны метка <code>documentation</code> и выбранная веха.</figcaption></figure>
+<figure class="shot"><img src="assets/click-issue-body.jpg" alt="Поле описания новой Issue" loading="lazy"><figcaption>В описании укажите изменение и критерий готовности.</figcaption></figure>
+<figure class="shot"><img src="assets/first-local-check-form.jpg" alt="Форма Issue с заголовком и описанием проверки сайта" loading="lazy"><figcaption>Проверьте заголовок и описание перед выбором метки и вехи.</figcaption></figure>
+<ol class="steps" start="4"><li>Откройте список <b>Labels</b>.</li></ol>
+<figure class="shot"><img src="assets/click-issue-labels-button.jpg" alt="Кнопка выбора метки в форме Issue" loading="lazy"><figcaption>Нажмите выделенный элемент Labels.</figcaption></figure>
+<ol class="steps" start="5"><li>Выберите метку <code>documentation</code>.</li></ol>
+<figure class="shot"><img src="assets/click-issue-labels-choice.jpg" alt="Выбор метки documentation" loading="lazy"><figcaption>В списке выберите documentation.</figcaption></figure>
+<ol class="steps" start="6"><li>Откройте список <b>Milestone</b>.</li></ol>
+<figure class="shot"><img src="assets/click-issue-milestone-button.jpg" alt="Кнопка выбора вехи в форме Issue" loading="lazy"><figcaption>Нажмите выделенный элемент Milestone.</figcaption></figure>
+<ol class="steps" start="7"><li>Выберите веху «Сайт-визитка: понятная инструкция».</li></ol>
+<figure class="shot"><img src="assets/click-issue-milestone-choice.jpg" alt="Выбор вехи для Issue" loading="lazy"><figcaption>Выберите веху в открытом списке.</figcaption></figure>
+<ol class="steps" start="8"><li>Нажмите <b>Create</b>.</li></ol>
+<figure class="shot"><img src="assets/click-issue-create-button.jpg" alt="Кнопка Create в форме Issue" loading="lazy"><figcaption>Нажмите выделенную кнопку, чтобы создать задачу.</figcaption></figure>
+<ol class="steps" start="9"><li>Проверьте номер, метку и веху на странице задачи. На стенде это <a href="https://github.com/MaximBytecamp/sait-vizitka/issues/5">Issue №5</a>. Передайте автору адрес своей Issue и оставьте её открытой.</li></ol>
+<figure class="shot"><img src="assets/first-local-check-open.jpg" alt="Открытая задача №5 с меткой документации и вехой" loading="lazy"><figcaption>Issue уже имеет номер. Справа видны метка documentation и выбранная веха.</figcaption></figure>
 <p class="step-done"><b>Что получилось.</b> У автора есть критерий проверки и номер задачи для строки <code>Closes #НОМЕР</code> в описании PR.</p>
 
 <h2 id="s9"><span class="sec">§9</span>Частые ошибки</h2>

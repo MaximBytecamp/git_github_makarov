@@ -490,6 +490,9 @@ details p:last-child, details ul:last-child { margin-bottom: 0; }
 }
 ol.steps > li::before { content: counter(list-item); }
 
+/* Пути к файлам в карточках с заготовками переносятся на узких экранах. */
+.leaf .copy > b { overflow-wrap: anywhere; }
+
 @media (max-width: 560px) {
   .hashes__row, .hashes__head { grid-template-columns: minmax(150px, 1fr) 26px minmax(0, 1fr); }
   .hashes__row > *, .hashes__head > span { padding: 9px 10px; font-size: 12px; }

@@ -111,10 +111,38 @@
     </figure>
     <p class="step-done"><b>Что получилось.</b> Создан пустой репозиторий на GitHub. Локальный <code>README.md</code> и его коммит остались на вашем компьютере; на GitHub ещё нет файлов.</p>
 
+    <h3>Пошагово: форма пустого репозитория</h3>
+    <p>Эти кадры показывают отдельный пример заполнения формы. Имя <code>sait-vizitka-practice</code> введено для съёмки; создание этого репозитория на кадрах не показано. Результат выше относится к <code>git-publish-demo</code>.</p>
+        <ol class="steps"><li>На GitHub нажмите <b>+</b> в верхней панели.</li></ol>
+        <figure class="shot"><img src="assets/click-create-menu.jpg" alt="Кнопка плюс в верхней панели GitHub" loading="lazy"><figcaption>Кнопка открывает меню создания.</figcaption></figure>
+        <ol class="steps" start="2"><li>Выберите <b>New repository</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-new-repository.jpg" alt="Пункт New repository в меню создания" loading="lazy"><figcaption>Откройте форму нового репозитория.</figcaption></figure>
+        <ol class="steps" start="3"><li>Проверьте владельца в поле <b>Owner</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-repository-owner.jpg" alt="Поле Owner в форме репозитория" loading="lazy"><figcaption>В примере указан владелец аккаунта.</figcaption></figure>
+        <ol class="steps" start="4"><li>Введите имя репозитория в <b>Repository name</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-repository-name.jpg" alt="В форме введено имя sait-vizitka-practice" loading="lazy"><figcaption>Пример имени ещё проверяется формой; для своей работы укажите доступное имя.</figcaption></figure>
+        <ol class="steps" start="5"><li>Выберите нужную видимость репозитория.</li></ol>
+        <figure class="shot"><img src="assets/click-visibility.jpg" alt="Выбор видимости Public в форме репозитория" loading="lazy"><figcaption>В примере показан выбор <b>Public</b>.</figcaption></figure>
+        <ol class="steps" start="6"><li>Проверьте, что <b>Add README</b> выключен.</li></ol>
+        <figure class="shot"><img src="assets/click-no-readme.jpg" alt="Выключенный переключатель Add README" loading="lazy"><figcaption>Переключатель установлен в положение <b>Off</b>.</figcaption></figure>
+        <ol class="steps" start="7"><li>Проверьте значение <b>No .gitignore</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-no-gitignore.jpg" alt="В форме репозитория выделено значение No .gitignore" loading="lazy"><figcaption>Репозиторий на GitHub создаётся без файла <code>.gitignore</code>.</figcaption></figure>
+        <ol class="steps" start="8"><li>Проверьте значение <b>No license</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-no-license.jpg" alt="В форме репозитория выделено значение No license" loading="lazy"><figcaption>Репозиторий создаётся без файла лицензии.</figcaption></figure>
+        <ol class="steps" start="9"><li>Проверьте форму и нажмите <b>Create repository</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-create-repository.jpg" alt="Кнопка Create repository в форме" loading="lazy"><figcaption>На кадре показана кнопка до создания; результат этого примера не снимался.</figcaption></figure>
     <h2 id="s3"><span class="sec">03</span> Первая публикация и upstream</h2>
     <p class="purpose">Зачем этот шаг: отправить локальную ветку на GitHub и настроить дальнейший обмен.</p>
     <p>Как для отправки посылки нужен адрес получателя, для публикации нужен адрес репозитория. Сначала добавим этот адрес в VS Code. Затем отправим ветку.</p>
     <p>Локальная ветка <code>main</code> содержит коммит <code>45613e9</code> — «Добавить описание проекта». В нём один файл <code>README.md</code>. Пустой репозиторий <a href="https://github.com/MaximBytecamp/git-publish-demo">git-publish-demo на GitHub</a> создан на предыдущем шаге. Для своей работы используйте собственный репозиторий с доступом на запись.</p>
+    <h3>Скопировать HTTPS-адрес существующего репозитория</h3>
+    <p>На кадрах показан существующий репозиторий сайта; для своей работы откройте свой репозиторий.</p>
+        <ol class="steps"><li>На странице репозитория нажмите <b>Code</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-code-menu.jpg" alt="Зелёная кнопка Code на странице репозитория" loading="lazy"><figcaption>Кнопка открывает варианты адреса.</figcaption></figure>
+        <ol class="steps" start="2"><li>В меню выберите <b>HTTPS</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-choose-https.jpg" alt="Вкладка HTTPS в меню Code" loading="lazy"><figcaption>Выбран адрес HTTPS.</figcaption></figure>
+        <ol class="steps" start="3"><li>Нажмите кнопку копирования рядом с адресом.</li></ol>
+        <figure class="shot"><img src="assets/click-copy-https.jpg" alt="Кнопка копирования HTTPS-адреса" loading="lazy"><figcaption>Адрес можно вставить в VS Code при добавлении remote.</figcaption></figure>
     <h3>Практика на сайте-визитке</h3>
     <ol class="steps">
       <li><b>Проверьте папку и историю.</b> В VS Code откройте папку сайта. В Source Control проверьте текущую ветку <code>main</code> и коммит с <code>README.md</code>. Если у вашей основной ветки другое имя, используйте его в дальнейших проверках.</li>

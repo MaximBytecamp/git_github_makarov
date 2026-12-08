@@ -364,7 +364,13 @@ print("Граф:", {d: dni.get(d, 0) for d in ["пн", "вт", "ср", "чт", "
 
         </details>
 <h2 id="s6"><span class="sec">§6</span>Шаг 3. Проверить почту аккаунта и Git</h2>
-        <ol class="steps"><li>На GitHub откройте меню аватара в правом верхнем углу и выберите <b>Settings</b>. В меню настроек нажмите <b>Emails</b>. Можно открыть <a href="https://github.com/settings/emails">страницу Emails</a> напрямую.</li><li>Найдите свой подтверждённый адрес или служебный адрес <code>noreply</code>. На кадре ниже видны отметки <b>Primary</b> и <b>Verified</b> и положение переключателя скрытия почты.</li></ol>
+        <ol class="steps"><li>На GitHub нажмите аватар в правом верхнем углу.</li></ol>
+        <figure class="shot"><img src="assets/click-account-menu.jpg" alt="Аватар аккаунта в верхней панели GitHub" loading="lazy"><figcaption>Аватар открывает меню аккаунта.</figcaption></figure>
+        <ol class="steps" start="2"><li>В меню выберите <b>Settings</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-settings-menu.jpg" alt="Пункт Settings в меню аккаунта" loading="lazy"><figcaption>Через <b>Settings</b> открываются настройки аккаунта.</figcaption></figure>
+        <ol class="steps" start="3"><li>В меню настроек нажмите <b>Emails</b>. Можно открыть <a href="https://github.com/settings/emails">страницу Emails</a> напрямую.</li></ol>
+        <figure class="shot"><img src="assets/click-emails.jpg" alt="Пункт Emails в меню настроек" loading="lazy"><figcaption>Выберите <b>Emails</b> для просмотра адресов аккаунта.</figcaption></figure>
+        <ol class="steps" start="4"><li>Найдите свой подтверждённый адрес или служебный адрес <code>noreply</code>. На следующем кадре видны отметки <b>Primary</b> и <b>Verified</b> и положение переключателя скрытия почты.</li></ol>
         <figure class="shot">
           <img src="img/pochty.png" alt="Settings → Emails: почта с пометками Primary и Verified и выключенный переключатель Keep my email addresses private">
           <figcaption>Почта подтверждена — <b>Verified</b> — и выбрана основной — <b>Primary</b>. Внизу показаны служебный адрес и переключатель скрытия почты; на кадре он выключен.</figcaption>
@@ -425,6 +431,10 @@ ivan.petrov@example.com</pre>
           <figcaption>Профиль до заполнения. Вместо фотографии — узор, который GitHub генерирует из номера аккаунта. Под ним только логин. Имени и описания нет.</figcaption>
         </figure>
         <p>Посетитель видит логин и список репозиториев, но не понимает, чей это аккаунт. Имя и описание заполняют в настройках: <b>Settings</b> → раздел <b>Public profile</b>. Прямой адрес — <a href="https://github.com/settings/profile">github.com/settings/profile</a>.</p>
+        <ol class="steps"><li>Откройте меню аватара и выберите <b>Profile</b>, чтобы перейти к странице профиля.</li></ol>
+        <figure class="shot"><img src="assets/click-profile-menu.jpg" alt="Пункт Profile в меню аккаунта" loading="lazy"><figcaption>Пункт <b>Profile</b> открывает страницу профиля.</figcaption></figure>
+        <ol class="steps" start="2"><li>Для настройки имени и описания откройте <b>Settings</b> и выберите <b>Public profile</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-public-profile.jpg" alt="Пункт Public profile в настройках GitHub" loading="lazy"><figcaption>Пункт <b>Public profile</b> открывает настройки публичного профиля.</figcaption></figure>
         <figure class="shot">
           <img src="img/profil-nastroyki.png" alt="Public profile: в Name введено Maxim Bytecamp, в Bio — описание учебных материалов">
           <figcaption>В настройках заполнены имя и короткое описание. Поле Public email оставлено без публичной почты.</figcaption>
@@ -547,6 +557,10 @@ ivan.petrov@example.com</pre>
         <p>Изучите порядок настройки по описанию и кадрам. Включать защиту для выполнения этого задания не требуется.</p>
         <p>Перед шагом установите на телефон приложение-аутентификатор. GitHub называет такие приложения TOTP app. Подходят Google Authenticator, Microsoft Authenticator, Яндекс Ключ и другие, которые сканируют QR-код и выдают шестизначные коды. GitHub советует приложение как основной способ, а ключ доступа (passkey) или ключ безопасности — как запасной.</p>
         <p>Защита включается в настройках: <b>Settings</b> → раздел <b>Password and authentication</b> → кнопка <b>Enable two-factor authentication</b>. Прямой адрес — <a href="https://github.com/settings/security">github.com/settings/security</a>.</p>
+        <ol class="steps"><li>В настройках выберите <b>Password and authentication</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-password-auth.jpg" alt="Пункт Password and authentication в настройках" loading="lazy"><figcaption>Здесь находятся настройки пароля и двухфакторной защиты.</figcaption></figure>
+        <ol class="steps" start="2"><li>Чтобы начать настройку, нажмите <b>Enable two-factor authentication</b>.</li></ol>
+        <figure class="shot"><img src="assets/click-start2fa.jpg" alt="Кнопка Enable two-factor authentication" loading="lazy"><figcaption>На кадре показана кнопка до начала настройки; включение защиты на нём не подтверждено.</figcaption></figure>
         <figure class="shot">
           <img src="img/2fa-nastroyki.png" alt="Password and authentication: Sign in methods и блок Two-factor authentication со ссылкой Enable two-factor authentication">
           <figcaption>Под способами входа — блок Two-factor authentication. Защита ещё не включена; ссылка Enable two-factor authentication открывает мастер настройки.</figcaption>

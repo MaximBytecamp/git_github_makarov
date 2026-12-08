@@ -57,12 +57,17 @@
     <p class="purpose"><b>Цель шага.</b> Получить отдельный репозиторий с исходными файлами и историей.</p>
     <ol class="steps"><li>На странице исходника нажмите <b>Fork</b> в верхней части страницы.</li></ol>
     <figure class="shot"><img src="assets/fork-origin.jpg" alt="Страница исходного репозитория MaximBytecamp/sait-vizitka с выделенной кнопкой Fork" loading="lazy"><figcaption>Кнопка <b>Fork</b> находится справа над списком файлов. Рядом с названием проекта указана видимость <b>Public</b>.</figcaption></figure>
-    <ol class="steps" start="2">
-      <li>В форме проверьте <b>Owner</b>. Оставьте имя <code>sait-vizitka</code>, если в аккаунте оно свободно.</li>
-      <li>Оставьте флажок <b>Copy the main branch only</b>. Для этой правки достаточно основной ветки. Нажмите <b>Create fork</b>.</li>
-    </ol>
-    <figure class="shot"><img src="assets/fork-form.jpg" alt="Фрагмент формы форка с именем sait-vizitka и кнопкой Create fork" loading="lazy"><figcaption>В форме указаны аккаунт участника и имя <code>sait-vizitka</code>. Кнопка <b>Create fork</b> создаёт копию в выбранном аккаунте.</figcaption></figure>
-    <ol class="steps" start="4"><li>Когда откроется репозиторий, сравните владельца в адресе и строку <b>forked from</b> под названием.</li></ol>
+    <p>Общий кадр ниже относится к созданию форка <code>sait-vizitka</code>. Для отдельных кадров формы использован другой исходник, <code>git-publish-demo</code>: форк сайта в этом аккаунте уже существует. Порядок действий в форме одинаковый.</p>
+    <figure class="shot"><img src="assets/fork-form.jpg" alt="Фрагмент формы форка с именем sait-vizitka и кнопкой Create fork" loading="lazy"><figcaption>Форма исходного примера: аккаунт участника и имя <code>sait-vizitka</code>.</figcaption></figure>
+    <ol class="steps" start="2"><li>В форме проверьте владельца в поле <b>Owner</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-fork-owner.jpg" alt="Поле Owner в форме форка" loading="lazy"><figcaption>Выберите аккаунт, которому будет принадлежать копия.</figcaption></figure>
+    <ol class="steps" start="3"><li>Проверьте имя форка. Оставьте <code>sait-vizitka</code>, если оно свободно в вашем аккаунте.</li></ol>
+    <figure class="shot"><img src="assets/click-fork-name.jpg" alt="Поле имени форка с доступным именем git-publish-demo" loading="lazy"><figcaption>Под полем показана доступность имени в примере.</figcaption></figure>
+    <ol class="steps" start="4"><li>Оставьте флажок <b>Copy the main branch only</b>: для этой правки достаточно основной ветки.</li></ol>
+    <figure class="shot"><img src="assets/click-fork-main-only.jpg" alt="Отмеченный флажок Copy the main branch only" loading="lazy"><figcaption>Флажок оставлен включённым.</figcaption></figure>
+    <ol class="steps" start="5"><li>Нажмите <b>Create fork</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-fork-create.jpg" alt="Кнопка Create fork в форме" loading="lazy"><figcaption>Кнопка создаёт копию в выбранном аккаунте.</figcaption></figure>
+    <ol class="steps" start="6"><li>Когда откроется репозиторий, сравните владельца в адресе и строку <b>forked from</b> под названием.</li></ol>
     <figure class="shot"><img src="assets/fork-file-search.jpg" alt="В репозитории Maxim200402/sait-vizitka строка forked from указывает исходный проект" loading="lazy"><figcaption>Под именем форка есть ссылка на <code>MaximBytecamp/sait-vizitka</code>. В верхней строке владельцем копии указан <code>Maxim200402</code>. На этом кадре в форке уже создана ветка для правки.</figcaption></figure>
     <p class="step-done"><b>Что получилось.</b> У исходника и форка разные адреса. Связь между ними указана на странице форка.</p>
 
@@ -70,9 +75,13 @@
     <p class="purpose"><b>Цель шага.</b> Сохранить <code>main</code> форка в исходном состоянии до работы над правкой.</p>
     <ol class="steps">
       <li>На вкладке <b>Code</b> нажмите кнопку текущей ветки <b>main</b> над списком файлов.</li>
-      <li>В поле <b>Find or create a branch…</b> введите <code>docs/first-local-check</code>.</li>
-      <li>Нажмите <b>Create branch docs/first-local-check from main</b>. Если ветка уже есть, выберите её из списка.</li>
     </ol>
+    <figure class="shot"><img src="assets/click-main-selector.jpg" alt="Переключатель main над файлами форка" loading="lazy"><figcaption>Откройте переключатель веток <b>main</b>.</figcaption></figure>
+    <ol class="steps" start="2"><li>В поле <b>Find or create a branch…</b> введите <code>docs/first-local-check</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-branch-name.jpg" alt="Поле переключателя веток с именем docs/first-local-check" loading="lazy"><figcaption>В поле введено имя рабочей ветки.</figcaption></figure>
+    <ol class="steps" start="3"><li>Нажмите <b>Create branch docs/first-local-check from main</b>. Если ветка уже есть, выберите её из списка.</li></ol>
+    <figure class="shot"><img src="assets/click-create-branch.jpg" alt="Пункт создания ветки docs/local-check-rehearsal от main" loading="lazy"><figcaption>На кадре показан несохранённый пример имени <code>docs/local-check-rehearsal</code>. Для практики используйте <code>docs/first-local-check</code>.</figcaption></figure>
+
     <figure class="shot"><img src="assets/fork-branch.jpg" alt="Переключатель веток форка с введённым именем docs/first-local-check и действием создания от main" loading="lazy"><figcaption>В меню веток действие <b>Create branch</b> указывает <code>main</code> как исходную ветку.</figcaption></figure>
     <ol class="steps" start="4"><li>Проверьте имя ветки над файлами. В адресе страницы после <code>/tree/</code> появится <code>docs/first-local-check</code>.</li></ol>
     <p class="step-done"><b>Что получилось.</b> Вы открыли рабочую ветку в своём форке. Теперь можно менять файл.</p>
@@ -80,18 +89,27 @@
     <h2 id="s4"><span class="sec">§4</span>Изменить README и записать коммит</h2>
     <p class="purpose"><b>Цель шага.</b> Добавить один раздел с первой версией проверки сайта.</p>
     <ol class="steps">
-      <li>В списке файлов откройте <b>README.md</b>. Над текстом нажмите значок карандаша <b>Edit this file</b>.</li>
-      <li>В конец файла добавьте следующий раздел. Если раздел уже есть, согласуйте с напарником другое небольшое уточнение.</li>
+      <li>В списке файлов откройте <b>README.md</b>.</li>
     </ol>
+    <figure class="shot"><img src="assets/click-readme-link.jpg" alt="Ссылка README.md в списке файлов" loading="lazy"><figcaption>Выберите файл <b>README.md</b>.</figcaption></figure>
+    <ol class="steps" start="2"><li>Над текстом нажмите значок карандаша <b>Edit this file</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-edit-file.jpg" alt="Значок карандаша над файлом README" loading="lazy"><figcaption>Карандаш открывает редактор файла.</figcaption></figure>
+    <ol class="steps" start="3"><li>Щёлкните в поле редактора и добавьте в конец файла следующий раздел. Если раздел уже есть, согласуйте с напарником другое небольшое уточнение.</li></ol>
+    <figure class="shot"><img src="assets/click-editor-field.jpg" alt="Поле редактора README с курсором после существующего раздела" loading="lazy"><figcaption>На кадре поле редактора в фокусе; раздел проверки уже присутствует, новая правка здесь не показана.</figcaption></figure>
+
     <figure class="code"><figcaption>Добавьте в README.md</figcaption><pre><code>## Проверка после клонирования
 
 Откройте `index.html` в браузере и убедитесь, что главная страница загрузилась.</code></pre></figure>
     <figure class="shot"><img src="assets/readme-edit.jpg" alt="Редактор GitHub с новой секцией README и кнопкой Commit changes" loading="lazy"><figcaption>В редакторе под старой инструкцией появился заголовок и одна строка проверки. Сверьте имя ветки перед сохранением.</figcaption></figure>
-    <ol class="steps" start="3">
-      <li>Нажмите <b>Commit changes…</b>. В поле <b>Commit message</b> введите <code>Document first local check</code>.</li>
-      <li>Проверьте вариант <b>Commit directly to the docs/first-local-check branch</b> и нажмите <b>Commit changes</b>.</li>
-    </ol>
-    <figure class="shot"><img src="assets/readme-commit.jpg" alt="Окно коммита с сообщением Document first local check и выбором рабочей ветки" loading="lazy"><figcaption>Под сообщением выбран коммит прямо в <code>docs/first-local-check</code>. Кнопка <b>Commit changes</b> записывает правку на GitHub.</figcaption></figure>
+    <ol class="steps" start="4"><li>Нажмите <b>Commit changes…</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-commit-button.jpg" alt="Кнопка Commit changes над редактором" loading="lazy"><figcaption>Кнопка открывает окно сохранения коммита.</figcaption></figure>
+    <p>Следующие кадры окна сделаны при повторном открытии после уже созданного коммита: поля заполнены для показа, повторный коммит не выполнялся.</p>
+    <ol class="steps" start="5"><li>В поле <b>Commit message</b> введите <code>Document first local check</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-commit-message.jpg" alt="Поле Commit message с сообщением Document first local check" loading="lazy"><figcaption>Сообщение описывает правку документации.</figcaption></figure>
+    <ol class="steps" start="6"><li>Проверьте вариант <b>Commit directly to the docs/first-local-check branch</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-commit-to-branch.jpg" alt="Выбран коммит напрямую в ветку docs/first-local-check" loading="lazy"><figcaption>Выбрана запись в рабочую ветку.</figcaption></figure>
+    <ol class="steps" start="7"><li>Нажмите <b>Commit changes</b>, чтобы записать свою правку.</li></ol>
+    <figure class="shot"><img src="assets/click-confirm-commit.jpg" alt="Кнопка Commit changes в окне коммита" loading="lazy"><figcaption>Кнопка подтверждает создание коммита; на кадре повторного открытия она не нажата.</figcaption></figure>
     <p class="step-done"><b>Что получилось.</b> В рабочей ветке появился коммит <code>Document first local check</code>.</p>
 
     <h2 id="s5"><span class="sec">§5</span>Сверить две копии</h2>
