@@ -77,5 +77,16 @@
     "click-52-review-save-commit.jpg",
     "click-52-source-heading.jpg",
     "click-52-source-index.jpg"
-  ]
+  ],
+  "framing_review_52": {
+    "scope": "Общие планы рядом с крупными, расширенные кадры без масштабирования пикселей, уточнённые подписи и порядок переходов.",
+    "overview_count": 11,
+    "new_chrome_captures": [
+      "меню аккаунта и его закрытие",
+      "вкладка Files changed в шапке PR №6",
+      "ссылка на связанную Issue в Conversation"
+    ],
+    "historical_sources": "Кадры PR №6 до и после ревью. В форме Confirm merge закрыт адрес почты.",
+    "confirmation_detail_count": 5
+  }
 }
