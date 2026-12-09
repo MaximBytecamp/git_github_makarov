@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../styles.css">
   <style>
     .practice-map,.result-grid{display:grid;gap:12px;margin:22px 0}.practice-step,.result-card{padding:14px 16px;border:2px solid var(--ink);background:var(--page)}.practice-step b,.practice-step small,.result-card b,.result-card small{display:block}.practice-step small,.result-card small{margin-top:5px;color:var(--ink-soft);font-size:13px}.practice-step--done{border-width:4px}.copy-card{margin:18px 0;border:3px solid var(--ink);background:var(--page)}.copy-card__head{padding:11px 14px;border-bottom:2px solid var(--ink);background:#d9e6f4;font:700 13px/1.4 var(--mono)}.copy-card pre{margin:0;padding:16px;white-space:pre-wrap;font:14px/1.65 var(--mono)}.check-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.check-row>div{padding:14px;border:2px solid var(--ink);background:var(--page)}.check-row>div:first-child{border-top:5px solid #6c92b8}.check-row>div:last-child{border-top:5px solid #7b9a54}.check-row b{display:block;margin-bottom:6px}.timeline{display:grid;gap:0;margin:20px 0;border:3px solid var(--ink)}.timeline div{padding:13px 16px;border-bottom:1px solid var(--ink)}.timeline div:last-child{border-bottom:0}.timeline b{display:inline-block;min-width:150px}@media(max-width:560px){.check-row{grid-template-columns:1fr}.timeline b{display:block;margin-bottom:4px}}
+    .shot img[src*="click-51-"] { width: auto; max-width: 100%; margin-inline: auto; }
   </style>
 </head>
 <body>
@@ -20,45 +21,65 @@
 <dl class="passport"><div><dt>Результат</dt><dd>Две вехи, задачи с метками, открытая Issue для командной правки</dd></div><div><dt>Нужно</dt><dd>Собственный репозиторий на GitHub, вход в аккаунт</dd></div><div><dt>Материал</dt><dd>Исходный репозиторий сайта-визитки</dd></div><div><dt>Проверка</dt><dd>Список Issues, страницы вех и лента закрытой задачи</dd></div></dl>
 <section class="gist"><h2>Что будет сделано</h2><div class="practice-map"><div class="practice-step"><b>1. Две вехи</b><small>Отдельно для понятной инструкции и для доработки страницы.</small></div><div class="practice-step"><b>2. Три примера задач</b><small>Документация, улучшение и проверка запуска.</small></div><div class="practice-step"><b>3. Задача для автора</b><small>Открытая Issue с условием проверки и номером для pull request.</small></div></div></section>
 <h2 id="s0"><span class="sec">До практики</span>Как выглядит большой список задач</h2>
-<p class="purpose"><b>Зачем посмотреть.</b> В большом проекте Issues помогают отделить сотни открытых работ по состоянию, меткам и вехам. В своём репозитории далее будет тот же интерфейс, но с тремя понятными карточками.</p>
+<p class="purpose"><b>Зачем посмотреть.</b> В большом проекте задачи ищут по состоянию, меткам и вехам. Эти же фильтры есть в списке задач своего репозитория.</p>
 <figure class="shot"><img src="assets/issues-list.png" alt="Полная страница списка Issues большого публичного репозитория microsoft vscode: поиск, фильтры, список задач и разделы Labels и Milestones" loading="lazy"><figcaption><b>Большой публичный репозиторий.</b> На странице много строк, поэтому команда использует поиск, фильтры, метки и вехи. Не создавайте в таком проекте тренировочные задачи: здесь только читают интерфейс.</figcaption></figure>
 <figure class="shot"><img src="assets/labels.png" alt="Полная страница Labels большого публичного репозитория microsoft vscode: список цветных меток и их описания" loading="lazy"><figcaption><b>Метки в большом проекте.</b> У каждой подписи есть название, цвет и описание. В собственной практике будут использованы <code>documentation</code>, <code>enhancement</code> и <code>question</code>.</figcaption></figure>
-<p>Сначала познакомились с видом большой рабочей очереди. Теперь повторим те же действия в собственном репозитории, где можно создавать и закрывать записи.</p>
-<nav class="contents"><b>Практический маршрут</b><ol><li><a href="#s0">Как выглядит большой список задач</a></li><li><a href="#s1">Подготовить репозиторий и открыть Issues</a></li><li><a href="#s2">Создать две вехи</a></li><li><a href="#s3">Создать задачу о README</a></li><li><a href="#s4">Заполнить метку, исполнителя и веху</a></li><li><a href="#s5">Создать задачу об улучшении страницы</a></li><li><a href="#s6">Создать и закрыть задачу проверки</a></li><li><a href="#s7">Прочитать открытые и закрытые состояния</a></li><li><a href="#s8">Связать Issue с pull request</a></li><li><a href="#s9">Частые ошибки</a></li><li><a href="#s10">Что сдать и проверить</a></li><li><a href="#s11">Справка и источники</a></li></ol></nav>
+<p>В своей практике вы будете создавать и закрывать задачи в репозитории сайта-визитки.</p>
+<nav class="contents"><b>Практический маршрут</b><ol><li><a href="#s0">Как выглядит большой список задач</a></li><li><a href="#s1">Подготовить репозиторий и открыть Issues</a></li><li><a href="#s2">Создать две вехи</a></li><li><a href="#s3">Создать задачу о README</a></li><li><a href="#s4">Заполнить метку, исполнителя и веху</a></li><li><a href="#s5">Создать задачу об улучшении страницы</a></li><li><a href="#s6">Создать и закрыть задачу проверки</a></li><li><a href="#s7">Прочитать открытые и закрытые состояния</a></li><li><a href="#s8">Подготовить Issue для pull request</a></li><li><a href="#s9">Частые ошибки</a></li><li><a href="#s10">Что сдать и проверить</a></li><li><a href="#s11">Справка и источники</a></li></ol></nav>
 
 <h2 id="s1"><span class="sec">§1</span>Подготовить репозиторий и открыть Issues</h2>
 <p class="purpose"><b>Цель шага.</b> Работать в собственном проекте, где записи и уведомления не мешают чужой команде.</p>
-<p>Сопровождающий открывает исходный сайт-визитку из модуля 4. Сверьте владельца в адресе. Форк автора пригодится для отправки правки, а задачи команда ведёт в исходном репозитории. Если своего сайта пока нет, скачайте <a href="assets/sait-vizitka-dlya-issues.zip">архив сайта-визитки</a> и опубликуйте файлы по главе <a href="../20-push-pull-fetch-sync/index.html">4.4</a>.</p>
-<ol class="steps"><li>Откройте свой небольшой репозиторий и в верхней навигации выберите <b>Issues</b>.</li></ol><figure class="shot"><img src="assets/step-open-issues-clean.png" alt="Чистая страница Issues собственного репозитория GitHub с кнопкой New issue" loading="lazy"><figcaption><b>Шаг 1: перейдите в Issues.</b> В новом репозитории список пуст. Зелёная кнопка <b>New issue</b> справа открывает форму новой задачи.</figcaption></figure><div class="check-row"><div><b>Проверьте повторы</b>Если похожая работа уже есть, откройте её вместо создания новой Issue.</div><div><b>Оставьте список открытым</b>После каждого шага сюда можно вернуться и сверить результат.</div></div>
-<p class="step-done"><b>Что получилось.</b> Открыт список Issues: он станет общей точкой проверки для трёх создаваемых задач.</p><p>Список отделяет открытые задачи от закрытых. Запись остаётся доступной после закрытия, поэтому по ней можно восстановить причину работы и результат проверки.</p>
+<p>Откройте в браузере исходный репозиторий сайта-визитки из модуля 4. Проверьте владельца в адресе. Задачи команды ведутся в исходном репозитории. Если своего сайта пока нет, скачайте <a href="assets/sait-vizitka-dlya-issues.zip">архив сайта-визитки</a> и опубликуйте файлы по главе <a href="../20-push-pull-fetch-sync/index.html">4.4</a>.</p>
+<p>Шаги показаны на отдельном стенде <code>git-issues-51-demo</code>. Открывайте те же элементы в своём репозитории. Проверка запуска и пример Issue для pull request сняты на исходном сайте-визитке.</p>
+<ol class="steps"><li>В верхнем меню репозитория нажмите <b>Issues</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issues-tab.jpg" alt="Вкладка Issues рядом с Code" loading="lazy"><figcaption>Вкладка Issues рядом с Code</figcaption></figure>
+<figure class="shot"><img src="assets/step-open-issues-clean.png" alt="Пустой список задач в новом репозитории" loading="lazy"><figcaption>Справа есть кнопка <b>New issue</b>. Если список уже заполнен, проверьте, есть ли похожая задача.</figcaption></figure>
+<p class="step-done"><b>Что получилось.</b> Открыт список задач. Здесь можно переключаться между открытыми и закрытыми задачами.</p>
 
 <h2 id="s2"><span class="sec">§2</span>Создать две вехи</h2>
 <p class="purpose"><b>Цель шага.</b> Разделить задачи по двум результатам, чтобы прогресс первой цели не смешивался с работой над второй.</p>
-<ol class="steps"><li>В левой панели страницы Issues откройте <b>Milestones</b>.</li></ol><figure class="shot"><img src="assets/step-open-milestones-clean.png" alt="Пустая страница Milestones собственного репозитория с кнопкой New milestone" loading="lazy"><figcaption><b>Шаг 1: откройте Milestones.</b> В пустом списке нет готовых вех.</figcaption></figure><ol class="steps" start="2"><li>Нажмите <b>New milestone</b>.</li></ol><figure class="shot"><img src="assets/step-new-milestone-form.png" alt="Пустая форма Create milestone с полями Milestone name и Describe your milestone" loading="lazy"><figcaption><b>Шаг 2: откройте форму.</b> Введите название в поле <b>Milestone name</b>, а пояснение — в поле <b>Describe your milestone</b>.</figcaption></figure>
-<div class="copy-card scheme"><div class="copy-card__head">Веха 1 — вставьте в Title и Description</div><pre>Title: Сайт-визитка: понятная инструкция
-
-Description: Задачи, после которых новый человек сможет открыть сайт.</pre></div>
-<div class="copy-card scheme"><div class="copy-card__head">Веха 2 — вставьте в Title и Description</div><pre>Title: Сайт-визитка: первая доработка страницы
-
-Description: Небольшие улучшения содержимого и оформления страницы.</pre></div>
-<ol class="steps" start="3"><li>Введите текст первой вехи и нажмите <b>Create milestone</b>.</li></ol>
-<figure class="shot"><img src="assets/step-milestone-filled-create.png" alt="Заполненная форма Create milestone с названием и описанием вехи и зелёной кнопкой Create milestone" loading="lazy"><figcaption><b>Шаг 3: сохраните первую веху.</b> После вставки Title и Description нажмите зелёную кнопку <b>Create milestone</b>.</figcaption></figure>
-<ol class="steps" start="4"><li>Вернитесь к списку вех и таким же способом создайте вторую.</li></ol>
-<figure class="shot"><img src="assets/practice-milestones-full.png" alt="Страница Milestones собственного репозитория с двумя созданными вехами и нулевым прогрессом" loading="lazy"><figcaption><b>Шаг 4: создайте вторую веху.</b> В списке появились две отдельные вехи.</figcaption></figure>
-<div class="check-row"><div><b>Проверьте прогресс</b>У обеих вех пока нулевой прогресс: задачи ещё не назначены.</div><div><b>Сверьте названия</b>Первая веха относится к инструкции, вторая — к доработке страницы.</div></div>
-<p class="step-done"><b>Что получилось.</b> В списке Milestones две вехи с нулевым прогрессом. Следующий шаг свяжет с первой из них конкретную Issue.</p><p>Веха объединяет работу вокруг результата. Она не назначает исполнителя и не создаёт зависимость между задачами. Следующий шаг добавит в первую веху конкретную работу с README.</p>
+<p>Веха (<i>milestone</i>) объединяет задачи вокруг одного результата. Для сайта заведите одну веху для инструкции и одну для доработки страницы.</p>
+<ol class="steps"><li>В левой панели нажмите <b>Milestones</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-milestones-link.jpg" alt="Пункт Milestones в левой панели Issues" loading="lazy"><figcaption>Пункт Milestones в левой панели Issues</figcaption></figure>
+<ol class="steps" start="2"><li>В списке вех нажмите <b>New milestone</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-new.jpg" alt="Кнопка New milestone в списке вех" loading="lazy"><figcaption>Кнопка New milestone в списке вех</figcaption></figure>
+<ol class="steps" start="3"><li>Нажмите поле <b>Title</b> и введите «Сайт-визитка: понятная инструкция».</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-one-title.jpg" alt="Поле Title первой вехи с подсказкой Milestone name" loading="lazy"><figcaption>Поле Title первой вехи с подсказкой Milestone name</figcaption></figure>
+<ol class="steps" start="4"><li>Нажмите поле <b>Description</b> и введите «Задачи, после которых новый человек сможет открыть сайт».</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-one-description.jpg" alt="Поле Description первой вехи" loading="lazy"><figcaption>Срок в поле <b>Due date</b> можно оставить пустым.</figcaption></figure>
+<ol class="steps" start="5"><li>Нажмите <b>Create milestone</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-one-create.jpg" alt="Кнопка Create milestone для первой вехи" loading="lazy"><figcaption>GitHub откроет страницу сохранённой вехи.</figcaption></figure>
+<ol class="steps" start="6"><li>На странице первой вехи нажмите <b>Back to milestones</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-back.jpg" alt="Ссылка Back to milestones над названием первой вехи" loading="lazy"><figcaption>Ссылка Back to milestones над названием первой вехи</figcaption></figure>
+<ol class="steps" start="7"><li>Снова нажмите <b>New milestone</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-two-new.jpg" alt="Кнопка New milestone в списке с первой вехой" loading="lazy"><figcaption>Кнопка New milestone в списке с первой вехой</figcaption></figure>
+<ol class="steps" start="8"><li>Нажмите <b>Title</b> и введите «Сайт-визитка: первая доработка страницы».</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-two-title.jpg" alt="Поле Title второй вехи" loading="lazy"><figcaption>Поле Title второй вехи</figcaption></figure>
+<ol class="steps" start="9"><li>Нажмите <b>Description</b> и введите «Небольшие улучшения содержимого и оформления страницы».</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-two-description.jpg" alt="Поле Description второй вехи" loading="lazy"><figcaption>Поле Description второй вехи</figcaption></figure>
+<ol class="steps" start="10"><li>Нажмите <b>Create milestone</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-two-create.jpg" alt="Кнопка Create milestone для второй вехи" loading="lazy"><figcaption>Кнопка Create milestone для второй вехи</figcaption></figure>
+<ol class="steps" start="11"><li>На странице второй вехи нажмите <b>Back to milestones</b>, чтобы увидеть обе вехи.</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-two-back.jpg" alt="Ссылка Back to milestones на странице второй вехи" loading="lazy"><figcaption>Ссылка Back to milestones на странице второй вехи</figcaption></figure>
+<figure class="shot"><img src="assets/practice-milestones-full.png" alt="Список из двух созданных вех" loading="lazy"><figcaption>Так выглядят обе вехи в общем списке. Начальный прогресс каждой — <b>0%</b>.</figcaption></figure>
+<p class="step-done"><b>Что получилось.</b> Две вехи готовы. У первой соберутся задачи по инструкции, у второй — работа над страницей.</p>
 
 <h2 id="s3"><span class="sec">§3</span>Создать задачу о README</h2>
 <p class="purpose"><b>Цель шага.</b> Зафиксировать наблюдаемую проблему, ожидаемый результат и способ проверки до изменения файлов.</p>
-<p>Вернитесь в <b>Issues</b>. Сначала откройте форму, при необходимости выберите её вариант, затем заполните заголовок и описание. После проверки текста сохраните задачу. Повторяйте действия по кадрам ниже.</p>
-<ol class="steps"><li>На странице Issues нажмите зелёную кнопку <b>New issue</b>.</li></ol>
-<figure class="shot"><img src="assets/step-new-issue-form.png" alt="Чистая форма Create new issue в собственном репозитории GitHub: поля Add a title и Add a description, кнопка Create" loading="lazy"><figcaption><b>Шаг 1: откройте форму.</b> После нажатия <b>New issue</b> откроется чистая форма. В ней есть обязательный заголовок, описание и кнопка <b>Create</b> внизу справа.</figcaption></figure>
-<ol class="steps" start="2"><li>Если GitHub показывает выбор форм, выберите подходящую или <b>Open a blank issue</b>.</li></ol>
-<figure class="shot"><img src="assets/step-choose-template.png" alt="Страница выбора формы новой Issue на GitHub: Bug Report, Feature Request и Open a blank issue" loading="lazy"><figcaption><b>Шаг 2: выберите форму, если она появилась.</b> Набор вариантов определяет владелец репозитория. Для этой практики выберите форму по смыслу или <b>Open a blank issue</b>.</figcaption></figure>
-<ol class="steps" start="3"><li>В поле <b>Add a title</b> вставьте заголовок.</li></ol>
-<figure class="shot"><img src="assets/step-issue-title-filled.png" alt="Форма Create new issue: в поле Add a title введён текст Уточнить запуск сайта в README, описание ещё пустое" loading="lazy"><figcaption><b>Шаг 3: введите заголовок.</b> Вставьте текст в поле <b>Add a title</b>. Затем перейдите к большому полю <b>Add a description</b>.</figcaption></figure>
-<div class="copy-card scheme"><div class="copy-card__head">Title</div><pre>Уточнить запуск сайта в README</pre></div>
-<div class="copy-card scheme"><div class="copy-card__head">Description</div><pre>## Текущая ситуация
+<p>Issue — задача с номером, описанием и лентой действий. Первая задача фиксирует, чего не хватает в README и как проверить правку.</p>
+<ol class="steps"><li>В левой панели списка вех нажмите <b>Issues</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-milestone-to-issues.jpg" alt="Кнопка Issues в левой панели списка вех" loading="lazy"><figcaption>Кнопка Issues в левой панели списка вех</figcaption></figure>
+<ol class="steps" start="2"><li>В списке задач нажмите <b>New issue</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-new.jpg" alt="Кнопка New issue справа в списке задач" loading="lazy"><figcaption>Кнопка New issue справа в списке задач</figcaption></figure>
+<details class="more"><summary>Если GitHub предложит выбрать шаблон</summary>
+<ol class="steps"><li>Нажмите <b>Open a blank issue</b>, чтобы открыть пустую форму.</li></ol>
+<figure class="shot"><img src="assets/step-choose-template.png" alt="Ссылка Open a blank issue под списком шаблонов" loading="lazy"><figcaption>Ссылка Open a blank issue под списком шаблонов</figcaption></figure>
+</details>
+<ol class="steps" start="3"><li>Нажмите поле <b>Add a title</b> и введите «Уточнить запуск сайта в README».</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-title.jpg" alt="Поле Add a title в форме первой задачи" loading="lazy"><figcaption>Поле Add a title в форме первой задачи</figcaption></figure>
+<ol class="steps" start="4"><li>Нажмите поле <b>Add a description</b> и вставьте текст ниже.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-body.jpg" alt="Поле Add a description в форме первой задачи" loading="lazy"><figcaption>Поле Add a description в форме первой задачи</figcaption></figure>
+<div class="copy-card scheme"><div class="copy-card__head">Описание первой задачи</div><pre>## Текущая ситуация
 README предлагает клонировать репозиторий, но не содержит ссылку на него.
 
 ## Ожидаемый результат
@@ -66,46 +87,57 @@ README предлагает клонировать репозиторий, но 
 
 ## Проверка
 Открыть README на GitHub, перейти по ссылке и проверить, что инструкция называет `index.html`.</pre></div>
-<ol class="steps" start="4"><li>В большое поле ниже вставьте описание. Проверьте текст и нажмите <b>Create</b> один раз. GitHub создаст Issue и откроет её страницу.</li></ol>
-<figure class="shot"><img src="assets/step-issue-description-create.png" alt="Заполненная форма Create new issue: введены заголовок и описание задачи, внизу справа видна зелёная кнопка Create" loading="lazy"><figcaption><b>Шаг 4: проверьте заполненную форму и создайте Issue.</b> В полях видны заголовок и описание, а внизу справа — кнопка <b>Create</b>.</figcaption></figure>
-<p class="step-done"><b>Что получилось.</b> Создана открытая Issue с номером, заголовком и текстом. Дальше заполняются её поля справа.</p><p>Issue описывает цель работы. Ветка и коммиты появятся позже при выполнении этой задачи. Сначала заполните поля, по которым команда найдёт запись и поймёт её место в плане.</p>
+<ol class="steps" start="5"><li>Проверьте заголовок и описание. Затем нажмите <b>Create</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-create.jpg" alt="Кнопка Create в форме первой задачи" loading="lazy"><figcaption>Кнопка Create в форме первой задачи</figcaption></figure>
+<p class="step-done"><b>Что получилось.</b> GitHub открыл первую Issue. Номер задачи указан рядом с заголовком.</p>
 
 <h2 id="s4"><span class="sec">§4</span>Заполнить метку, исполнителя и веху</h2>
 <p class="purpose"><b>Цель шага.</b> Сделать тип задачи, ответственность и общую цель отдельными, проверяемыми полями.</p>
-<ol class="steps"><li>В левой панели Issues откройте <b>Labels</b> и проверьте, есть ли метка <code>documentation</code>.</li></ol>
-<figure class="shot"><img src="assets/click-labels-page.jpg" alt="Переход к списку Labels на странице Issues" loading="lazy"><figcaption>Откройте список меток репозитория.</figcaption></figure>
-<figure class="shot"><img src="assets/step-open-labels-clean.png" alt="Страница Labels собственного репозитория с кнопкой New label" loading="lazy"><figcaption>На странице видны существующие метки и кнопка <b>New label</b>. Если <code>documentation</code> уже есть, переходите к шагу 2.</figcaption></figure>
-<details class="more"><summary>Если нужной метки нет: создать её</summary>
-<p>На кадрах форма заполнена примером <code>readme-check</code>. Для этой задачи, если метка отсутствует, создайте <code>documentation</code>.</p>
+<p>Метка (<i>label</i>) показывает тип работы. Исполнитель показывает, кто взял задачу. Веха связывает задачу с результатом команды.</p>
+<ol class="steps"><li>На странице первой задачи нажмите вкладку <b>Issues</b> сверху.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-before-labels.jpg" alt="Вкладка Issues над страницей открытой задачи" loading="lazy"><figcaption>Вкладка Issues над страницей открытой задачи</figcaption></figure>
+<ol class="steps" start="2"><li>В левой панели списка задач нажмите <b>Labels</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-label-list.jpg" alt="Пункт Labels в левой панели списка задач" loading="lazy"><figcaption>Пункт Labels в левой панели списка задач</figcaption></figure>
+<p>Найдите <code>documentation</code> в списке меток. Если она есть, переходите к шагу 3.</p>
+<figure class="shot"><img src="assets/click-51-label-list-documentation.jpg" alt="Метка documentation в списке Labels" loading="lazy"><figcaption>Метка documentation в списке Labels</figcaption></figure>
+<details class="more"><summary>Если метки documentation нет</summary>
+<p>Создайте <code>documentation</code> по следующим шагам. На кадрах для примера создана метка <code>readme-check</code>.</p>
 <ol class="steps"><li>Нажмите <b>New label</b>.</li></ol>
-<figure class="shot"><img src="assets/click-new-label.jpg" alt="Кнопка New label на странице меток" loading="lazy"><figcaption>Откройте форму новой метки.</figcaption></figure>
-<ol class="steps" start="2"><li>В поле <b>Label name</b> введите <code>documentation</code>.</li></ol>
-<figure class="shot"><img src="assets/click-label-name.jpg" alt="Поле названия метки" loading="lazy"><figcaption>На кадре в поле показано примерное название readme-check.</figcaption></figure>
-<ol class="steps" start="3"><li>В поле описания кратко укажите, что метка относится к документации.</li></ol>
-<figure class="shot"><img src="assets/click-label-description.jpg" alt="Поле описания метки" loading="lazy"><figcaption>Описание помогает понять назначение метки.</figcaption></figure>
-<ol class="steps" start="4"><li>Выберите цвет метки.</li></ol>
-<figure class="shot"><img src="assets/click-label-color.jpg" alt="Поле цвета метки" loading="lazy"><figcaption>Задайте цвет в поле формы.</figcaption></figure>
-<ol class="steps" start="5"><li>Нажмите <b>Create label</b>.</li></ol>
-<figure class="shot"><img src="assets/click-label-save.jpg" alt="Кнопка Create label" loading="lazy"><figcaption>Сохраните метку и вернитесь к странице Issue.</figcaption></figure>
+<figure class="shot"><img src="assets/click-51-label-new.jpg" alt="Кнопка New label над списком меток" loading="lazy"><figcaption>Кнопка New label над списком меток</figcaption></figure>
+<ol class="steps" start="2"><li>Нажмите <b>Name</b> и введите <code>documentation</code>.</li></ol>
+<figure class="shot"><img src="assets/click-51-label-name.jpg" alt="Поле Name с подсказкой Label name" loading="lazy"><figcaption>Поле Name с подсказкой Label name</figcaption></figure>
+<ol class="steps" start="3"><li>Нажмите <b>Description</b> и введите «Правки документации».</li></ol>
+<figure class="shot"><img src="assets/click-51-label-description.jpg" alt="Поле Description в форме создания метки" loading="lazy"><figcaption>Поле Description в форме создания метки</figcaption></figure>
+<ol class="steps" start="4"><li>Нажмите поле <b>Color</b> и введите <code>#1D76DB</code>.</li></ol>
+<figure class="shot"><img src="assets/click-51-label-color.jpg" alt="Поле Color со значением цвета" loading="lazy"><figcaption>Поле Color со значением цвета</figcaption></figure>
+<ol class="steps" start="5"><li>Нажмите в поле <b>Description</b>, чтобы закрыть палитру.</li></ol>
+<figure class="shot"><img src="assets/click-51-label-color-dismiss.jpg" alt="Поле Description над открытой палитрой" loading="lazy"><figcaption>Поле Description над открытой палитрой</figcaption></figure>
+<ol class="steps" start="6"><li>Нажмите <b>Create label</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-label-create.jpg" alt="Кнопка Create label в форме новой метки" loading="lazy"><figcaption>Кнопка Create label в форме новой метки</figcaption></figure>
+<figure class="shot"><img src="assets/click-51-label-saved.jpg" alt="Созданная метка readme-check в списке" loading="lazy"><figcaption>После сохранения найдите свою метку в списке Labels.</figcaption></figure>
 </details>
-<ol class="steps" start="2"><li>На странице Issue нажмите строку под <b>Labels</b>, выберите <code>documentation</code> и закройте список.</li></ol>
-<figure class="shot"><img src="assets/step-choose-label.png" alt="Открытый список меток Issue с отмеченной меткой documentation" loading="lazy"><figcaption><b>Шаг 2: выберите метку.</b> Поставьте галочку у <code>documentation</code>.</figcaption></figure>
-<ol class="steps" start="3"><li>Под <b>Assignees</b> выберите себя. Не назначайте другого человека без договорённости.</li></ol>
-<figure class="shot"><img src="assets/step-assign-yourself.png" alt="Открытый список исполнителей Issue с пунктом MaximBytecamp" loading="lazy"><figcaption><b>Шаг 3: назначьте себя.</b> В списке Assignees выберите свою учётную запись.</figcaption></figure>
-<ol class="steps" start="4"><li>Под <b>Milestone</b> выберите «Сайт-визитка: понятная инструкция».</li></ol>
-<figure class="shot"><img src="assets/step-choose-milestone.png" alt="Открытый список вех Issue с двумя созданными вехами" loading="lazy"><figcaption><b>Шаг 4: привяжите веху.</b> В списке Milestone выберите «Сайт-визитка: понятная инструкция».</figcaption></figure>
-<figure class="shot"><img src="assets/practice-issue-1-full.png" alt="Полная страница закрытой Issue номер 1: заголовок, описание, исполнитель, метка documentation и веха" loading="lazy"><figcaption><b>Результат шагов 2–4.</b> На странице видны исполнитель, метка <code>documentation</code> и первая веха. После проверки Issue получила комментарий и состояние Done.</figcaption></figure>
-<ol class="steps" start="5"><li>Вернитесь в список Issues. У строки должны быть видны метка и название вехи.</li></ol>
-<figure class="shot"><img src="assets/practice-issues-open-closed.png" alt="Список открытых Issues собственного репозитория: у задачи о README видны метка documentation, исполнитель и название вехи Сайт-визитка понятная инструкция" loading="lazy"><figcaption><b>Шаг 5: проверьте строку в списке.</b> У задачи о README видны метка <code>documentation</code>, исполнитель и первая веха.</figcaption></figure>
-<div class="check-row"><div><b>Метка</b><code>documentation</code><br>Отвечает на вопрос: какой это тип работы?</div><div><b>Исполнитель и веха</b>Вы сами и «Сайт-визитка: понятная инструкция».<br>Отвечают: кто делает и к какой цели относится?</div></div>
-<p>В полном кадре из предыдущего шага эти поля показаны вместе.</p><p class="step-done"><b>Что получилось.</b> У первой Issue указаны тип работы, исполнитель и цель. Эти значения видны и на странице задачи, и в списке Issues.</p><p>Метка описывает тип работы. Исполнитель фиксирует ответственность. Веха указывает общую цель. Теперь создайте вторую, независимую работу для другой цели.</p>
+<ol class="steps" start="3"><li>В левой панели нажмите <b>Issues</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-labels-back-issues.jpg" alt="Пункт Issues на странице Labels" loading="lazy"><figcaption>Пункт Issues на странице Labels</figcaption></figure>
+<ol class="steps" start="4"><li>В списке нажмите задачу «Уточнить запуск сайта в README».</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-row.jpg" alt="Заголовок первой задачи в списке Issues" loading="lazy"><figcaption>Заголовок первой задачи в списке Issues</figcaption></figure>
+<ol class="steps" start="5"><li>Справа на странице задачи нажмите шестерёнку <b>Labels</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-labels.jpg" alt="Кнопка Labels справа на странице задачи" loading="lazy"><figcaption>Кнопка Labels справа на странице задачи</figcaption></figure>
+<ol class="steps" start="6"><li>В списке нажмите <code>documentation</code>. Если меню осталось открытым, нажмите <kbd>Esc</kbd>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-documentation.jpg" alt="Строка documentation в меню меток до выбора" loading="lazy"><figcaption>На кадре флажок <code>documentation</code> пустой. Нажмите на строку, чтобы выбрать метку.</figcaption></figure>
+<ol class="steps" start="7"><li>Справа нажмите шестерёнку <b>Assignees</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-assignees.jpg" alt="Кнопка Assignees в правой части задачи" loading="lazy"><figcaption>Кнопка Assignees в правой части задачи</figcaption></figure>
+<ol class="steps" start="8"><li>Нажмите на свой логин. Если меню осталось открытым, нажмите <kbd>Esc</kbd>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-assignee.jpg" alt="Логин участника в списке исполнителей" loading="lazy"><figcaption>На стенде участник выбрал <code>Maxim200402</code>. Выберите свой аккаунт.</figcaption></figure>
+<ol class="steps" start="9"><li>Справа нажмите шестерёнку <b>Milestone</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-milestone.jpg" alt="Кнопка Milestone справа на странице задачи" loading="lazy"><figcaption>Кнопка Milestone справа на странице задачи</figcaption></figure>
+<ol class="steps" start="10"><li>Нажмите на веху «Сайт-визитка: понятная инструкция». Если меню осталось открытым, нажмите <kbd>Esc</kbd>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-milestone-choice.jpg" alt="Веха «Сайт-визитка: понятная инструкция» в списке выбора" loading="lazy"><figcaption>Веха «Сайт-визитка: понятная инструкция» в списке выбора</figcaption></figure>
+<figure class="shot"><img src="assets/click-51-issue-one-metadata.jpg" alt="Выбранная веха справа на странице задачи" loading="lazy"><figcaption>Выбранная веха справа на странице задачи</figcaption></figure>
+<p class="step-done"><b>Что получилось.</b> У первой Issue есть метка <code>documentation</code>, исполнитель и веха «Сайт-визитка: понятная инструкция».</p>
 
 <h2 id="s5"><span class="sec">§5</span>Создать задачу об улучшении страницы</h2>
 <p class="purpose"><b>Цель шага.</b> Увидеть, как две открытые задачи распределяются по разным вехам и типам работы.</p>
-<p>Создайте вторую Issue. Для неё используйте метку <code>enhancement</code>, назначьте себя и выберите вторую веху.</p>
-<div class="copy-card scheme"><div class="copy-card__head">Title и Description второй задачи</div><pre>Title: Добавить описание назначения страницы
-
-## Текущая ситуация
+<div class="copy-card scheme"><div class="copy-card__head">Описание второй задачи</div><pre>## Текущая ситуация
 Страница содержит имя и контакты, но не объясняет назначение сайта-визитки.
 
 ## Ожидаемый результат
@@ -113,74 +145,126 @@ README предлагает клонировать репозиторий, но 
 
 ## Проверка
 Открыть `index.html` в браузере и проверить, что описание видно под заголовком.</pre></div>
-<ol class="steps"><li>Нажмите <b>New issue</b>, вставьте Title и Description, затем нажмите <b>Create</b>.</li></ol>
-<figure class="shot"><img src="assets/step-issue-2-filled-create.png" alt="Заполненная форма Create new issue со второй задачей и кнопкой Create" loading="lazy"><figcaption><b>Шаг 1: создайте вторую Issue.</b> В форме видны заголовок, описание и зелёная кнопка <b>Create</b>. После сохранения GitHub откроет страницу новой задачи.</figcaption></figure>
-<ol class="steps" start="2"><li>На странице созданной Issue откройте <b>Labels</b> и выберите <code>enhancement</code>.</li></ol>
-<figure class="shot"><img src="assets/step-issue-2-choose-enhancement.png" alt="Открытый список меток второй Issue с отмеченной меткой enhancement" loading="lazy"><figcaption><b>Шаг 2: выберите метку enhancement.</b> Галочка у <code>enhancement</code> показывает выбранный тип работы.</figcaption></figure>
-<ol class="steps" start="3"><li>Под <b>Assignees</b> выберите себя.</li></ol>
-<figure class="shot"><img src="assets/step-issue-2-assign-yourself.png" alt="Открытый список исполнителей второй Issue с отмеченной учётной записью MaximBytecamp" loading="lazy"><figcaption><b>Шаг 3: назначьте себя.</b> Галочка у учётной записи означает, что Issue назначена вам.</figcaption></figure>
-<ol class="steps" start="4"><li>Под <b>Milestone</b> выберите «Сайт-визитка: первая доработка страницы».</li></ol>
-<figure class="shot"><img src="assets/step-issue-2-choose-milestone.png" alt="Открытый список вех второй Issue с отмеченной вехой Сайт-визитка первая доработка страницы" loading="lazy"><figcaption><b>Шаг 4: выберите вторую веху.</b> Галочка стоит у «Сайт-визитка: первая доработка страницы».</figcaption></figure>
-<figure class="shot"><img src="assets/practice-issue-result.png" alt="Открытая Issue об улучшении страницы с меткой enhancement, исполнителем и второй вехой" loading="lazy"><figcaption><b>Результат шагов 1–4.</b> У Issue о доработке страницы указаны метка <code>enhancement</code>, исполнитель и вторая веха. Она остаётся открытой до появления и проверки изменения.</figcaption></figure><p class="step-done"><b>Что получилось.</b> В репозитории две открытые задачи: у них разные метки, вехи и ожидаемые результаты.</p><p>Эта задача остаётся открытой. Она показывает состояние работы, которое ещё не прошло проверку. Следующая Issue будет нужна только для проверки запуска и пройдёт до закрытия.</p>
+<ol class="steps"><li>Нажмите вкладку <b>Issues</b> сверху.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-one-back-issues.jpg" alt="Вкладка Issues над первой задачей" loading="lazy"><figcaption>Вкладка Issues над первой задачей</figcaption></figure>
+<ol class="steps" start="2"><li>В списке нажмите <b>New issue</b>. Если откроется выбор форм, используйте <b>Open a blank issue</b> по <a href="#s3">кадру из §3</a>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-new.jpg" alt="Кнопка New issue над списком задач" loading="lazy"><figcaption>Кнопка New issue над списком задач</figcaption></figure>
+<ol class="steps" start="3"><li>Нажмите <b>Add a title</b> и введите «Добавить описание назначения страницы».</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-title.jpg" alt="Поле Add a title второй задачи" loading="lazy"><figcaption>Поле Add a title второй задачи</figcaption></figure>
+<ol class="steps" start="4"><li>Нажмите <b>Add a description</b> и вставьте описание.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-body.jpg" alt="Поле Add a description второй задачи" loading="lazy"><figcaption>Поле Add a description второй задачи</figcaption></figure>
+<ol class="steps" start="5"><li>Нажмите <b>Create</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-create.jpg" alt="Кнопка Create в форме второй задачи" loading="lazy"><figcaption>Кнопка Create в форме второй задачи</figcaption></figure>
+<ol class="steps" start="6"><li>Справа на странице задачи нажмите шестерёнку <b>Labels</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-labels.jpg" alt="Кнопка Labels справа на странице задачи" loading="lazy"><figcaption>Кнопка Labels справа на странице задачи</figcaption></figure>
+<ol class="steps" start="7"><li>В списке нажмите <code>enhancement</code>. Если меню осталось открытым, нажмите <kbd>Esc</kbd>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-label-choice.jpg" alt="Строка enhancement в меню меток до выбора" loading="lazy"><figcaption>Нажмите на строку <code>enhancement</code>. После выбора метка появится справа на странице задачи.</figcaption></figure>
+<ol class="steps" start="8"><li>Справа нажмите шестерёнку <b>Assignees</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-assignees.jpg" alt="Кнопка Assignees в правой части задачи" loading="lazy"><figcaption>Кнопка Assignees в правой части задачи</figcaption></figure>
+<ol class="steps" start="9"><li>Нажмите на свой логин. Если меню осталось открытым, нажмите <kbd>Esc</kbd>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-assignee.jpg" alt="Логин участника в списке исполнителей" loading="lazy"><figcaption>На стенде участник выбрал <code>Maxim200402</code>. Выберите свой аккаунт.</figcaption></figure>
+<ol class="steps" start="10"><li>Справа нажмите шестерёнку <b>Milestone</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-milestone.jpg" alt="Кнопка Milestone справа на странице задачи" loading="lazy"><figcaption>Кнопка Milestone справа на странице задачи</figcaption></figure>
+<ol class="steps" start="11"><li>Нажмите на веху «Сайт-визитка: первая доработка страницы». Если меню осталось открытым, нажмите <kbd>Esc</kbd>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-milestone-choice.jpg" alt="Веха «Сайт-визитка: первая доработка страницы» в списке выбора" loading="lazy"><figcaption>Веха «Сайт-визитка: первая доработка страницы» в списке выбора</figcaption></figure>
+<figure class="shot"><img src="assets/practice-issue-result.png" alt="Вторая открытая Issue с меткой enhancement, исполнителем и вехой" loading="lazy"><figcaption>На странице второй задачи справа видны метка, исполнитель и вторая веха.</figcaption></figure>
+<p class="step-done"><b>Что получилось.</b> Вторая задача остаётся открытой до проверки изменения под заголовком страницы.</p>
 
 <h2 id="s6"><span class="sec">§6</span>Создать и закрыть задачу проверки</h2>
 <p class="purpose"><b>Цель шага.</b> Провести короткую проверку до состояния closed и оставить понятную запись о результате.</p>
-<div class="copy-card scheme"><div class="copy-card__head">Title и Description третьей задачи</div><pre>Title: Проверить открытие страницы после клонирования
-
-## Проверка
+<div class="copy-card scheme"><div class="copy-card__head">Описание третьей задачи</div><pre>## Проверка
 После `git clone` открыть `index.html` в браузере.
 
 ## Ожидаемый результат
-Страница открывается, имя и контакты видны.</pre></div>
-<ol class="steps"><li>Создайте Issue с этим текстом и нажмите <b>Create</b>.</li></ol>
-<figure class="shot"><img src="assets/step-issue-3-filled-create.png" alt="Заполненная форма Create new issue с третьей задачей и кнопкой Create" loading="lazy"><figcaption><b>Шаг 1: создайте Issue для проверки.</b> В форме указаны заголовок, описание и кнопка <b>Create</b>.</figcaption></figure>
-<ol class="steps" start="2"><li>На странице созданной Issue откройте <b>Labels</b> и выберите <code>question</code>.</li></ol>
-<figure class="shot"><img src="assets/step-issue-3-choose-question.png" alt="Открытый список меток третьей Issue с отмеченной меткой question" loading="lazy"><figcaption><b>Шаг 2: выберите метку question.</b> Галочка у <code>question</code> показывает выбранную метку.</figcaption></figure>
-<ol class="steps" start="3"><li>Под <b>Assignees</b> выберите себя.</li></ol>
-<figure class="shot"><img src="assets/step-issue-3-assign-yourself.png" alt="Открытый список исполнителей третьей Issue с отмеченной учётной записью MaximBytecamp" loading="lazy"><figcaption><b>Шаг 3: назначьте себя.</b> Галочка у учётной записи показывает выбранного исполнителя.</figcaption></figure>
-<ol class="steps" start="4"><li>Под <b>Milestone</b> выберите «Сайт-визитка: понятная инструкция».</li></ol>
-<figure class="shot"><img src="assets/step-issue-3-choose-milestone.png" alt="Открытый список вех третьей Issue с отмеченной вехой Сайт-визитка понятная инструкция" loading="lazy"><figcaption><b>Шаг 4: выберите первую веху.</b> Галочка стоит у «Сайт-визитка: понятная инструкция».</figcaption></figure>
-<div class="check-row"><div><b>Проверьте копию</b>Склонируйте репозиторий в отдельную папку.</div><div><b>Откройте страницу</b>Запустите <code>index.html</code> в браузере и убедитесь, что имя и контакты видны.</div></div>
-<div class="copy-card scheme"><div class="copy-card__head">Комментарий перед закрытием</div><pre>Проверка выполнена: после клонирования `index.html` открывается в браузере, имя и контакты видны.</pre></div>
-<ol class="steps" start="5"><li>Если результат соответствует описанию, введите комментарий с результатом проверки.</li></ol>
-<figure class="shot"><img src="assets/step-comment-before-close.png" alt="Форма комментария Issue с введённым результатом проверки" loading="lazy"><figcaption><b>Шаг 5: введите результат проверки.</b> В поле комментария вставьте текст. Пока Issue остаётся открытой.</figcaption></figure>
-<ol class="steps" start="6"><li>Нажмите <b>Close with comment</b>: GitHub опубликует комментарий и закроет Issue.</li></ol>
-<figure class="shot"><img src="assets/step-close-issue.png" alt="Страница Issue с введённым комментарием и кнопкой Close with comment" loading="lazy"><figcaption><b>Шаг 6: опубликуйте комментарий и закройте Issue.</b> Нажмите <b>Close with comment</b>. GitHub добавит текст в ленту и сменит состояние задачи на closed.</figcaption></figure>
-<figure class="shot"><img src="assets/practice-issues-after-close.png" alt="Страница списка Issues собственного репозитория с двумя закрытыми и одной открытой задачей" loading="lazy"><figcaption><b>Результат шага.</b> В списке две закрытые задачи и одна открытая. Закрытая запись не исчезает: её можно открыть и прочитать комментарий о проверке.</figcaption></figure>
-<p class="step-done"><b>Что получилось.</b> В ленте третьей Issue есть комментарий с результатом и состояние closed. Список Issues показывает её среди закрытых записей.</p><p>Кнопку закрытия нажимают после условия из описания. Состояние closed не означает, что файл автоматически изменён: оно фиксирует завершение конкретной задачи.</p>
+Страница открывается, заголовок сайта виден.</pre></div>
+<ol class="steps"><li>Нажмите вкладку <b>Issues</b> над второй задачей.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-two-back-issues.jpg" alt="Вкладка Issues над второй задачей" loading="lazy"><figcaption>Вкладка Issues над второй задачей</figcaption></figure>
+<ol class="steps" start="2"><li>Нажмите <b>New issue</b>. Если нужен выбор формы, используйте <b>Open a blank issue</b> по <a href="#s3">кадру из §3</a>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-new.jpg" alt="Кнопка New issue перед созданием третьей задачи" loading="lazy"><figcaption>Кнопка New issue перед созданием третьей задачи</figcaption></figure>
+<ol class="steps" start="3"><li>Нажмите <b>Add a title</b> и введите «Проверить запуск сайта после клонирования».</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-title.jpg" alt="Поле Add a title третьей задачи" loading="lazy"><figcaption>Поле Add a title третьей задачи</figcaption></figure>
+<ol class="steps" start="4"><li>Нажмите <b>Add a description</b> и вставьте описание.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-body.jpg" alt="Поле Add a description третьей задачи" loading="lazy"><figcaption>Поле Add a description третьей задачи</figcaption></figure>
+<ol class="steps" start="5"><li>Нажмите <b>Create</b>. Оставьте страницу задачи открытой.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-create.jpg" alt="Кнопка Create в форме третьей задачи" loading="lazy"><figcaption>Кнопка Create в форме третьей задачи</figcaption></figure>
+<ol class="steps" start="6"><li>Справа на странице задачи нажмите шестерёнку <b>Labels</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-labels.jpg" alt="Кнопка Labels справа на странице задачи" loading="lazy"><figcaption>Кнопка Labels справа на странице задачи</figcaption></figure>
+<ol class="steps" start="7"><li>В списке нажмите <code>question</code>. Если меню осталось открытым, нажмите <kbd>Esc</kbd>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-label-choice.jpg" alt="Строка question в меню меток до выбора" loading="lazy"><figcaption>Нажмите на строку <code>question</code>. После выбора метка появится справа на странице задачи.</figcaption></figure>
+<ol class="steps" start="8"><li>Справа нажмите шестерёнку <b>Assignees</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-assignees.jpg" alt="Кнопка Assignees в правой части задачи" loading="lazy"><figcaption>Кнопка Assignees в правой части задачи</figcaption></figure>
+<ol class="steps" start="9"><li>Нажмите на свой логин. Если меню осталось открытым, нажмите <kbd>Esc</kbd>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-assignee.jpg" alt="Логин участника в списке исполнителей" loading="lazy"><figcaption>На стенде участник выбрал <code>Maxim200402</code>. Выберите свой аккаунт.</figcaption></figure>
+<ol class="steps" start="10"><li>Справа нажмите шестерёнку <b>Milestone</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-milestone.jpg" alt="Кнопка Milestone справа на странице задачи" loading="lazy"><figcaption>Кнопка Milestone справа на странице задачи</figcaption></figure>
+<ol class="steps" start="11"><li>Нажмите на веху «Сайт-визитка: понятная инструкция». Если меню осталось открытым, нажмите <kbd>Esc</kbd>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-milestone-choice.jpg" alt="Веха «Сайт-визитка: понятная инструкция» в списке выбора" loading="lazy"><figcaption>Веха «Сайт-визитка: понятная инструкция» в списке выбора</figcaption></figure>
+<p>Откройте новую вкладку клавишами <kbd>Ctrl</kbd>+<kbd>T</kbd> или <kbd>Cmd</kbd>+<kbd>T</kbd> на Mac. Введите адрес своего репозитория и нажмите <kbd>Enter</kbd>. На кадрах показан исходный сайт-визитка.</p>
+<ol class="steps" start="12"><li>Нажмите зелёную кнопку <b>Code</b> над файлами.</li></ol>
+<figure class="shot"><img src="assets/click-51-check-code.jpg" alt="Зелёная кнопка Code в исходном репозитории" loading="lazy"><figcaption>Зелёная кнопка Code в исходном репозитории</figcaption></figure>
+<ol class="steps" start="13"><li>Нажмите <b>HTTPS</b> в меню <b>Local</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-check-https.jpg" alt="Пункт HTTPS в меню Code" loading="lazy"><figcaption>Пункт HTTPS в меню Code</figcaption></figure>
+<ol class="steps" start="14"><li>Нажмите значок копирования справа от адреса.</li></ol>
+<figure class="shot"><img src="assets/click-51-check-copy.jpg" alt="Кнопка копирования адреса клонирования" loading="lazy"><figcaption>Кнопка копирования адреса клонирования</figcaption></figure>
+<ol class="steps" start="15"><li>В терминале выполните команды ниже. Подставьте скопированный адрес вместо <code>АДРЕС</code>. Выберите имя для новой папки, если <code>kopiya-saita</code> уже занято.</li></ol>
+<figure class="code"><figcaption>Скачать копию и перейти в папку</figcaption><pre><code>git clone АДРЕС kopiya-saita
+cd kopiya-saita</code></pre></figure>
+<ol class="steps" start="16"><li>Откройте <code>index.html</code> из этой папки. В PowerShell используйте <code>Start-Process .\index.html</code>, в macOS — <code>open index.html</code>, в Linux — <code>xdg-open index.html</code>. Убедитесь, что браузер показывает заголовок сайта.</li></ol>
+<figure class="shot"><img src="assets/click-51-check-result.jpg" alt="Заголовок «Привет, это моя страница» в браузере" loading="lazy"><figcaption>В браузере показан заголовок страницы из клонированной копии. В своём проекте сверяйте свой заголовок.</figcaption></figure>
+<ol class="steps" start="17"><li>Вернитесь во вкладку с третьей Issue. После успешной проверки нажмите поле <b>Add a comment</b> и вставьте результат. Подставьте заголовок своей страницы.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-comment.jpg" alt="Поле Add a comment внизу страницы задачи" loading="lazy"><figcaption>Поле Add a comment внизу страницы задачи</figcaption></figure>
+<div class="copy-card scheme"><div class="copy-card__head">Комментарий перед закрытием</div><pre>Проверка выполнена. После клонирования index.html открывается в браузере, заголовок «Привет, это моя страница» виден.</pre></div>
+<ol class="steps" start="18"><li>Нажмите <b>Close with comment</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-close.jpg" alt="Кнопка Close with comment рядом с кнопкой Comment" loading="lazy"><figcaption>Эта кнопка публикует комментарий и закрывает задачу за один шаг.</figcaption></figure>
+<figure class="shot"><img src="assets/click-51-issue-three-done.jpg" alt="Статус Done у третьей задачи" loading="lazy"><figcaption>Статус Done у третьей задачи</figcaption></figure>
+<p class="step-done"><b>Что получилось.</b> Задача закрыта. В истории остался комментарий о проверке.</p>
 
 <h2 id="s7"><span class="sec">§7</span>Прочитать открытые и закрытые состояния</h2>
 <p class="purpose"><b>Цель шага.</b> Научиться по списку и вехе различать будущую работу, завершённую проверку и завершённую цель.</p>
-<p>Откройте закрытую Issue о README. В ленте должны быть видны исходное описание, комментарий о проверке и событие закрытия. Затем вернитесь в <b>Milestones</b>.</p>
-<figure class="shot"><img src="assets/practice-issue-1-closed.png" alt="Полная страница закрытой Issue номер 1: описание, комментарий о проверке и событие закрытия" loading="lazy"><figcaption><b>Закрытая Issue.</b> История сохраняет условия, связь с pull request, комментарий о проверке и состояние closed. По этой странице можно понять, почему задача завершена.</figcaption></figure>
-<figure class="shot"><img src="assets/practice-milestones-after-close.png" alt="Полная страница вех после закрытия задач: веха понятной инструкции завершена, веха доработки страницы содержит открытую задачу" loading="lazy"><figcaption><b>Прогресс двух целей.</b> Первая веха завершена: обе её задачи закрыты. Во второй остаётся открытая задача, поэтому она не готова. Такой результат виден без чтения каждой Issue.</figcaption></figure>
-<p class="step-done"><b>Что получилось.</b> По закрытой Issue и странице Milestones видно: первая цель завершена, а вторая ещё содержит открытую работу.</p><p>Состояние вехи складывается из связанных задач. Задача #2 намеренно остаётся открытой: у неё есть описание, но нет проверенного изменения. Для задачи #1 изменение сделано через pull request.</p>
+<ol class="steps"><li>Нажмите вкладку <b>Issues</b> над задачей.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-three-back-issues.jpg" alt="Вкладка Issues над закрытой задачей" loading="lazy"><figcaption>Вкладка Issues над закрытой задачей</figcaption></figure>
+<ol class="steps" start="2"><li>В списке задач над строками нажмите <b>Closed</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-closed-filter.jpg" alt="Фильтр Closed рядом с Open" loading="lazy"><figcaption>Фильтр Closed рядом с Open</figcaption></figure>
+<ol class="steps" start="3"><li>Нажмите «Проверить запуск сайта после клонирования».</li></ol>
+<figure class="shot"><img src="assets/click-51-issue-closed-row.jpg" alt="Заголовок третьей задачи в списке Closed" loading="lazy"><figcaption>Заголовок третьей задачи в списке Closed</figcaption></figure>
+<figure class="shot"><img src="assets/click-51-issue-three-comment-posted.jpg" alt="Опубликованный комментарий с результатом проверки" loading="lazy"><figcaption>В ленте задачи остался результат проверки. Состояние <b>Done</b> указано вверху.</figcaption></figure>
+<ol class="steps" start="4"><li>Чтобы проверить прогресс, снова нажмите верхнюю вкладку <b>Issues</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-closed-issue-back.jpg" alt="Кнопка Issues над открытой страницей закрытой задачи" loading="lazy"><figcaption>Кнопка Issues над открытой страницей закрытой задачи</figcaption></figure>
+<ol class="steps" start="5"><li>В левой панели нажмите <b>Milestones</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-progress-milestones.jpg" alt="Пункт Milestones в левой панели списка Issues" loading="lazy"><figcaption>Пункт Milestones в левой панели списка Issues</figcaption></figure>
+<figure class="shot"><img src="assets/click-51-progress-one.jpg" alt="Первая веха, одна открытая задача и одна закрытая" loading="lazy"><figcaption>На стенде у первой вехи прогресс <b>50%</b>. Проверка закрыта, работа над README ещё открыта.</figcaption></figure>
+<figure class="shot"><img src="assets/click-51-progress-two.jpg" alt="Вторая веха, одна открытая задача" loading="lazy"><figcaption>У второй вехи прогресс <b>0%</b>. В ней пока одна открытая задача.</figcaption></figure>
+<p class="step-done"><b>Что получилось.</b> В списке Closed видна завершённая проверка. Вехи показывают, сколько задач закрыто по каждой цели.</p>
 
-<h2 id="s8"><span class="sec">§8</span>Связать Issue с pull request</h2>
+<h2 id="s8"><span class="sec">§8</span>Подготовить Issue для pull request</h2>
 <p class="purpose"><b>Цель шага.</b> Передать техническое изменение в отдельный маршрут проверки и сохранить связь с причиной работы.</p>
-<p>Сопровождающий готовит открытую задачу для автора, который в главе 4.6 записал первый вариант инструкции в форке. Задача фиксирует, что именно проверять, прежде чем принять изменение.</p>
-<ol class="steps"><li>В исходном репозитории откройте <b>Issues</b> и нажмите <b>New issue</b>.</li></ol>
+<p>Сопровождающий готовит открытую задачу для автора, который в главе 4.6 записал первый вариант инструкции в форке. В задаче указан результат, который сопровождающий проверит перед принятием правки.</p>
+<ol class="steps"><li>В исходном репозитории нажмите вкладку <b>Issues</b>.</li></ol>
+<figure class="shot"><img src="assets/click-51-upstream-issues.jpg" alt="Вкладка Issues в исходном репозитории sait-vizitka" loading="lazy"><figcaption>Вкладка Issues в исходном репозитории sait-vizitka</figcaption></figure>
+<ol class="steps" start="2"><li>В списке задач нажмите <b>New issue</b>. Если нужен выбор формы, используйте <b>Open a blank issue</b> по <a href="#s3">кадру из §3</a>.</li></ol>
 <figure class="shot"><img src="assets/click-new-issue.jpg" alt="Кнопка New issue на странице Issues" loading="lazy"><figcaption>Нажмите выделенную кнопку, чтобы открыть форму задачи.</figcaption></figure>
-<ol class="steps" start="2"><li>В поле <b>Add a title</b> введите «Описать проверку сайта после клонирования».</li></ol>
+<ol class="steps" start="3"><li>В поле <b>Add a title</b> введите «Описать проверку сайта после клонирования».</li></ol>
 <figure class="shot"><img src="assets/click-issue-title.jpg" alt="Поле заголовка новой Issue" loading="lazy"><figcaption>Укажите название задачи в выделенном поле.</figcaption></figure>
-<ol class="steps" start="3"><li>В поле описания вставьте текст ниже.</li></ol>
+<ol class="steps" start="4"><li>В поле описания вставьте текст ниже.</li></ol>
 <div class="copy-card scheme"><div class="copy-card__head">Описание задачи</div><pre>Добавить в README раздел «Проверка после клонирования». В нём указать, какой файл открыть и по какому признаку проверить результат.
 
 Готово, если после клонирования можно открыть `index.html` и сверить заголовок страницы с инструкцией.</pre></div>
 <figure class="shot"><img src="assets/click-issue-body.jpg" alt="Поле описания новой Issue" loading="lazy"><figcaption>В описании укажите изменение и критерий готовности.</figcaption></figure>
 <figure class="shot"><img src="assets/first-local-check-form.jpg" alt="Форма Issue с заголовком и описанием проверки сайта" loading="lazy"><figcaption>Проверьте заголовок и описание перед выбором метки и вехи.</figcaption></figure>
-<ol class="steps" start="4"><li>Откройте список <b>Labels</b>.</li></ol>
+<ol class="steps" start="5"><li>Откройте список <b>Labels</b>.</li></ol>
 <figure class="shot"><img src="assets/click-issue-labels-button.jpg" alt="Кнопка выбора метки в форме Issue" loading="lazy"><figcaption>Нажмите выделенный элемент Labels.</figcaption></figure>
-<ol class="steps" start="5"><li>Выберите метку <code>documentation</code>.</li></ol>
+<ol class="steps" start="6"><li>Выберите метку <code>documentation</code>.</li></ol>
 <figure class="shot"><img src="assets/click-issue-labels-choice.jpg" alt="Выбор метки documentation" loading="lazy"><figcaption>В списке выберите documentation.</figcaption></figure>
-<ol class="steps" start="6"><li>Откройте список <b>Milestone</b>.</li></ol>
+<ol class="steps" start="7"><li>Откройте список <b>Milestone</b>.</li></ol>
 <figure class="shot"><img src="assets/click-issue-milestone-button.jpg" alt="Кнопка выбора вехи в форме Issue" loading="lazy"><figcaption>Нажмите выделенный элемент Milestone.</figcaption></figure>
-<ol class="steps" start="7"><li>Выберите веху «Сайт-визитка: понятная инструкция».</li></ol>
+<ol class="steps" start="8"><li>Выберите веху «Сайт-визитка: понятная инструкция».</li></ol>
 <figure class="shot"><img src="assets/click-issue-milestone-choice.jpg" alt="Выбор вехи для Issue" loading="lazy"><figcaption>Выберите веху в открытом списке.</figcaption></figure>
-<ol class="steps" start="8"><li>Нажмите <b>Create</b>.</li></ol>
+<ol class="steps" start="9"><li>Нажмите <b>Create</b>.</li></ol>
 <figure class="shot"><img src="assets/click-issue-create-button.jpg" alt="Кнопка Create в форме Issue" loading="lazy"><figcaption>Нажмите выделенную кнопку, чтобы создать задачу.</figcaption></figure>
-<ol class="steps" start="9"><li>Проверьте номер, метку и веху на странице задачи. На стенде это <a href="https://github.com/MaximBytecamp/sait-vizitka/issues/5">Issue №5</a>. Передайте автору адрес своей Issue и оставьте её открытой.</li></ol>
-<figure class="shot"><img src="assets/first-local-check-open.jpg" alt="Открытая задача №5 с меткой документации и вехой" loading="lazy"><figcaption>Issue уже имеет номер. Справа видны метка documentation и выбранная веха.</figcaption></figure>
+<ol class="steps" start="10"><li>Проверьте номер, метку и веху на странице задачи. В примере это <a href="https://github.com/MaximBytecamp/sait-vizitka/issues/5">Issue №5</a> в момент создания.</li></ol>
+<figure class="shot"><img src="assets/first-local-check-open.jpg" alt="Открытая задача №5 с меткой документации и вехой" loading="lazy"><figcaption>На кадре Issue уже получила номер. Справа видны метка documentation и выбранная веха.</figcaption></figure>
+<ol class="steps" start="11"><li>Нажмите <b>Copy link</b> справа от названия задачи. Передайте ссылку автору правки и оставьте свою задачу открытой.</li></ol>
+<figure class="shot"><img src="assets/click-51-upstream-copy-issue.jpg" alt="Кнопка Copy link в заголовке Issue №5" loading="lazy"><figcaption>Значок копирует адрес задачи. На кадре показана та же Issue во время повторной съёмки.</figcaption></figure>
 <p class="step-done"><b>Что получилось.</b> У автора есть критерий проверки и номер задачи для строки <code>Closes #НОМЕР</code> в описании PR.</p>
 
 <h2 id="s9"><span class="sec">§9</span>Частые ошибки</h2>
