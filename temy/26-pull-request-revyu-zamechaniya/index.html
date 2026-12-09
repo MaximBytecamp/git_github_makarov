@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css">
+  <style>.shot img[src*="click-52-"] { width: auto; max-width: 100%; margin-inline: auto; }</style>
+  <style>.shot img[src*="click-52-"] { width: auto; max-width: 100%; margin-inline: auto; }</style>
 </head>
 <body>
 <div class="book"><div class="book__body">
@@ -40,149 +42,217 @@
     </ol></nav>
 
     <h2 id="s1"><span class="sec">§1</span>Проверить задачу и ветку</h2>
-    <p>Перед принятием правки её можно прочитать и обсудить отдельно от основной ветки. Для этого открывают <b>pull request</b>, или <b>PR</b>. В нём видны цель, коммиты и разница между версиями файлов.</p>
-    <ol class="steps">
-      <li><b>Сопровождающий.</b> Откройте Issue о проверке сайта после клонирования. Она должна содержать критерий готовности и оставаться открытой.</li>
-      <li><b>Автор.</b> Откройте вкладку <b>Code</b> своего форка и выберите <code>docs/first-local-check</code>. В ней уже есть коммит <code>Document first local check</code> из 4.6.</li>
-      <li>Запишите номер задачи из адреса. На стенде это <a href="https://github.com/MaximBytecamp/sait-vizitka/issues/5">Issue #5</a>. При повторении используйте номер своей задачи.</li>
-    </ol>
-    <figure class="shot"><img src="../25-issues-metki-ispolniteli-vehi/assets/first-local-check-open.jpg" alt="Открытая Issue 5 с текстом проверки сайта после клонирования" loading="lazy"><figcaption>Задача задаёт проверку: открыть <code>index.html</code> после клонирования и сверить заголовок страницы с инструкцией.</figcaption></figure>
-    <p class="step-done"><b>Что получилось.</b> Вы знаете, какую задачу закроет правка и в какой ветке находится её первый вариант.</p>
+    <p>Pull request, или PR, — предложение принять изменения из одной ветки в другую. В нём видны коммиты, изменённые строки и отзывы. В этой практике запрос открывает автор из своего форка. Сопровождающий проверяет и сливает правку в исходном репозитории.</p>
+    <p><b>Сопровождающий.</b> Откройте по ссылке свою задачу из <a href="../25-issues-metki-ispolniteli-vehi/index.html#s8">главы 5.1</a>. Проверьте критерий готовности и запишите номер. Передайте ссылку автору.</p>
+    <figure class="shot"><img src="../25-issues-metki-ispolniteli-vehi/assets/first-local-check-open.jpg" alt="Открытая Issue №5 с критерием проверки сайта" loading="lazy"><figcaption>Задача открыта. Условие готовности — открыть <code>index.html</code> и сверить заголовок.</figcaption></figure>
+    <figure class="shot"><img src="assets/click-52-issue-number.jpg" alt="Номер Issue справа от заголовка" loading="lazy"><figcaption>В примере номер задачи <b>5</b>. В своём PR укажите номер своей задачи.</figcaption></figure>
+    <p><b>Автор.</b> Откройте свой форк. В рабочей ветке должен быть коммит <code>Document first local check</code> из главы 4.6.</p>
+    <ol class="steps"><li>Откройте вкладку <b>Code</b> своего форка.</li></ol>
+    <figure class="shot"><img src="assets/click-52-fork-code.jpg" alt="Вкладка Code в верхнем меню форка" loading="lazy"><figcaption>Вкладка Code в верхнем меню форка.</figcaption></figure>
+    <ol class="steps" start="2"><li>Нажмите переключатель веток над файлами.</li></ol>
+    <figure class="shot"><img src="assets/click-52-fork-branch-menu.jpg" alt="Переключатель текущей ветки main" loading="lazy"><figcaption>Переключатель текущей ветки main.</figcaption></figure>
+    <ol class="steps" start="3"><li>Нажмите <code>docs/first-local-check</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-fork-branch-choice.jpg" alt="Ветка docs/first-local-check в открытом списке" loading="lazy"><figcaption>Ветка docs/first-local-check в открытом списке.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> У автора есть номер задачи и рабочая ветка с первым вариантом README.</p>
 
     <h2 id="s2"><span class="sec">§2</span>Открыть pull request из форка</h2>
-    <p class="purpose"><b>Действует автор правки.</b> В форме нужно указать, откуда взять коммиты и куда их предложить.</p>
+    <p class="purpose"><b>Действует автор.</b> В форме укажите, откуда взять коммиты и куда предложить правку.</p>
     <ol class="steps"><li>На странице рабочей ветки нажмите <b>Compare &amp; pull request</b>.</li></ol>
-    <figure class="shot"><img src="../22-forki/assets/fork-branch-result.jpg" alt="Кнопка Compare and pull request над файлами ветки документации" loading="lazy"><figcaption>Перейдите со страницы ветки к сравнению.</figcaption></figure>
-    <p>Если баннера нет, откройте <b>Contribute</b> → <b>Open pull request</b>. На странице сравнения исходника также можно выбрать <b>compare across forks</b>.</p>
-<figure class="shot"><img src="assets/click-across-forks.jpg" alt="Ссылка compare across forks на странице сравнения" loading="lazy"><figcaption>Если сравнение открыто в исходном репозитории, эта ссылка добавит выбор форка.</figcaption></figure>
-<p>Проверьте направление сравнения. Если нужное значение уже выбрано, переходите к следующему полю. На отдельных кадрах открыто сравнение другой ветки; выбирайте ветку из этой практики.</p>
-<ol class="steps" start="2"><li>Откройте <b>base repository</b> и выберите исходный репозиторий.</li></ol>
-<figure class="shot"><img src="assets/click-base-repository.jpg" alt="Выбор base repository в сравнении форков" loading="lazy"><figcaption>В этом поле указан репозиторий, в который предлагается правка.</figcaption></figure>
-<ol class="steps" start="3"><li>Откройте <b>base</b> и выберите <code>main</code>.</li></ol>
-<figure class="shot"><img src="assets/click-base-branch.jpg" alt="Выбор базовой ветки base" loading="lazy"><figcaption>Базовая ветка — main исходного репозитория.</figcaption></figure>
-<ol class="steps" start="4"><li>Откройте <b>head repository</b> и выберите свой форк.</li></ol>
-<figure class="shot"><img src="assets/click-head-repository.jpg" alt="Выбор head repository в сравнении форков" loading="lazy"><figcaption>Репозиторий head содержит ветку автора.</figcaption></figure>
-<ol class="steps" start="5"><li>Откройте список <b>compare</b>.</li></ol>
-<figure class="shot"><img src="assets/click-compare-branch.jpg" alt="Список веток compare" loading="lazy"><figcaption>Откройте выбор ветки автора.</figcaption></figure>
-<ol class="steps" start="6"><li>Выберите <code>docs/first-local-check</code>.</li></ol>
-<figure class="shot"><img src="assets/click-compare-branch-choice.jpg" alt="Вариант docs/first-local-check в списке веток" loading="lazy"><figcaption>Выберите выделенную ветку; галочка на кадре показывает предыдущее значение.</figcaption></figure>
-<figure class="shot"><img src="assets/cross-fork-form.jpg" alt="Форма PR из форка: исходный MaximBytecamp/sait-vizitka main слева, ветка форка Maxim200402 справа" loading="lazy"><figcaption>Проверьте итоговое направление сравнения: получатель коммитов указан слева, ветка автора — справа.</figcaption></figure>
-<ol class="steps" start="7"><li>В поле <b>Add a title</b> введите «Описать проверку сайта после клонирования».</li></ol>
-<figure class="shot"><img src="../27-zashchita-vetok-codeowners/assets/click-pr-title.jpg" alt="Выделенное поле Add a title в форме нового PR" loading="lazy"><figcaption>На кадре открыта форма другого PR. Вставьте заголовок из шага 7.</figcaption></figure>
-<ol class="steps" start="8"><li>Нажмите поле <b>Add a description</b> и вставьте текст ниже. Подставьте номер открытой Issue исходного репозитория.</li></ol>
-<figure class="shot"><img src="../27-zashchita-vetok-codeowners/assets/click-pr-body.jpg" alt="Выделенное поле описания в форме нового PR" loading="lazy"><figcaption>В выделенном поле разместите описание вашей правки.</figcaption></figure>
-<figure class="code"><figcaption>Описание PR</figcaption><pre><code>В README появился короткий раздел о проверке сайта после клонирования.
+    <figure class="shot"><img src="assets/click-52-compare-banner.jpg" alt="Баннер Compare &amp;amp; pull request над файлами ветки" loading="lazy"><figcaption>Баннер Compare &amp; pull request над файлами ветки.</figcaption></figure>
+    <details class="more"><summary>Если баннер не появился</summary>
+      <p>Начните с кнопки <b>Contribute</b> в форке.</p>
+    <ol class="steps"><li>Нажмите <b>Contribute</b> над файлами рабочей ветки.</li></ol>
+    <figure class="shot"><img src="assets/click-52-contribute.jpg" alt="Кнопка Contribute рядом с Sync fork" loading="lazy"><figcaption>Кнопка Contribute рядом с Sync fork.</figcaption></figure>
+    <ol class="steps" start="2"><li>В раскрывшемся меню нажмите <b>Open pull request</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-contribute-open.jpg" alt="Кнопка Open pull request в меню Contribute" loading="lazy"><figcaption>Кнопка Open pull request в меню Contribute.</figcaption></figure>
+      <p>Если кнопка <b>Open pull request</b> недоступна, начните со страницы исходного репозитория.</p>
+    <ol class="steps"><li>Нажмите вкладку <b>Pull requests</b> исходного репозитория.</li></ol>
+    <figure class="shot"><img src="assets/click-52-pr-list-tab.jpg" alt="Вкладка Pull requests в исходном репозитории" loading="lazy"><figcaption>Вкладка Pull requests в исходном репозитории.</figcaption></figure>
+    <ol class="steps" start="2"><li>В списке нажмите <b>New pull request</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-pr-list-new.jpg" alt="Кнопка New pull request над списком PR" loading="lazy"><figcaption>Кнопка New pull request над списком PR.</figcaption></figure>
+    <ol class="steps" start="3"><li>На странице сравнения нажмите <b>compare across forks</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-across-forks.jpg" alt="Кнопка compare across forks над полями сравнения" loading="lazy"><figcaption>После нажатия появятся поля для репозитория-получателя и форка.</figcaption></figure>
+    </details>
+    <p><b>Base</b> — ветка, в которую должна попасть правка. <b>Head</b> и <b>compare</b> указывают на форк и ветку с готовыми коммитами. Если в каком-то поле уже стоит нужное значение, переходите к следующему.</p>
+    <ol class="steps" start="2"><li>Нажмите <b>base repository</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-base-repo-menu.jpg" alt="Селектор base repository слева от поля base" loading="lazy"><figcaption>Селектор base repository слева от поля base.</figcaption></figure>
+    <ol class="steps" start="3"><li>Нажмите исходный репозиторий. В примере это <code>MaximBytecamp/sait-vizitka</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-base-repo-choice.jpg" alt="Исходный репозиторий в открытом списке base repository" loading="lazy"><figcaption>Исходный репозиторий в открытом списке base repository.</figcaption></figure>
+    <ol class="steps" start="4"><li>Нажмите <b>base</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-base-branch-menu.jpg" alt="Селектор базовой ветки base" loading="lazy"><figcaption>Селектор базовой ветки base.</figcaption></figure>
+    <ol class="steps" start="5"><li>Нажмите <code>main</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-base-branch-choice.jpg" alt="Ветка main в списке базовых веток" loading="lazy"><figcaption>Ветка main в списке базовых веток.</figcaption></figure>
+    <ol class="steps" start="6"><li>Нажмите <b>head repository</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-head-repo-menu.jpg" alt="Селектор head repository справа" loading="lazy"><figcaption>Селектор head repository справа.</figcaption></figure>
+    <ol class="steps" start="7"><li>Нажмите свой форк. В примере это <code>Maxim200402/sait-vizitka</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-head-repo-choice.jpg" alt="Форк в открытом списке head repository" loading="lazy"><figcaption>Форк в открытом списке head repository.</figcaption></figure>
+    <ol class="steps" start="8"><li>Нажмите <b>compare</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-compare-menu.jpg" alt="Селектор ветки автора compare" loading="lazy"><figcaption>Селектор ветки автора compare.</figcaption></figure>
+    <ol class="steps" start="9"><li>Нажмите <code>docs/first-local-check</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-compare-choice.jpg" alt="Пункт docs/first-local-check в списке compare" loading="lazy"><figcaption>Пункт docs/first-local-check в списке compare.</figcaption></figure>
+    <figure class="shot"><img src="assets/cross-fork-form.jpg" alt="Исходный main слева, ветка автора в форке справа" loading="lazy"><figcaption>Проверьте направление: <code>main</code> исходника слева, рабочая ветка форка справа.</figcaption></figure>
+    <ol class="steps" start="10"><li>Нажмите <b>Add a title</b> и введите «Описать проверку сайта после клонирования».</li></ol>
+    <figure class="shot"><img src="assets/click-52-pr-title.jpg" alt="Поле Add a title в форме нового PR" loading="lazy"><figcaption>Поле Add a title в форме нового PR.</figcaption></figure>
+    <ol class="steps" start="11"><li>Нажмите <b>Add a description</b> и вставьте текст ниже. Подставьте номер открытой Issue из исходного репозитория.</li></ol>
+    <figure class="shot"><img src="assets/click-52-pr-body.jpg" alt="Поле Add a description в форме нового PR" loading="lazy"><figcaption>Поле Add a description в форме нового PR.</figcaption></figure>
+    <figure class="code"><figcaption>Описание PR</figcaption><pre><code>В README появился короткий раздел о проверке сайта после клонирования.
 
 Проверка: открыть `index.html` в браузере и сверить содержимое страницы с инструкцией.
 
 Closes #5</code></pre></figure>
-    <ol class="steps" start="9"><li>Проверьте, что сравнение показывает один изменённый <code>README.md</code>. Нажмите <b>Create pull request</b>.</li></ol>
-    <figure class="shot"><img src="../27-zashchita-vetok-codeowners/assets/click-create-pr.jpg" alt="Выделенная зелёная кнопка Create pull request" loading="lazy"><figcaption>Нажмите <b>Create pull request</b> после проверки заголовка, описания и файлов.</figcaption></figure>
-    <ol class="steps" start="10"><li>Во вкладке <b>Conversation</b> проверьте автора, целевую ветку и ссылку на задачу. Передайте адрес PR сопровождающему.</li></ol>
-    <figure class="shot"><img src="assets/cross-fork-open.jpg" alt="Открытый PR из ветки автора в main сопровождающего с одним коммитом и ссылкой Closes 5" loading="lazy"><figcaption>В первом состоянии PR есть один коммит. Ссылка после <b>Closes</b> ведёт к задаче исходного проекта.</figcaption></figure>
-    <p class="step-done"><b>Что получилось.</b> Запрос открыт в исходном репозитории. Ветка автора остаётся в форке.</p>
+    <ol class="steps" start="12"><li>Проверьте, что сравнение показывает один изменённый <code>README.md</code>. Нажмите <b>Create pull request</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-pr-create.jpg" alt="Кнопка Create pull request под формой" loading="lazy"><figcaption>Кнопка Create pull request под формой.</figcaption></figure>
+    <figure class="shot"><img src="assets/cross-fork-open.jpg" alt="Открытый PR с одним коммитом и ссылкой Closes #5" loading="lazy"><figcaption>На вкладке <b>Conversation</b> видны автор, целевая ветка и ссылка на Issue после слова <code>Closes</code>.</figcaption></figure>
+    <p>Передайте сопровождающему адрес PR из браузера.</p>
+    <p class="step-done"><b>Что получилось.</b> Запрос открыт в исходном репозитории. Изменения пока находятся в ветке автора.</p>
 
     <h2 id="s3"><span class="sec">§3</span>Прочитать diff и запросить уточнение</h2>
     <p class="purpose"><b>Действует сопровождающий.</b> Сравните правку с критерием из задачи. <b>Diff</b> показывает строки, которые добавились, изменились или удалились.</p>
-    <ol class="steps">
-      <li>Откройте полученную ссылку. Проверьте, что в меню аватара активен аккаунт владельца исходника.</li>
-    </ol>
-<ol class="steps" start="2"><li>Нажмите вкладку <b>Files changed</b>.</li></ol>
-<figure class="shot"><img src="assets/click-files-tab.jpg" alt="Вкладка Files changed в PR" loading="lazy"><figcaption>Откройте вкладку с изменениями.</figcaption></figure>
-<ol class="steps" start="3"><li>Найдите в <code>README.md</code> добавленный раздел «Проверка после клонирования». Сравните строку «главная страница загрузилась» с задачей: по ней нельзя сверить конкретный заголовок.</li></ol>
-<ol class="steps" start="4"><li>Нажмите кнопку <b>Submit review</b> над изменениями. В другом виде интерфейса она может называться <b>Review changes</b>.</li></ol>
-<figure class="shot"><img src="assets/click-review-button.jpg" alt="Кнопка открытия формы review" loading="lazy"><figcaption>Откройте форму отзыва.</figcaption></figure>
-<ol class="steps" start="5"><li>Введите замечание и выберите <b>Request changes</b>.</li></ol>
-<figure class="shot"><img src="assets/click-review-request.jpg" alt="Вариант Request changes в форме review" loading="lazy"><figcaption>Выберите решение о необходимых изменениях.</figcaption></figure>
-
+    <p>Откройте полученную ссылку на pull request.</p>
+    <ol class="steps"><li>Нажмите на аватар справа вверху. Сверьте логин в верхней строке меню.</li></ol>
+    <figure class="shot"><img src="assets/click-52-review-avatar.jpg" alt="Аватар GitHub в правом верхнем углу" loading="lazy"><figcaption>Аватар GitHub в правом верхнем углу.</figcaption></figure>
+    <ol class="steps" start="2"><li>Закройте меню кнопкой справа вверху.</li></ol>
+    <figure class="shot"><img src="assets/click-52-review-close-avatar.jpg" alt="Кнопка закрытия меню аккаунта" loading="lazy"><figcaption>Кнопка закрытия меню аккаунта.</figcaption></figure>
+    <ol class="steps" start="3"><li>Нажмите <b>Files changed</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-review-files-tab.jpg" alt="Вкладка Files changed в шапке PR" loading="lazy"><figcaption>Вкладка Files changed в шапке PR.</figcaption></figure>
+    <p>Найдите в <code>README.md</code> раздел «Проверка после клонирования». Добавленная строка предлагает проверить загрузку страницы. В задаче требуется сверить текст заголовка.</p>
+    <figure class="shot"><img src="assets/click-52-review-original-diff.jpg" alt="Исходная добавленная строка README в diff первого коммита" loading="lazy"><figcaption>Исходная добавленная строка README в diff первого коммита.</figcaption></figure>
+    <details class="more"><summary>Как увидеть первый вариант в уже завершённом PR №6</summary>
+    <ol class="steps"><li>На вкладке <b>Files changed</b> нажмите <b>All commits</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-review-commit-menu.jpg" alt="Фильтр All commits над diff" loading="lazy"><figcaption>Фильтр All commits над diff.</figcaption></figure>
+    <ol class="steps" start="2"><li>Нажмите <b>Document first local check</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-review-first-commit.jpg" alt="Первый коммит в списке выбора" loading="lazy"><figcaption>Первый коммит в списке выбора.</figcaption></figure>
+    <ol class="steps" start="3"><li>Нажмите <b>Save</b>, чтобы увидеть diff выбранного коммита.</li></ol>
+    <figure class="shot"><img src="assets/click-52-review-save-commit.jpg" alt="Кнопка Save в диалоге выбора коммита" loading="lazy"><figcaption>Кнопка Save в диалоге выбора коммита.</figcaption></figure>
+    </details>
+    <ol class="steps" start="4"><li>Нажмите <b>Submit review</b> над изменениями. Кнопка может называться <b>Review changes</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-review-open.jpg" alt="Кнопка Submit review в панели над diff" loading="lazy"><figcaption>Кнопка Submit review в панели над diff.</figcaption></figure>
+    <ol class="steps" start="5"><li>Нажмите поле комментария в форме и вставьте замечание.</li></ol>
+    <figure class="shot"><img src="assets/click-52-request-field.jpg" alt="Поле комментария в форме Finish your review" loading="lazy"><figcaption>Поле комментария в форме Finish your review.</figcaption></figure>
     <figure class="code"><figcaption>Замечание сопровождающего</figcaption><pre><code>В README строка «главная страница загрузилась» не даёт точного признака проверки.
 Укажите текст заголовка, который должен быть виден после открытия `index.html`.</code></pre></figure>
-    <figure class="shot"><img src="assets/review-request-form.jpg" alt="Поле замечания в форме Finish your review" loading="lazy"><figcaption>Замечание называет строку, объясняет проблему и уточняет нужное действие. Решение <b>Request changes</b> находится под полем комментария.</figcaption></figure>
-    <ol class="steps" start="6"><li>Нажмите <b>Submit review</b> в форме и проверьте опубликованное замечание.</li></ol>
-<figure class="shot"><img src="assets/click-review-submit.jpg" alt="Выделенная кнопка Submit review внизу формы" loading="lazy"><figcaption>Кнопка внизу отправляет выбранное решение и замечание.</figcaption></figure>
-<figure class="shot"><img src="assets/review-requested.jpg" alt="Замечание MaximBytecamp с просьбой указать точный заголовок страницы" loading="lazy"><figcaption>Текст сопровождающего появился в обсуждении того же PR.</figcaption></figure>
-    <p class="step-done"><b>Что получилось.</b> В PR зафиксировано, что нужно исправить перед слиянием.</p>
-    <details class="more"><summary>Замечание к строке и три решения ревью</summary>
-      <p>Замечание можно оставить и рядом со строкой. В <b>Files changed</b> наведите указатель на номер строки и нажмите появившийся <b>+</b>. Такой комментарий привязан к месту в diff. На кадре ниже отдельный пример из PR №4.</p>
-      <figure class="shot"><img src="assets/pr-4-files-and-comment.png" alt="Другой PR: комментарий к строке README в Files changed" loading="lazy"><figcaption>В PR №4 обсуждение открыто под строкой, к которой относится замечание.</figcaption></figure>
-      <ul><li><b>Comment</b> отправляет обратную связь без решения о принятии.</li><li><b>Request changes</b> фиксирует правку, которую нужно внести. Блокировка merge зависит от правил репозитория.</li><li><b>Approve</b> фиксирует одобрение просмотренных изменений.</li></ul>
+    <ol class="steps" start="6"><li>Выберите <b>Request changes</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-review-request.jpg" alt="Переключатель Request changes в форме ревью" loading="lazy"><figcaption>Переключатель Request changes в форме ревью.</figcaption></figure>
+    <ol class="steps" start="7"><li>Нажмите <b>Submit review</b> внизу формы.</li></ol>
+    <figure class="shot"><img src="assets/click-52-request-submit.jpg" alt="Кнопка Submit review в форме запроса изменений" loading="lazy"><figcaption>Кнопка Submit review в форме запроса изменений.</figcaption></figure>
+    <figure class="shot"><img src="assets/review-requested.jpg" alt="Опубликованное замечание сопровождающего в обсуждении PR" loading="lazy"><figcaption>Проверьте, что замечание появилось на вкладке <b>Conversation</b>.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> В PR записано, что автору нужно уточнить перед слиянием.</p>
+    <details class="more"><summary>Если замечание относится к одной строке</summary>
+      <p>Оставайтесь на вкладке <b>Files changed</b>. Так комментарий будет привязан к нужному месту в diff.</p>
+    <ol class="steps"><li>Наведите указатель на номер строки и нажмите появившийся <b>+</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-inline-plus.jpg" alt="Кнопка плюс у добавленной строки README" loading="lazy"><figcaption>Кнопка плюс у добавленной строки README.</figcaption></figure>
+    <ol class="steps" start="2"><li>Нажмите поле комментария и введите замечание.</li></ol>
+    <figure class="shot"><img src="assets/click-52-inline-field.jpg" alt="Поле комментария под выбранной строкой" loading="lazy"><figcaption>Поле комментария под выбранной строкой.</figcaption></figure>
+    <ol class="steps" start="3"><li>Нажмите <b>Start a review</b>. Комментарий останется в черновике ревью.</li></ol>
+    <figure class="shot"><img src="assets/click-52-inline-start-review.jpg" alt="Кнопка Start a review под комментарием" loading="lazy"><figcaption>Кнопка Start a review под комментарием.</figcaption></figure>
+    <ol class="steps" start="4"><li>Нажмите <b>Submit review</b> над изменениями. Число рядом показывает, сколько комментариев в черновике.</li></ol>
+    <figure class="shot"><img src="assets/click-52-inline-review-open.jpg" alt="Кнопка Submit review с одним комментарием" loading="lazy"><figcaption>Кнопка Submit review с одним комментарием.</figcaption></figure>
+    <ol class="steps" start="5"><li>Оставьте выбранное решение <b>Comment</b> и нажмите <b>Submit review</b> внизу.</li></ol>
+    <figure class="shot"><img src="assets/click-52-inline-submit.jpg" alt="Кнопка отправки ревью с комментарием к строке" loading="lazy"><figcaption>Кнопка отправки ревью с комментарием к строке.</figcaption></figure>
+      <p><b>Comment</b> отправляет обратную связь. <b>Request changes</b> фиксирует необходимость правки. Возможность слияния в этом случае зависит от правил репозитория. <b>Approve</b> подтверждает проверку и одобрение изменения.</p>
     </details>
 
     <h2 id="s4"><span class="sec">§4</span>Исправить README и ответить</h2>
-    <p class="purpose"><b>Действует автор правки.</b> Новый коммит в той же ветке добавится в открытый PR.</p>
-    <ol class="steps"><li>В форке откройте <code>docs/first-local-check</code>. В файле <code>index.html</code> найдите текст между тегами <code>&lt;h1&gt;</code> и <code>&lt;/h1&gt;</code>.</li></ol>
-    <ol class="steps" start="2"><li>Нажмите <code>README.md</code> в списке файлов.</li></ol>
-    <figure class="shot"><img src="../22-forki/assets/click-readme-link.jpg" alt="Выделенный README.md в списке файлов рабочей ветки" loading="lazy"><figcaption>Откройте файл в ветке автора.</figcaption></figure>
-    <ol class="steps" start="3"><li>Нажмите карандаш <b>Edit this file</b>.</li></ol>
-    <figure class="shot"><img src="../22-forki/assets/click-edit-file.jpg" alt="Выделенная кнопка Edit this file" loading="lazy"><figcaption>Карандаш открывает редактор файла.</figcaption></figure>
-    <ol class="steps" start="4"><li>Замените первую формулировку проверяемым условием. Если в вашем сайте другой заголовок, подставьте его.</li></ol>
-    <figure class="shot"><img src="../22-forki/assets/click-editor-field.jpg" alt="Редактор README с уточнённым текстом раздела" loading="lazy"><figcaption>Измените строку под заголовком «Проверка после клонирования».</figcaption></figure>
+    <p class="purpose"><b>Действует автор.</b> Добавьте исправление в ту же ветку. GitHub покажет новый коммит в текущем PR.</p>
+    <ol class="steps"><li>В шапке PR нажмите ссылку на ветку автора после слова <b>from</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-head-branch-link.jpg" alt="Ссылка на рабочую ветку форка после from" loading="lazy"><figcaption>Ссылка на рабочую ветку форка после from.</figcaption></figure>
+    <ol class="steps" start="2"><li>В списке файлов ветки нажмите <code>index.html</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-source-index.jpg" alt="Файл index.html в списке файлов рабочей ветки" loading="lazy"><figcaption>Файл index.html в списке файлов рабочей ветки.</figcaption></figure>
+    <p>Запишите текст между <code>&lt;h1&gt;</code> и <code>&lt;/h1&gt;</code>. Здесь он совпадает с видимым заголовком сайта.</p>
+    <figure class="shot"><img src="assets/click-52-source-heading.jpg" alt="Строка h1 в исходном HTML" loading="lazy"><figcaption>Строка h1 в исходном HTML.</figcaption></figure>
+    <ol class="steps" start="3"><li>В дереве файлов слева нажмите <code>README.md</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-edit-readme.jpg" alt="Файл README.md в дереве файлов рядом с index.html" loading="lazy"><figcaption>Файл README.md в дереве файлов рядом с index.html.</figcaption></figure>
+    <ol class="steps" start="4"><li>Нажмите карандаш <b>Edit this file</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-edit-pencil.jpg" alt="Карандаш Edit this file над README" loading="lazy"><figcaption>Карандаш Edit this file над README.</figcaption></figure>
+    <ol class="steps" start="5"><li>Нажмите строку под заголовком «Проверка после клонирования». Замените её текстом ниже. Подставьте заголовок своего сайта.</li></ol>
+    <figure class="shot"><img src="assets/click-52-edit-field.jpg" alt="Исходная строка проверки в редакторе README" loading="lazy"><figcaption>Исходная строка проверки в редакторе README.</figcaption></figure>
     <figure class="code"><figcaption>Уточнение в README</figcaption><pre><code>Откройте `index.html` в браузере. На странице должен появиться заголовок «Привет, это моя страница».</code></pre></figure>
-    <ol class="steps" start="5"><li>Нажмите <b>Commit changes…</b>.</li></ol>
-    <figure class="shot"><img src="../22-forki/assets/click-commit-button.jpg" alt="Выделенная кнопка Commit changes с многоточием" loading="lazy"><figcaption>Кнопка откроет окно с сообщением коммита.</figcaption></figure>
-    <ol class="steps" start="6"><li>В поле сообщения введите <code>Specify expected page heading</code>.</li></ol>
-    <figure class="shot"><img src="../22-forki/assets/click-commit-message.jpg" alt="Выделенное поле Commit message" loading="lazy"><figcaption>На кадре показано сообщение первого коммита. Для исправления используйте сообщение из шага 6.</figcaption></figure>
-    <ol class="steps" start="7"><li>Проверьте <b>Commit directly to the docs/first-local-check branch</b>.</li></ol>
-    <figure class="shot"><img src="../22-forki/assets/click-commit-to-branch.jpg" alt="Выбран коммит прямо в docs/first-local-check" loading="lazy"><figcaption>Запишите правку в ту же ветку, которая указана в PR.</figcaption></figure>
-    <ol class="steps" start="8"><li>Нажмите <b>Commit changes</b> в окне подтверждения.</li></ol>
-    <figure class="shot"><img src="../22-forki/assets/click-confirm-commit.jpg" alt="Выделенная кнопка сохранения коммита" loading="lazy"><figcaption>Кнопка сохраняет новый коммит в выбранной ветке.</figcaption></figure>
-<ol class="steps" start="9"><li>В том же PR откройте вкладку <b>Commits</b>.</li></ol>
-<figure class="shot"><img src="assets/click-commits-tab.jpg" alt="Вкладка Commits в PR" loading="lazy"><figcaption>Откройте список коммитов.</figcaption></figure>
-
-    <figure class="shot"><img src="assets/cross-fork-commits.jpg" alt="В PR №6 два коммита автора: Document first local check и Specify expected page heading" loading="lazy"><figcaption>В списке остаётся первый вариант. Второй коммит уточняет ожидаемый заголовок.</figcaption></figure>
-    <ol class="steps" start="10"><li>Проверьте два коммита и перейдите на вкладку <b>Conversation</b>.</li></ol>
-<figure class="shot"><img src="assets/click-conversation-tab.jpg" alt="Вкладка Conversation в PR" loading="lazy"><figcaption>Вернитесь к обсуждению.</figcaption></figure>
-<ol class="steps" start="11"><li>Нажмите поле комментария и введите ответ.</li></ol>
-<figure class="shot"><img src="assets/click-reply-field.jpg" alt="Поле комментария в обсуждении PR" loading="lazy"><figcaption>Введите ответ автору замечания в выделенное поле.</figcaption></figure>
-<figure class="code"><figcaption>Ответ автора</figcaption>
-<pre><code>Уточнил инструкцию во втором коммите: теперь в README указан заголовок «Привет, это моя страница».
+    <figure class="shot"><img src="assets/click-52-edit-corrected.jpg" alt="Исправленная строка в редакторе README" loading="lazy"><figcaption>Исправленная строка в редакторе README.</figcaption></figure>
+    <ol class="steps" start="6"><li>Нажмите <b>Commit changes…</b> над редактором.</li></ol>
+    <figure class="shot"><img src="assets/click-52-edit-commit-open.jpg" alt="Кнопка Commit changes с многоточием" loading="lazy"><figcaption>Кнопка Commit changes с многоточием.</figcaption></figure>
+    <ol class="steps" start="7"><li>Нажмите <b>Commit message</b> и введите <code>Specify expected page heading</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-edit-commit-message.jpg" alt="Поле Commit message в диалоге коммита" loading="lazy"><figcaption>Поле Commit message в диалоге коммита.</figcaption></figure>
+    <ol class="steps" start="8"><li>Выберите <b>Commit directly to the docs/first-local-check branch</b>, если этот пункт ещё не выбран.</li></ol>
+    <figure class="shot"><img src="../22-forki/assets/click-commit-to-branch.jpg" alt="Переключатель записи коммита в текущую рабочую ветку" loading="lazy"><figcaption>Переключатель записи коммита в текущую рабочую ветку.</figcaption></figure>
+    <ol class="steps" start="9"><li>Нажмите <b>Commit changes</b> в окне.</li></ol>
+    <figure class="shot"><img src="assets/click-52-edit-commit-confirm.jpg" alt="Кнопка подтверждения Commit changes" loading="lazy"><figcaption>Кнопка подтверждения Commit changes.</figcaption></figure>
+    <p>Вернитесь в тот же PR по сохранённому адресу.</p>
+    <ol class="steps" start="10"><li>Нажмите вкладку <b>Commits</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-commits-tab.jpg" alt="Вкладка Commits в шапке PR" loading="lazy"><figcaption>Вкладка Commits в шапке PR.</figcaption></figure>
+    <figure class="shot"><img src="assets/cross-fork-commits.jpg" alt="В списке остаются первоначальный и уточняющий коммиты" loading="lazy"><figcaption>Первый коммит сохраняется. Второй, <code>Specify expected page heading</code>, добавляет точный заголовок.</figcaption></figure>
+    <ol class="steps" start="11"><li>Нажмите вкладку <b>Conversation</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-conversation-after-commit.jpg" alt="Вкладка Conversation рядом с Commits" loading="lazy"><figcaption>Вкладка Conversation рядом с Commits.</figcaption></figure>
+    <ol class="steps" start="12"><li>Нажмите поле <b>Add a comment</b> внизу обсуждения и введите ответ.</li></ol>
+    <figure class="shot"><img src="assets/click-52-reply-field.jpg" alt="Поле комментария в обсуждении PR" loading="lazy"><figcaption>Поле комментария в обсуждении PR.</figcaption></figure>
+    <figure class="code"><figcaption>Ответ автора</figcaption><pre><code>Уточнил инструкцию во втором коммите: теперь в README указан заголовок «Привет, это моя страница».
 Сверил его с `&lt;h1&gt;` в `index.html`.</code></pre></figure>
-<ol class="steps" start="12"><li>Нажмите <b>Comment</b>.</li></ol>
-<figure class="shot"><img src="assets/click-reply-button.jpg" alt="Кнопка Comment под полем ответа" loading="lazy"><figcaption>На кадре показан подготовленный пример ответа перед отправкой.</figcaption></figure>
-<figure class="shot"><img src="assets/click-reply-posted.jpg" alt="Опубликованный ответ автора в обсуждении PR" loading="lazy"><figcaption>В обсуждении PR уже виден опубликованный ответ автора.</figcaption></figure>
-<p class="step-done"><b>Что получилось.</b> Исправление и ответ появились в существующем PR. Можно повторить проверку.</p>
+    <ol class="steps" start="13"><li>Нажмите <b>Comment</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-reply-button.jpg" alt="Кнопка Comment под полем ответа" loading="lazy"><figcaption>Кнопка Comment под полем ответа.</figcaption></figure>
+    <figure class="shot"><img src="assets/click-reply-posted.jpg" alt="Опубликованный ответ автора в истории PR" loading="lazy"><figcaption>Опубликованный ответ автора в истории PR.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> Исправление и ответ появились в существующем PR. Сопровождающему доступен новый diff.</p>
 
     <h2 id="s5"><span class="sec">§5</span>Проверить результат и одобрить PR</h2>
-    <p class="purpose"><b>Действует сопровождающий.</b> Повторите проверку на новом коммите.</p>
-    <ol class="steps">
-      <li>В PR заново откройте <b>Files changed</b>. В правой части diff проверьте точную формулировку в <code>README.md</code>.</li>
-      <li>Склонируйте ветку автора в отдельную папку, откройте <code>index.html</code> в браузере и сверьте заголовок. Для своего опыта подставьте адрес своего форка.</li>
-    </ol>
-    <figure class="shot"><img src="assets/cross-fork-diff.jpg" alt="Вкладка Files changed после второго коммита: зелёные строки README с точным заголовком" loading="lazy"><figcaption>В diff остался один файл. В новой строке есть текст «Привет, это моя страница».</figcaption></figure>
-    <figure class="code"><figcaption>Команда для отдельной копии на проверку</figcaption><pre><code>git clone --branch docs/first-local-check https://github.com/Maxim200402/sait-vizitka.git sait-vizitka-review</code></pre></figure>
-<ol class="steps" start="3"><li>Если условие выполнено, нажмите <b>Submit review</b> над изменениями.</li></ol>
-<figure class="shot"><img src="assets/click-review-button.jpg" alt="Кнопка открытия формы review" loading="lazy"><figcaption>Откройте форму отзыва после повторной проверки.</figcaption></figure>
-<ol class="steps" start="4"><li>Напишите, что сверили, и выберите <b>Approve</b>.</li></ol>
-<figure class="shot"><img src="assets/click-review-approve.jpg" alt="Вариант Approve в форме review" loading="lazy"><figcaption>Выберите одобрение проверенных изменений.</figcaption></figure>
-<ol class="steps" start="5"><li>Нажмите <b>Submit review</b> в форме.</li></ol>
-<figure class="shot"><img src="assets/click-review-submit.jpg" alt="Кнопка Submit review в заполненной форме одобрения" loading="lazy"><figcaption>На кадре показан пример текста до отправки. В PR №6 одобрение уже записано.</figcaption></figure>
-<ol class="steps" start="6"><li>Если обсуждение было привязано к строке, используйте <b>Resolve conversation</b> после проверки. В PR №6 замечание отправлено как общее ревью.</li></ol>
-
-    <figure class="shot"><img src="assets/review-approve.jpg" alt="Сопровождающий выбирает Approve после проверки нового diff" loading="lazy"><figcaption>В форме одобрения записано, с каким файлом сверили заголовок.</figcaption></figure>
-    <p class="step-done"><b>Что получилось.</b> Сопровождающий одобрил правку после повторной проверки.</p>
+    <p class="purpose"><b>Действует сопровождающий.</b> Сверьте новый текст README с заголовком на странице.</p>
+    <ol class="steps"><li>В том же PR нажмите <b>Files changed</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-approve-files.jpg" alt="Вкладка Files changed после второго коммита" loading="lazy"><figcaption>Вкладка Files changed после второго коммита.</figcaption></figure>
+    <details class="more"><summary>Если открыт diff одного коммита</summary>
+    <ol class="steps"><li>Нажмите переключатель с номером коммита над diff.</li></ol>
+    <figure class="shot"><img src="assets/click-52-restore-commit-menu.jpg" alt="Фильтр с номером выбранного коммита" loading="lazy"><figcaption>Фильтр с номером выбранного коммита.</figcaption></figure>
+    <ol class="steps" start="2"><li>Нажмите <b>All commits</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-restore-all-option.jpg" alt="Пункт All commits в окне выбора коммита" loading="lazy"><figcaption>Пункт All commits в окне выбора коммита.</figcaption></figure>
+    <figure class="shot"><img src="assets/click-52-restore-all-result.jpg" alt="Фильтр вернулся в положение All commits" loading="lazy"><figcaption>Фильтр вернулся в положение All commits.</figcaption></figure>
+    </details>
+    <figure class="shot"><img src="assets/click-52-approve-corrected.jpg" alt="Уточнённая строка README в полном diff" loading="lazy"><figcaption>В новой строке указан ожидаемый заголовок «Привет, это моя страница».</figcaption></figure>
+    <ol class="steps" start="2"><li>В терминале склонируйте ветку автора в отдельную папку. Подставьте адрес его форка и имя его ветки.</li></ol>
+    <figure class="code"><figcaption>Клонирование ветки автора</figcaption><pre><code>git clone --branch docs/first-local-check https://github.com/Maxim200402/sait-vizitka.git sait-vizitka-review
+cd sait-vizitka-review</code></pre></figure>
+    <ol class="steps" start="3"><li>Откройте <code>index.html</code> из этой папки. В PowerShell используйте <code>Start-Process .\index.html</code>, в macOS — <code>open index.html</code>, в Linux — <code>xdg-open index.html</code>. Сверьте заголовок с README.</li></ol>
+    <figure class="shot"><img src="assets/click-52-local-heading.jpg" alt="Заголовок страницы из клонированной ветки в браузере" loading="lazy"><figcaption>Заголовок страницы из клонированной ветки в браузере.</figcaption></figure>
+    <ol class="steps" start="4"><li>После успешной проверки нажмите <b>Submit review</b> над diff.</li></ol>
+    <figure class="shot"><img src="assets/click-52-approve-open.jpg" alt="Кнопка Submit review после повторной проверки" loading="lazy"><figcaption>Кнопка Submit review после повторной проверки.</figcaption></figure>
+    <ol class="steps" start="5"><li>Нажмите поле комментария и опишите, что сверили.</li></ol>
+    <figure class="shot"><img src="assets/click-52-approve-field.jpg" alt="Поле для комментария при одобрении" loading="lazy"><figcaption>Поле для комментария при одобрении.</figcaption></figure>
+    <figure class="code"><figcaption>Отзыв после повторной проверки</figcaption><pre><code>Сверил заголовок в README с &lt;h1&gt; в index.html. После клонирования страница открывается и показывает ожидаемый заголовок.</code></pre></figure>
+    <ol class="steps" start="6"><li>Выберите <b>Approve</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-review-approve.jpg" alt="Переключатель Approve в форме ревью" loading="lazy"><figcaption>Переключатель Approve в форме ревью.</figcaption></figure>
+    <ol class="steps" start="7"><li>Нажмите <b>Submit review</b> в форме.</li></ol>
+    <figure class="shot"><img src="assets/click-52-approve-submit.jpg" alt="Кнопка Submit review после выбора Approve" loading="lazy"><figcaption>Кнопка Submit review после выбора Approve.</figcaption></figure>
+    <figure class="shot"><img src="assets/click-52-approval-posted.jpg" alt="Одобрение сопровождающего в ленте PR" loading="lazy"><figcaption>У сопровождающего появилась отметка одобрения.</figcaption></figure>
+    <p class="step-done"><b>Что получилось.</b> Сопровождающий одобрил правку после проверки локальной копии.</p>
 
     <h2 id="s6"><span class="sec">§6</span>Слить правку и проверить задачу</h2>
-    <ol class="steps">
-      <li>Во вкладке <b>Conversation</b> проверьте результат ревью и состояние блока слияния. Если настроены обязательные проверки, дождитесь их успешного результата.</li>
-      <li>При доступном слиянии нажмите <b>Merge pull request</b>.</li>
-    </ol>
-    <figure class="shot"><img src="assets/cross-fork-merge-ready.jpg" alt="Блок слияния PR с одобрением и доступной кнопкой Merge pull request" loading="lazy"><figcaption>В блоке есть одобрение и сообщение <b>No conflicts with base branch</b>. Кнопка <b>Merge pull request</b> открывает подтверждение.</figcaption></figure>
-    <ol class="steps" start="3"><li>Проверьте назначение слияния и нажмите <b>Confirm merge</b>.</li></ol>
-    <figure class="shot"><img src="assets/cross-fork-merge-confirm.jpg" alt="Кнопка Confirm merge в форме подтверждения слияния" loading="lazy"><figcaption>Кнопка <b>Confirm merge</b> записывает слияние в исходный репозиторий.</figcaption></figure>
-    <ol class="steps" start="4">
-      <li>Проверьте фиолетовый статус <b>Merged</b>. Откройте <code>README.md</code> в <code>main</code> исходника и найдите новый раздел.</li>
-      <li>Откройте связанную Issue. В опыте она закрылась при слиянии в ветку по умолчанию. В ленте задачи есть ссылка на PR. Если Issue осталась открыта, проверьте номер в <code>Closes</code> и целевую ветку.</li>
-    </ol>
-    <figure class="shot"><img src="assets/cross-fork-merged.jpg" alt="PR №6 со статусом Merged и ветками исходника и форка" loading="lazy"><figcaption>Слева в заголовке видно <b>Merged</b>. Рядом указана целевая ветка <code>MaximBytecamp:main</code>.</figcaption></figure>
-    <figure class="shot"><img src="../25-issues-metki-ispolniteli-vehi/assets/first-local-check-closed.jpg" alt="Issue №5 закрыта как выполненная ссылкой на PR №6" loading="lazy"><figcaption>В задаче есть событие закрытия через PR №6. Метка и веха остались у задачи.</figcaption></figure>
-    <p class="step-done"><b>Что получилось.</b> Исходный README обновлён, а задача связана с проверенным изменением.</p>
+    <p class="purpose"><b>Действует сопровождающий.</b> Слейте проверенную правку в <code>main</code> исходника и проверьте связанную задачу.</p>
+    <ol class="steps"><li>Нажмите вкладку <b>Conversation</b>, если после ревью вы ещё на вкладке <b>Files changed</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-merge-conversation.jpg" alt="Вкладка Conversation перед проверкой блока слияния" loading="lazy"><figcaption>Вкладка Conversation перед проверкой блока слияния.</figcaption></figure>
+    <details class="more"><summary>Если к строке осталось обсуждение</summary>
+    <ol class="steps"><li>Найдите обсуждение по исправленной строке и нажмите <b>Resolve conversation</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-resolve-thread.jpg" alt="Кнопка Resolve conversation под обсуждением строки" loading="lazy"><figcaption>Кнопка Resolve conversation под обсуждением строки.</figcaption></figure>
+    <figure class="shot"><img src="assets/click-52-resolved-result.jpg" alt="Отметка Resolved у обсуждения строки" loading="lazy"><figcaption>Отметка Resolved у обсуждения строки.</figcaption></figure>
+    </details>
+    <p>Проверьте одобрение, отсутствие конфликтов и результат обязательных проверок, если они настроены.</p>
+    <ol class="steps" start="2"><li>Когда слияние доступно, нажмите <b>Merge pull request</b>.</li></ol>
+    <figure class="shot"><img src="assets/cross-fork-merge-ready.jpg" alt="Кнопка Merge pull request в PR с одобрением и без конфликтов" loading="lazy"><figcaption>Кнопка Merge pull request в PR с одобрением и без конфликтов.</figcaption></figure>
+    <ol class="steps" start="3"><li>Проверьте, что целевая ветка — <code>main</code> исходника. Нажмите <b>Confirm merge</b>.</li></ol>
+    <figure class="shot"><img src="assets/cross-fork-merge-confirm.jpg" alt="Отдельная кнопка подтверждения Confirm merge" loading="lazy"><figcaption>Отдельная кнопка подтверждения Confirm merge.</figcaption></figure>
+    <figure class="shot"><img src="assets/cross-fork-merged.jpg" alt="Фиолетовый статус Merged и ветка main исходного репозитория" loading="lazy"><figcaption>Статус <b>Merged</b> подтверждает, что PR слит.</figcaption></figure>
+    <ol class="steps" start="4"><li>В шапке PR нажмите ссылку на <code>main</code> исходного репозитория.</li></ol>
+    <figure class="shot"><img src="assets/click-52-merged-base.jpg" alt="Ссылка MaximBytecamp:main в шапке слитого PR" loading="lazy"><figcaption>Ссылка MaximBytecamp:main в шапке слитого PR.</figcaption></figure>
+    <ol class="steps" start="5"><li>В списке файлов нажмите <code>README.md</code>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-merged-readme.jpg" alt="Ссылка README.md в списке файлов исходной ветки main" loading="lazy"><figcaption>Ссылка README.md в списке файлов исходной ветки main.</figcaption></figure>
+    <figure class="shot"><img src="assets/click-52-merged-readme-result.jpg" alt="Раздел «Проверка после клонирования» в README исходного main" loading="lazy"><figcaption>Раздел «Проверка после клонирования» в README исходного main.</figcaption></figure>
+    <p>Вернитесь в PR по сохранённому адресу.</p>
+    <ol class="steps" start="6"><li>В описании PR нажмите номер после <code>Closes</code>. В примере это <b>#5</b>.</li></ol>
+    <figure class="shot"><img src="assets/click-52-linked-issue.jpg" alt="Ссылка #5 после Closes в описании PR" loading="lazy"><figcaption>Ссылка #5 после Closes в описании PR.</figcaption></figure>
+    <figure class="shot"><img src="../25-issues-metki-ispolniteli-vehi/assets/first-local-check-closed.jpg" alt="Закрытая Issue №5 с событием слияния PR №6" loading="lazy"><figcaption>В ленте задачи указано, что её закрыл PR №6.</figcaption></figure>
+    <p>GitHub закрывает связанную задачу при слиянии в ветку по умолчанию. Если задача осталась открытой, сверьте номер после <code>Closes</code> и целевую ветку.</p>
+    <p class="step-done"><b>Что получилось.</b> Исходный README обновлён. В Issue сохранилась ссылка на проверенную правку.</p>
 
     <h2 id="s7"><span class="sec">§7</span>Самостоятельная работа</h2>
     <p>На согласованном сайте повторите цикл с другой правкой документации. Сохраните ссылку на Issue, PR, два коммита и отзыв сопровождающего. Запишите, как проверили результат после слияния.</p>
     <details class="more"><summary>Если шаг не получился</summary>
       <ul><li>В diff несколько файлов. Проверьте, какая ветка выбрана в <b>compare</b>.</li><li>После исправления вкладка <b>Commits</b> не изменилась. Сверьте имя ветки коммита с веткой автора в шапке PR.</li><li>Кнопка merge недоступна. Прочитайте причину в блоке слияния и проверьте, под каким аккаунтом открыт PR.</li></ul>
     </details>
-    <div class="sources"><p>Стенд: <a href="https://github.com/MaximBytecamp/sait-vizitka/pull/6">PR №6</a> и <a href="https://github.com/MaximBytecamp/sait-vizitka/issues/5">Issue №5</a>. Документация GitHub: <a href="https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork">PR из форка</a>.</p></div>
+    <div class="sources"><p>Стенд: <a href="https://github.com/MaximBytecamp/sait-vizitka/pull/6">PR №6</a> и <a href="https://github.com/MaximBytecamp/sait-vizitka/issues/5">Issue №5</a>. Документация GitHub: <a href="https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork">PR из форка</a>, <a href="https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/commenting-on-a-pull-request">комментарии к PR</a>, <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">связь PR с Issue</a>.</p></div>
     <div class="pager"><a href="../25-issues-metki-ispolniteli-vehi/index.html">← 5.1 Issues</a><a href="../27-zashchita-vetok-codeowners/index.html">5.3 Защита веток →</a></div>
     <div class="colophon"><span>Практика 5.2 · Pull request</span><span class="author-line">Автор: Макаров Максим Николаевич</span></div>
   </main>
