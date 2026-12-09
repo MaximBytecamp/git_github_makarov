@@ -13,6 +13,8 @@
     .access-shot { margin:24px 0; }
     .access-shot img { display:block; width:100%; height:auto; border:1px solid var(--ink); }
     .access-shot figcaption { margin-top:8px; font-size:.875rem; }
+    .auth-steps .shot { width:fit-content; max-width:100%; margin:12px 0 6px; }
+    .auth-steps .shot img { width:auto; max-width:100%; }
     .access-flow { display:grid; gap:12px; margin:16px 0; }
     .access-flow--row { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:stretch; }
     .access-flow--row:has(> :nth-child(5)) { grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr); }
@@ -99,6 +101,9 @@
   <p>Этот вариант подходит для работы с GitHub из VS Code: редактор помогает подтвердить аккаунт для доступа по HTTPS. Браузер открывается, чтобы вы разрешили приложению доступ к своим репозиториям. После подтверждения редактор использует токен приложения. Вручную создавать PAT для этого маршрута не требуется.</p>
   <p>Клонирование закрытого проекта показывает, как редактор может запросить доступ. Это дополнительный маршрут: для локального сайта-визитки создавать вторую копию сейчас не требуется. Пароль аккаунта в терминал Git вводить не нужно.</p>
   <h3>1. Запустить клонирование</h3>
+  <ol class="steps auth-steps"><li>На стартовой странице VS Code нажмите <b>Clone Git Repository</b>.
+    <figure class="shot"><a href="assets/click-auth-vs-clone-welcome.jpg"><img src="assets/click-auth-vs-clone-welcome.jpg" alt="Рамка вокруг Clone Git Repository на стартовой странице VS Code" loading="lazy"></a><figcaption>Ссылка находится в списке Start.</figcaption></figure></li></ol>
+  <p>Если стартовое окно закрыто, ту же команду можно открыть через палитру.</p>
   <ol class="steps"><li>Для дополнительного опыта откройте палитру команд: <b>Ctrl+Shift+P</b> в Windows и Linux, <b>⌘⇧P</b> в macOS. Введите <b>Git: Clone</b>.</li></ol>
   <figure class="access-shot"><a href="assets/vscode-git-clone.png"><img src="assets/vscode-git-clone.png" width="1240" height="340" alt="Палитра команд VS Code: введено Git: Clone, одноимённая команда выделена." loading="lazy"></a><figcaption>Git: Clone — команда, с которой начинается клонирование.</figcaption></figure>
   <p class="step-done"><b>Что видно.</b> На кадре выделена команда <b>Git: Clone</b>. При нажатии Enter появляется поле адреса, показанное на следующем кадре.</p>
@@ -124,19 +129,58 @@ git config user.email</pre></figure><p>Без <code>--global</code> команд
   <figure class="scheme"><div class="access-choice"><div><b>Задача: скачать закрытый проект</b><p>Один выбранный репозиторий.<br>Contents: Read-only.<br>Срок ограничен временем работы.</p></div><div><b>Задача: отправлять коммиты</b><p>Один выбранный репозиторий.<br>Contents: Read and write.<br>У аккаунта есть право записи.</p></div></div><figcaption>Выбор разрешений токена под чтение или запись.</figcaption></figure>
   <p>Слева токен разрешает читать содержимое; справа — также отправлять изменения. Для записи должны подходить и права аккаунта, и разрешения токена. Срок уменьшает время использования секрета после окончания работы. Эти ограничения задаются в форме ниже.</p>
   <h3>1. Ограничить срок и репозитории</h3>
-  <p>Откройте аватар → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>. Для собственного проекта выбираем fine-grained токен: у него можно ограничить репозитории и разрешения.</p>
-        <ol class="steps"><li>В настройках аккаунта выберите <b>Developer settings</b>.</li></ol>
-        <figure class="shot"><img src="assets/click-developer-settings.jpg" alt="Пункт Developer settings в меню настроек" loading="lazy"><figcaption>Пункт ведёт к настройкам разработчика, где находится раздел токенов.</figcaption></figure>
-  <p>Задайте <b>Token name</b>, ограниченный срок в <b>Expiration</b> и свой аккаунт в <b>Resource owner</b>. В <b>Repository access</b> выберите <b>Only select repositories → Select repositories</b> и отметьте нужный проект.</p>
-  <figure class="access-shot"><a href="assets/token-scope.png"><img src="assets/token-scope.png" alt="Fine-grained PAT: имя Ноутбук — Git, владелец MaximBytecamp, срок 30 days и один выбранный репозиторий sait-vizitka." loading="lazy"></a><figcaption>Область токена: один репозиторий sait-vizitka и срок 30 дней.</figcaption></figure>
-  <p>На кадре выбран только <code>sait-vizitka</code>. Имя помогает узнать назначение токена; доступ ограничивают репозиторий, разрешения и срок.</p>
+  <p>На кадрах настроек выбран публичный форк <code>sait-vizitka</code>. Чтобы проверить вход с токеном, укажите закрытый репозиторий, к которому у выбранного владельца есть доступ.</p>
+  <ol class="steps auth-steps">
+    <li>Нажмите аватар справа в шапке GitHub.
+      <figure class="shot"><a href="assets/click-auth-profile-menu.jpg"><img src="assets/click-auth-profile-menu.jpg" alt="Рамка вокруг аватара GitHub" loading="lazy"></a><figcaption>Аватар открывает меню аккаунта.</figcaption></figure></li>
+    <li>В меню выберите <b>Settings</b>.
+      <figure class="shot"><a href="assets/click-auth-open-settings.jpg"><img src="assets/click-auth-open-settings.jpg" alt="Рамка вокруг пункта Settings в меню аватара" loading="lazy"></a><figcaption>Откроются настройки аккаунта.</figcaption></figure></li>
+    <li>Внизу левого меню нажмите <b>Developer settings</b>.
+      <figure class="shot"><a href="assets/click-auth-pat-developer.jpg"><img src="assets/click-auth-pat-developer.jpg" alt="Рамка вокруг пункта Developer settings" loading="lazy"></a><figcaption>GitHub откроет настройки разработчика.</figcaption></figure></li>
+    <li>Разверните <b>Personal access tokens</b>.
+      <figure class="shot"><a href="assets/click-auth-pat-menu.jpg"><img src="assets/click-auth-pat-menu.jpg" alt="Рамка вокруг меню Personal access tokens" loading="lazy"></a><figcaption>В боковом меню появятся варианты токенов.</figcaption></figure></li>
+    <li>Выберите <b>Fine-grained tokens</b>.
+      <figure class="shot"><a href="assets/click-auth-pat-fine-grained.jpg"><img src="assets/click-auth-pat-fine-grained.jpg" alt="Рамка вокруг пункта Fine-grained tokens" loading="lazy"></a><figcaption>Этот тип токена позволяет выбрать отдельный репозиторий и разрешения.</figcaption></figure></li>
+    <li>Нажмите <b>Generate new token</b>, чтобы открыть форму. Если GitHub покажет <b>Confirm access</b>, подтвердите, что входите в свой аккаунт.
+      <figure class="shot"><a href="assets/click-auth-pat-new.jpg"><img src="assets/click-auth-pat-new.jpg" alt="Рамка вокруг кнопки Generate new token" loading="lazy"></a><figcaption>Кнопка открывает форму настройки.</figcaption></figure></li>
+    <li>В поле <b>Token name</b> введите назначение токена. Например, <code>git-42-read</code>.
+      <figure class="shot"><a href="assets/click-auth-pat-name.jpg"><img src="assets/click-auth-pat-name.jpg" alt="Рамка вокруг поля Token name с примером git-42-read" loading="lazy"></a><figcaption>По имени можно будет найти токен в списке.</figcaption></figure></li>
+    <li>Сверьте аккаунт в поле <b>Resource owner</b>. Для своего проекта здесь должен быть ваш логин.
+      <figure class="shot"><a href="assets/click-auth-pat-owner.jpg"><img src="assets/click-auth-pat-owner.jpg" alt="Рамка вокруг поля Resource owner" loading="lazy"></a><figcaption>На примере выбран владелец форка Maxim200402.</figcaption></figure></li>
+    <li>Нажмите поле <b>Expiration</b>.
+      <figure class="shot"><a href="assets/click-auth-pat-expiration.jpg"><img src="assets/click-auth-pat-expiration.jpg" alt="Рамка вокруг списка Expiration" loading="lazy"></a><figcaption>В списке задаётся срок действия.</figcaption></figure></li>
+    <li>Выберите срок. Например, <b>7 days</b> для короткой работы.
+      <figure class="shot"><a href="assets/click-auth-pat-seven-days.jpg"><img src="assets/click-auth-pat-seven-days.jpg" alt="Рамка вокруг варианта 7 days" loading="lazy"></a><figcaption>После этой даты токен перестанет действовать.</figcaption></figure></li>
+    <li>В <b>Repository access</b> отметьте <b>Only select repositories</b>.
+      <figure class="shot"><a href="assets/click-auth-pat-select-only.jpg"><img src="assets/click-auth-pat-select-only.jpg" alt="Рамка вокруг варианта Only select repositories" loading="lazy"></a><figcaption>Появится кнопка выбора репозиториев.</figcaption></figure></li>
+    <li>Нажмите <b>Select repositories</b>.
+      <figure class="shot"><a href="assets/click-auth-pat-repository-picker.jpg"><img src="assets/click-auth-pat-repository-picker.jpg" alt="Рамка вокруг кнопки Select repositories" loading="lazy"></a><figcaption>Кнопка раскрывает поиск по репозиториям владельца.</figcaption></figure></li>
+    <li>Введите имя проекта в поле поиска.
+      <figure class="shot"><a href="assets/click-auth-pat-repository-filter.jpg"><img src="assets/click-auth-pat-repository-filter.jpg" alt="Рамка вокруг поля поиска с именем sait-vizitka" loading="lazy"></a><figcaption>Поиск оставляет совпадающие имена.</figcaption></figure></li>
+    <li>Отметьте свой проект. На примере выбираем форк <code>sait-vizitka</code> под аккаунтом владельца.
+      <figure class="shot"><a href="assets/click-auth-pat-repository-choice.jpg"><img src="assets/click-auth-pat-repository-choice.jpg" alt="Рамка вокруг строки Maxim200402/sait-vizitka" loading="lazy"></a><figcaption>Проверьте полное имя, включая владельца. Закройте список после выбора.</figcaption></figure></li>
+  </ol>
   <h3>2. Выбрать разрешения</h3>
-  <p>В разделе <b>Permissions</b> нажмите <b>Add permissions</b> и добавьте <b>Contents</b>. Для чтения достаточно <b>Read-only</b>; для отправки коммитов выберите <b>Read and write</b>.</p>
-  <figure class="access-shot"><a href="assets/token-permissions.png"><img src="assets/token-permissions.png" alt="Permissions: Contents с Access Read and write, обязательное Metadata с Read-only; ниже Generate token и Cancel." loading="lazy"></a><figcaption>Contents разрешает чтение и запись; Metadata: Read-only добавлено автоматически.</figcaption></figure>
-  <p><b>Required</b> отмечает обязательное разрешение Metadata — чтение служебных сведений о репозитории. Для этих кадров <b>Generate token не нажимали</b>: секрет не создавался.</p>
-  <details class="more"><summary>Необязательные поля и дополнительные права</summary><p><b>Description</b> — пояснение назначения, его можно оставить пустым. Для изменения файлов в <code>.github/workflows</code> может понадобиться <b>Workflows: Read and write</b>. Не добавляйте это право, если задача не требует менять workflows.</p><p>Выбор одного репозитория ограничивает доступ к закрытым ресурсам и запись. Публичные репозитории по-прежнему доступны для чтения. Токен не даёт владельцу прав, которых у аккаунта нет.</p></details>
-  <h3>3. Использовать токен как секрет</h3>
-  <p>Если вы выполняете настройку самостоятельно, <b>Generate token</b> выдаст строку целиком только один раз. Сохраните её в менеджер паролей: после ухода со страницы прочитать ту же строку через GitHub нельзя.</p>
+  <ol class="steps auth-steps">
+    <li>В блоке <b>Permissions</b> нажмите <b>Add permissions</b> со знаком <b>+</b>.
+      <figure class="shot"><a href="assets/click-auth-pat-add-permissions.jpg"><img src="assets/click-auth-pat-add-permissions.jpg" alt="Рамка вокруг кнопки Add permissions со знаком плюс" loading="lazy"></a><figcaption>Кнопка открывает список разрешений.</figcaption></figure></li>
+    <li>Введите <b>Contents</b> в поиск разрешений.
+      <figure class="shot"><a href="assets/click-auth-pat-permission-search.jpg"><img src="assets/click-auth-pat-permission-search.jpg" alt="Рамка вокруг поля Search с текстом Contents" loading="lazy"></a><figcaption>В списке останется разрешение для содержимого репозитория.</figcaption></figure></li>
+    <li>Выберите строку <b>Contents</b>. Затем щёлкните заголовок <b>Permissions</b>, чтобы закрыть список.
+      <figure class="shot"><a href="assets/click-auth-pat-contents.jpg"><img src="assets/click-auth-pat-contents.jpg" alt="Рамка вокруг строки Contents" loading="lazy"></a><figcaption>Разрешение появится в списке настроек.</figcaption></figure></li>
+    <li>Откройте список <b>Access</b> рядом с <b>Contents</b>.
+      <figure class="shot"><a href="assets/click-auth-pat-access.jpg"><img src="assets/click-auth-pat-access.jpg" alt="Рамка вокруг уровня доступа для Contents" loading="lazy"></a><figcaption>Проверьте, какие операции разрешены.</figcaption></figure></li>
+    <li>Для чтения выберите <b>Read-only</b>. Если задача требует отправки коммитов, выберите <b>Read and write</b>.
+      <figure class="shot"><a href="assets/click-auth-pat-read-only.jpg"><img src="assets/click-auth-pat-read-only.jpg" alt="Рамка вокруг Read-only, ниже виден Read and write" loading="lazy"></a><figcaption>Для проверки чтения выбираем Read-only.</figcaption></figure></li>
+  </ol>
+  <p><b>Metadata: Read-only</b> добавляется вместе с доступом к репозиторию. Это чтение сведений о проекте. Содержимое читает разрешение <b>Contents</b>.</p>
+  <details class="more"><summary>Необязательное описание</summary><p>В поле <b>Description</b> можно записать, для какой задачи нужен токен.</p></details>
+  <h3>3. Выпустить токен</h3>
+  <ol class="steps auth-steps">
+    <li>Сверьте срок, репозиторий и разрешения. Когда настройки подходят вашей задаче, нажмите <b>Generate token</b> и подтвердите выпуск, если GitHub покажет дополнительный запрос.
+      <figure class="shot"><a href="assets/click-auth-pat-generate.jpg"><img src="assets/click-auth-pat-generate.jpg" alt="Рамка вокруг кнопки Generate token" loading="lazy"></a><figcaption>Перед выпуском видны кнопки Generate token и Cancel.</figcaption></figure></li>
+  </ol>
+  <p>После выпуска GitHub покажет строку токена целиком один раз. Сохраните её в менеджер паролей: после ухода со страницы прочитать ту же строку через GitHub нельзя.</p>
   <p>При запросе входа Git передаёт токен серверу внутри защищённого соединения. На схеме показано, где проверяются его ограничения:</p>
   <figure class="scheme"><div class="access-flow access-flow--row"><div class="access-flow__step access-flow__step--secret"><b>На компьютере</b><p>Git запрашивает Username и Password</p></div><div class="access-flow__arrow"><span>HTTPS</span><span class="access-direction" aria-hidden="true">→</span><small>логин + PAT</small></div><div class="access-flow__step access-flow__step--remote"><b>GitHub</b><p>Проверяет токен, срок, репозиторий и разрешения</p></div></div><figcaption>PAT передаётся внутри защищённого HTTPS-соединения. Сам токен остаётся секретом.</figcaption></figure>
   <p>В <b>Username</b> вводят свой логин GitHub; в <b>Password</b> — PAT. Название поля не означает, что нужен пароль аккаунта: GitHub не принимает его для Git по HTTPS.</p>
@@ -170,11 +214,20 @@ git config user.email</pre></figure><p>Без <code>--global</code> команд
   <div class="access-shells"><figure class="code"><figcaption><span>Windows · PowerShell</span><span>публичная часть</span></figcaption><pre>Get-Content "$HOME/.ssh/id_ed25519.pub"</pre></figure><figure class="code"><figcaption><span>macOS / Linux / Git Bash</span><span>публичная часть</span></figcaption><pre>cat ~/.ssh/id_ed25519.pub</pre></figure></div>
   <p>Нужна вся строка, начинающаяся с <code>ssh-ed25519</code>. Проверьте окончание <code>.pub</code> в пути. Содержимое файла без него не выводите.</p>
   <h3>3. Добавить публичную часть в GitHub</h3>
-  <p>Откройте аватар → <b>Settings → SSH and GPG keys → New SSH key</b>. В <b>Title</b> укажите компьютер, в <b>Key type</b> оставьте <b>Authentication Key</b>.</p>
-        <ol class="steps"><li>В настройках аккаунта выберите <b>SSH and GPG keys</b>.</li></ol>
-        <figure class="shot"><img src="assets/click-ssh-settings.jpg" alt="Пункт SSH and GPG keys в меню настроек" loading="lazy"><figcaption>Этот раздел содержит настройки ключей аккаунта.</figcaption></figure>
-  <figure class="access-shot"><a href="assets/ssh-settings.png"><img src="assets/ssh-settings.png" alt="Add new SSH Key: Title Ноутбук — Git, Key type Authentication Key, пустое поле Key и кнопка Add SSH key." loading="lazy"></a><figcaption>Форма SSH: задано имя устройства, выбран Authentication Key, поле Key пустое.</figcaption></figure>
-  <p>В <b>Key</b> вставляют публичную строку из <code>.pub</code>; <b>Add SSH key</b> сохраняет её в аккаунте. Для кадра поле оставили пустым и кнопку не нажимали.</p>
+  <ol class="steps auth-steps">
+    <li>Снова откройте <b>Settings</b> из меню аватара. В разделе <b>Access</b> нажмите <b>SSH and GPG keys</b>.
+      <figure class="shot"><a href="assets/click-auth-ssh-settings.jpg"><img src="assets/click-auth-ssh-settings.jpg" alt="Рамка вокруг пункта SSH and GPG keys" loading="lazy"></a><figcaption>Откроется список ключей аккаунта.</figcaption></figure></li>
+    <li>В блоке <b>SSH keys</b> нажмите <b>New SSH key</b>.
+      <figure class="shot"><a href="assets/click-auth-ssh-new.jpg"><img src="assets/click-auth-ssh-new.jpg" alt="Рамка вокруг кнопки New SSH key" loading="lazy"></a><figcaption>Кнопка открывает форму добавления публичной части.</figcaption></figure></li>
+    <li>В поле <b>Title</b> введите имя устройства. Например, <code>laptop-git</code>.
+      <figure class="shot"><a href="assets/click-auth-ssh-title.jpg"><img src="assets/click-auth-ssh-title.jpg" alt="Рамка вокруг поля Title" loading="lazy"></a><figcaption>По названию можно узнать, с какого компьютера используется пара.</figcaption></figure></li>
+    <li>В поле <b>Key type</b> оставьте <b>Authentication Key</b>.
+      <figure class="shot"><a href="assets/click-auth-ssh-type.jpg"><img src="assets/click-auth-ssh-type.jpg" alt="Рамка вокруг выбранного Authentication Key" loading="lazy"></a><figcaption>Этот тип подходит для входа по SSH.</figcaption></figure></li>
+    <li>Вставьте в <b>Key</b> одну строку из файла <code>.pub</code>. Для Ed25519 она начинается с <code>ssh-ed25519</code>.
+      <figure class="shot"><a href="assets/click-auth-ssh-public-key.jpg"><img src="assets/click-auth-ssh-public-key.jpg" alt="Рамка вокруг поля Key для публичной части" loading="lazy"></a><figcaption>В это поле вставляют только публичный ключ.</figcaption></figure></li>
+    <li>Нажмите <b>Add SSH key</b>. Если откроется <b>Confirm access</b>, подтвердите вход. Затем проверьте, появился ли ключ с вашим названием в списке.
+      <figure class="shot"><a href="assets/click-auth-ssh-save.jpg"><img src="assets/click-auth-ssh-save.jpg" alt="Рамка вокруг кнопки Add SSH key" loading="lazy"></a><figcaption>Кнопка сохраняет публичный ключ в аккаунте.</figcaption></figure></li>
+  </ol>
   <h3>4. Проверить сервер и аккаунт</h3>
   <p>Для настроенной пары выполните команду ниже. <code>git</code> — служебное имя GitHub для SSH, его не заменяют своим логином. <code>-T</code> отключает выделение псевдотерминала.</p>
   <figure class="code"><figcaption><span>терминал</span><span>проверка SSH</span></figcaption><pre>ssh -T git@github.com</pre></figure>
