@@ -28,10 +28,11 @@
     <dl class="passport">
       <div><dt>Автор правки</dt><dd><code>Maxim200402</code> · рабочая ветка в форке</dd></div>
       <div><dt>Сопровождающий</dt><dd><code>MaximBytecamp</code> · исходный репозиторий сайта</dd></div>
-      <div><dt>Что нужно</dt><dd>Форк с коммитом из 4.6 и открытая задача из 5.1</dd></div>
+      <div><dt>Что нужно</dt><dd>Форк с первым коммитом и открытая Issue. Для подготовки можно взять <a href="#start">стартовый архив</a>.</dd></div>
       <div><dt>Что получится</dt><dd>Два коммита, два решения ревью и запись о закрытии Issue</dd></div>
     </dl>
     <nav class="contents"><b>Порядок действий</b><ol>
+      <li><a href="#start">Стартовый архив и подготовка в паре</a></li>
       <li><a href="#s1">Проверить задачу и ветку</a></li>
       <li><a href="#s2">Открыть pull request из форка</a></li>
       <li><a href="#s3">Прочитать diff и запросить уточнение</a></li>
@@ -41,9 +42,40 @@
       <li><a href="#s7">Самостоятельная работа</a></li>
     </ol></nav>
 
+    <h2 id="start"><span class="sec">До практики</span>Стартовый архив</h2>
+    <p>Если у вашей пары уже есть форк с коммитом из 4.6 и открытая Issue из 5.1, переходите к <a href="#s1">проверке задачи и ветки</a>. Для начала с готового состояния скачайте архив.</p>
+    <p><a href="assets/pr-52-starter.zip" download><b>Скачать стартовый архив 5.2</b></a></p>
+    <p>Распакуйте ZIP. В <code>pr-52.bundle</code> лежат файлы сайта и история двух веток. В <code>main</code> сохранён исходный README. В <code>docs/first-local-check</code> добавлен первый вариант инструкции. В <code>issue.txt</code> лежит текст задачи, а в <code>START.txt</code> — команды для обоих участников.</p>
+    <details class="more"><summary>Как подготовить исходный репозиторий и форк</summary>
+      <p>Распределите роли. Каждый участник распаковывает архив на своём компьютере и открывает терминал в папке, где лежит <code>pr-52.bundle</code>.</p>
+      <h3>Сопровождающий</h3>
+      <ol class="steps">
+        <li><a href="../20-push-pull-fetch-sync/index.html#s2">Создайте пустой репозиторий на GitHub</a>. Выберите <b>Public</b> и оставьте <b>Add README</b> выключенным.</li>
+        <li>Скопируйте HTTPS-адрес этого репозитория. Подставьте его вместо <code>URL_ИСХОДНИКА</code> и выполните команды по одной. Последняя отправит на GitHub ветку <code>main</code>.</li>
+      </ol>
+      <figure class="code"><figcaption>Сопровождающий публикует main</figcaption><pre><code>git clone --branch main ./pr-52.bundle sait-pr-52
+cd sait-pr-52
+git remote add github URL_ИСХОДНИКА
+git push -u github main</code></pre></figure>
+      <ol class="steps" start="3">
+        <li>Откройте <a href="../25-issues-metki-ispolniteli-vehi/index.html#s3">форму новой Issue</a> в исходном репозитории. Заполните заголовок и описание из <code>issue.txt</code> и нажмите <b>Create</b>. Оставьте задачу открытой и передайте автору ссылки на неё и на репозиторий.</li>
+      </ol>
+      <h3>Автор правки</h3>
+      <ol class="steps">
+        <li>Откройте репозиторий сопровождающего. <a href="../22-forki/index.html#s2">Создайте свой форк через Fork</a>.</li>
+        <li>Скопируйте HTTPS-адрес своего форка. Подставьте его вместо <code>URL_ФОРКА</code>. Команда <code>git switch</code> откроет рабочую ветку из архива, а <code>git push</code> отправит её в ваш форк.</li>
+      </ol>
+      <figure class="code"><figcaption>Автор публикует рабочую ветку в форк</figcaption><pre><code>git clone --branch main ./pr-52.bundle sait-pr-52
+cd sait-pr-52
+git switch --create docs/first-local-check --track origin/docs/first-local-check
+git remote add github URL_ФОРКА
+git push -u github docs/first-local-check</code></pre></figure>
+      <p class="step-done"><b>Что получилось.</b> В исходном репозитории видна <code>main</code> и открыта Issue. В форке автора появилась <code>docs/first-local-check</code>. Откройте <a href="#s1">§1</a> и проверьте состояние перед первым pull request.</p>
+    </details>
+
     <h2 id="s1"><span class="sec">§1</span>Проверить задачу и ветку</h2>
     <p>Pull request, или PR, — предложение принять изменения из одной ветки в другую. В нём видны коммиты, изменённые строки и отзывы. В этой практике запрос открывает автор из своего форка. Сопровождающий проверяет и сливает правку в исходном репозитории.</p>
-    <p><b>Сопровождающий.</b> Откройте по ссылке свою задачу из <a href="../25-issues-metki-ispolniteli-vehi/index.html#s8">главы 5.1</a>. Проверьте критерий готовности и запишите номер. Передайте ссылку автору.</p>
+    <p><b>Сопровождающий.</b> Откройте задачу, которую подготовили из <a href="#start">архива</a> или в <a href="../25-issues-metki-ispolniteli-vehi/index.html#s8">главе 5.1</a>. Проверьте критерий готовности и передайте автору ссылку с номером задачи.</p>
     <figure class="shot"><img src="../25-issues-metki-ispolniteli-vehi/assets/first-local-check-open.jpg" alt="Открытая Issue №5 с критерием проверки сайта" loading="lazy"><figcaption>Задача открыта. Условие готовности — открыть <code>index.html</code> и сверить заголовок.</figcaption></figure>
     <figure class="shot"><img src="assets/click-52-issue-number.jpg" alt="Номер Issue справа от заголовка" loading="lazy"><figcaption>В примере номер задачи <b>5</b>. В своём PR укажите номер своей задачи.</figcaption></figure>
     <p><b>Автор.</b> Откройте свой форк. В этой практике <code>main</code> исходного репозитория принимает правку, а ваша ветка <code>docs/first-local-check</code> содержит коммит <code>Document first local check</code>. Если рабочей ветки ещё нет, <a href="../22-forki/index.html#s3">создайте её от <code>main</code> в своём форке</a> и <a href="../22-forki/index.html#s4">запишите первый коммит в README</a>.</p>
