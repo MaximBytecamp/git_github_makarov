@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163d30">
+  <title>Афиша новогоднего вечера · Практическая работа по Git и GitHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&amp;family=Pixelify+Sans:wght@500;600;700&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="holiday.css">
+</head>
+<body>
+  <div class="book"><div class="book__body">
+    <div class="spine"><span>Git и GitHub · итоговая практика</span></div>
+    <main class="leaf holiday-lesson">
+      <div class="running">
+        <p class="eyebrow"><a href="../../index.html#new-year-practice">Справочник по Git и GitHub</a></p>
+        <p class="running__folio">Модули 1–5</p>
+      </div>
+      <header class="chapter-head holiday-banner">
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="holiday-banner__copy">
+          <p class="holiday-banner__label">Новогодняя практическая работа</p>
+          <h1>Афиша новогоднего вечера</h1>
+          <p>Соберите сайт с расписанием и фильтрами. Работайте втроём в одном репозитории. Каждый участник внесёт свою правку и проверит правку напарника.</p>
+        </div>
+      </header>
+      <dl class="passport">
+        <div><dt>Команда</dt><dd>3 человека</dd></div>
+        <div><dt>Понадобится</dt><dd>GitHub, Git и VS Code</dd></div>
+        <div><dt>Результат</dt><dd>Сайт, история изменений и ревью</dd></div>
+        <div><dt>Можно использовать</dt><dd>ИИ для HTML, CSS и JavaScript</dd></div>
+      </dl>
+      <nav class="contents" aria-label="Разделы практической работы"><b>Порядок работы</b><ol>
+        <li><a href="#s1">Создать общий репозиторий</a></li>
+        <li><a href="#s2">Распределить работу и согласовать сайт</a></li>
+        <li><a href="#s3">Записать задачи в Issues</a></li>
+        <li><a href="#s4">Собрать сайт через pull requests</a></li>
+        <li><a href="#s5">Разобрать конфликт</a></li>
+        <li><a href="#s6">Проверить и сдать проект</a></li>
+      </ol></nav>
+
+      <h2 id="s1"><span class="sec">§1</span>Создать общий репозиторий</h2>
+      <p>Выберите владельца. Он создаст репозиторий и пригласит двух напарников. После принятия приглашения все трое будут работать из своих аккаунтов.</p>
+      <p>Если аккаунт ещё нужен, откройте <a href="../17-akkaunt-i-profil/index.html#s3">регистрацию по кадрам</a>. Перед первым коммитом проверьте <a href="../03-ustanovka-git-i-vs-code/index.html">имя и почту автора в Git</a> на своём компьютере.</p>
+      <details class="more" open><summary>Владелец · создать репозиторий</summary>
+        <ol class="steps">
+          <li>В шапке GitHub нажмите <b>+</b>.
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-create-menu.jpg"><img src="../20-push-pull-fetch-sync/assets/click-create-menu.jpg" alt="Рамка вокруг кнопки плюс в шапке GitHub" loading="lazy"></a><figcaption>Кнопка раскрывает меню создания.</figcaption></figure></li>
+          <li>Выберите <b>New repository</b>.
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-new-repository.jpg"><img src="../20-push-pull-fetch-sync/assets/click-new-repository.jpg" alt="Рамка вокруг пункта New repository" loading="lazy"></a><figcaption>Откроется форма нового репозитория.</figcaption></figure></li>
+          <li>Проверьте <b>Owner</b>. В поле <b>Repository name</b> укажите <code>afisha-novogo-goda-07</code>. Вместо <code>07</code> подставьте номер или короткое имя команды.
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-repository-owner.jpg"><img src="../20-push-pull-fetch-sync/assets/click-repository-owner.jpg" alt="Рамка вокруг поля Owner" loading="lazy"></a><figcaption>В Owner выберите свой личный аккаунт.</figcaption></figure>
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-repository-name.jpg"><img src="../20-push-pull-fetch-sync/assets/click-repository-name.jpg" alt="Рамка вокруг поля Repository name" loading="lazy"></a><figcaption>В поле Repository name будет имя вашей афиши.</figcaption></figure></li>
+          <li>Откройте список <b>Choose visibility</b> и выберите <b>Private</b>. Включите <b>Add README</b>, чтобы GitHub создал первый файл и ветку.
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-visibility.jpg"><img src="../20-push-pull-fetch-sync/assets/click-visibility.jpg" alt="Рамка вокруг списка видимости репозитория" loading="lazy"></a><figcaption>Нажмите переключатель видимости, чтобы выбрать Private.</figcaption></figure>
+            <figure class="shot"><a href="assets/add-readme.png"><img src="assets/add-readme.png" alt="Рамка вокруг выключателя Add README" loading="lazy"></a><figcaption>Переведите Add README из Off в On.</figcaption></figure></li>
+          <li>Нажмите <b>Create repository</b>. На странице проекта проверьте, что появился <code>README.md</code>.
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-create-repository.jpg"><img src="../20-push-pull-fetch-sync/assets/click-create-repository.jpg" alt="Рамка вокруг кнопки Create repository" loading="lazy"></a><figcaption>Кнопка создаёт репозиторий с выбранными параметрами.</figcaption></figure></li>
+        </ol>
+      </details>
+      <details class="more"><summary>Владелец · пригласить двух напарников</summary>
+        <ol class="steps">
+          <li>В своём репозитории нажмите <b>Settings</b>.
+            <figure class="shot"><a href="../29-dostupy-roli-organizacii/assets/click-repository-settings.jpg"><img src="../29-dostupy-roli-organizacii/assets/click-repository-settings.jpg" alt="Рамка вокруг вкладки Settings репозитория" loading="lazy"></a><figcaption>Откройте настройки этого репозитория.</figcaption></figure></li>
+          <li>В боковом меню откройте <b>Collaborators</b>. Если GitHub покажет <b>Confirm access</b>, пройдите проверку своим способом входа.
+            <figure class="shot"><a href="../29-dostupy-roli-organizacii/assets/click-collaborators.jpg"><img src="../29-dostupy-roli-organizacii/assets/click-collaborators.jpg" alt="Рамка вокруг пункта Collaborators в разделе Access" loading="lazy"></a><figcaption>Collaborators находится в разделе Access.</figcaption></figure>
+            <figure class="shot"><a href="../29-dostupy-roli-organizacii/assets/click-confirm-access.jpg"><img src="../29-dostupy-roli-organizacii/assets/click-confirm-access.jpg" alt="Заголовок Confirm access выделен рамкой" loading="lazy"></a><figcaption>GitHub может попросить подтвердить вход перед открытием списка.</figcaption></figure></li>
+          <li>В списке участников нажмите <b>Add people</b>.
+            <figure class="shot"><a href="../29-dostupy-roli-organizacii/assets/click-add-people.jpg"><img src="../29-dostupy-roli-organizacii/assets/click-add-people.jpg" alt="Рамка вокруг кнопки Add people" loading="lazy"></a><figcaption>Кнопка открывает поиск аккаунта.</figcaption></figure></li>
+          <li>Введите логин первого напарника в <b>Find people</b>. Выберите строку с его логином.
+            <figure class="shot"><a href="../29-dostupy-roli-organizacii/assets/click-find-people.jpg"><img src="../29-dostupy-roli-organizacii/assets/click-find-people.jpg" alt="Рамка вокруг поля Find people" loading="lazy"></a><figcaption>Введите логин, который сообщил напарник.</figcaption></figure>
+            <figure class="shot"><a href="../29-dostupy-roli-organizacii/assets/click-select-collaborator.jpg"><img src="../29-dostupy-roli-organizacii/assets/click-select-collaborator.jpg" alt="Рамка вокруг найденного аккаунта в списке" loading="lazy"></a><figcaption>Сверьте логин в результате поиска.</figcaption></figure></li>
+          <li>Нажмите зелёную кнопку <b>Add</b> с выбранным логином. Повторите поиск и отправку для второго напарника.
+            <figure class="shot"><a href="../29-dostupy-roli-organizacii/assets/click-add-to-repository.jpg"><img src="../29-dostupy-roli-organizacii/assets/click-add-to-repository.jpg" alt="Рамка вокруг зелёной кнопки добавления выбранного аккаунта" loading="lazy"></a><figcaption>Перед отправкой ещё раз сверьте логин на кнопке.</figcaption></figure></li>
+          <li>Передайте обоим адрес страницы проекта. Проверьте список <b>Collaborators</b> после того, как они примут приглашения.</li>
+        </ol>
+      </details>
+      <details class="more"><summary>Напарники · принять приглашение и проверить доступ</summary>
+        <ol class="steps">
+          <li>Войдите на GitHub под логином, который назвали владельцу. Откройте письмо GitHub или приглашение в <a href="https://github.com/notifications">уведомлениях GitHub</a>.
+            <figure class="shot"><a href="assets/mail-view-invitation.png"><img src="assets/mail-view-invitation.png" alt="Рамка вокруг кнопки View invitation в письме GitHub" loading="lazy"></a><figcaption>В письме кнопка View invitation открывает приглашение на GitHub.</figcaption></figure></li>
+          <li>Сверьте владельца и имя проекта. Нажмите <b>Accept invitation</b>.
+            <figure class="shot"><a href="assets/accept-invitation.png"><img src="assets/accept-invitation.png" alt="Рамка вокруг кнопки Accept invitation на странице GitHub" loading="lazy"></a><figcaption>После принятия приглашения у вас будет доступ к общему репозиторию.</figcaption></figure></li>
+          <li>Откройте адрес проекта. Если видите <code>README.md</code> закрытого репозитория, доступ на чтение работает. Возможность отправить изменения проверите публикацией своей ветки.</li>
+        </ol>
+        <p>Если видите <b>404</b>, проверьте активный аккаунт. Приглашение можно найти в уведомлениях и в почте. Если поиск не помог, попросите владельца сверить логин и статус приглашения в <b>Collaborators</b>.</p>
+      </details>
+      <details class="more"><summary>Все трое · клонировать проект в VS Code</summary>
+        <ol class="steps">
+          <li>В общем репозитории откройте <b>Code</b>. Выберите <b>HTTPS</b> и скопируйте адрес.
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-code-menu.jpg"><img src="../20-push-pull-fetch-sync/assets/click-code-menu.jpg" alt="Рамка вокруг кнопки Code" loading="lazy"></a><figcaption>Кнопка Code находится над файлами.</figcaption></figure>
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-choose-https.jpg"><img src="../20-push-pull-fetch-sync/assets/click-choose-https.jpg" alt="Рамка вокруг вкладки HTTPS" loading="lazy"></a><figcaption>Вкладка HTTPS показывает адрес для клонирования.</figcaption></figure>
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-copy-https.jpg"><img src="../20-push-pull-fetch-sync/assets/click-copy-https.jpg" alt="Рамка вокруг значка копирования адреса" loading="lazy"></a><figcaption>Скопируйте адрес рядом с полем.</figcaption></figure></li>
+          <li>Откройте палитру VS Code через <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> или <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> на macOS. Запустите <b>Git: Clone</b>.
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-clone-command.jpg"><img src="../20-push-pull-fetch-sync/assets/click-clone-command.jpg" alt="Рамка вокруг команды Git: Clone в палитре VS Code" loading="lazy"></a><figcaption>Команда создаёт отдельную папку проекта на вашем компьютере.</figcaption></figure></li>
+          <li>Вставьте адрес и подтвердите <b>Clone from URL</b>. Если VS Code попросит войти в GitHub, выберите приглашённый аккаунт. Сверяйтесь с <a href="../18-vhod-tokeny-ssh/index.html#s3">главой 4.2 о входе через VS Code</a>.
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-clone-url.jpg"><img src="../20-push-pull-fetch-sync/assets/click-clone-url.jpg" alt="Рамка вокруг Clone from URL с вставленным адресом" loading="lazy"></a><figcaption>Проверьте адрес вашего репозитория.</figcaption></figure></li>
+          <li>Выберите родительскую папку. После клонирования откройте новую копию через <b>Open in New Window</b>.
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-choose-clone-folder.jpg"><img src="../20-push-pull-fetch-sync/assets/click-choose-clone-folder.jpg" alt="Рамка вокруг кнопки Select as Repository Destination" loading="lazy"></a><figcaption>VS Code создаст внутри выбранной папки каталог проекта.</figcaption></figure>
+            <figure class="shot"><a href="../20-push-pull-fetch-sync/assets/click-clone-open-new-window.jpg"><img src="../20-push-pull-fetch-sync/assets/click-clone-open-new-window.jpg" alt="Рамка вокруг Open in New Window" loading="lazy"></a><figcaption>В новом окне будет виден README команды.</figcaption></figure></li>
+        </ol>
+        <p>В терминале VS Code выполните <code>git remote -v</code>. Сверьте адрес <code>origin</code> на трёх компьютерах. Он должен вести в общий репозиторий команды.</p>
+      </details>
+      <p class="step-done"><b>Что получилось.</b> На GitHub один репозиторий. На трёх компьютерах появились его локальные копии.</p>
+
+      <h2 id="s2"><span class="sec">§2</span>Распределить работу и согласовать сайт</h2>
+      <p>Сайт открывается в браузере из <code>index.html</code>. На нём есть название вечера и шесть карточек событий. В каждой карточке укажите время, название, категорию и короткое описание.</p>
+      <p>Выберите по два события в трёх категориях «Сцена», «Игры» и «Мастерские». Кнопки переключают категории. Счётчик показывает число видимых карточек, а кнопка «Все» возвращает полную программу.</p>
+      <details class="more"><summary>Два состояния работающей афиши</summary>
+        <p>При открытии страницы выбран фильтр «Все». Счётчик показывает шесть событий.</p>
+        <figure class="shot"><a href="assets/example-all.png"><img src="assets/example-all.png" alt="Пример афиши с шестью карточками и выбранной кнопкой Все" loading="lazy"></a><figcaption>Полная программа вечера.</figcaption></figure>
+        <p>После перехода в «Игры» остаются две карточки из этой категории.</p>
+        <figure class="shot"><a href="assets/example-games.png"><img src="assets/example-games.png" alt="Тот же сайт с выбранной кнопкой Игры и двумя карточками" loading="lazy"></a><figcaption>Фильтр «Игры» оставил квиз и настольные игры.</figcaption></figure>
+      </details>
+      <div class="holiday-roles" aria-label="Три части проекта">
+        <section class="holiday-role"><h3>А · Программа</h3><p><code>index.html</code></p><p>Придумайте шесть событий. Соберите заголовок, карточки и кнопки фильтра. Подключите <code>styles.css</code> и <code>app.js</code>.</p></section>
+        <section class="holiday-role"><h3>Б · Оформление</h3><p><code>styles.css</code></p><p>Настройте сетку карточек, цвет и типографику. Проверьте узкий экран, видимый фокус клавиатуры и выбранную категорию.</p></section>
+        <section class="holiday-role"><h3>В · Фильтры</h3><p><code>app.js</code></p><p>Переключайте видимость карточек по кнопкам. Обновляйте счётчик. Кнопка «Все» должна показать шесть событий.</p></section>
+      </div>
+      <details class="more" open><summary>Договориться о названиях в трёх файлах</summary>
+        <p>Общие названия позволяют писать три части отдельно. Участник А добавляет эти атрибуты в HTML. Участники Б и В используют их в CSS и JavaScript.</p>
+        <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Что на странице</th><th scope="col">Как обозначить в HTML</th></tr></thead>
+          <tbody>
+            <tr><td>Блок с карточками</td><td><code>class="events"</code></td></tr>
+            <tr><td>Карточка события</td><td><code>class="event-card"</code> и <code>data-category</code> со значением <code>stage</code>, <code>games</code> или <code>workshops</code></td></tr>
+            <tr><td>Четыре кнопки</td><td><code>data-filter</code> со значениями <code>all</code>, <code>stage</code>, <code>games</code> и <code>workshops</code>. Состояние выбранной кнопки — <code>aria-pressed="true"</code>.</td></tr>
+            <tr><td>Счётчик результатов</td><td><code>id="event-count"</code> и <code>aria-live="polite"</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>Например, у карточки концерта будет <code>data-category="stage"</code>. Кнопка «Сцена» получит <code>data-filter="stage"</code>. JavaScript сравнит эти два значения и оставит концерт видимым.</p>
+      </details>
+      <details class="more" open><summary>Как пользоваться ИИ, если вы ещё не изучали вёрстку</summary>
+        <p>Можно попросить ИИ подготовить код вашей части и объяснить, что вставить в файл. Передайте ему таблицу выше и свой запрос. После ответа откройте страницу, проверьте результат и посмотрите, какие файлы изменились в Git.</p>
+        <div class="holiday-roles">
+          <section class="holiday-role"><h3>Запрос для А</h3><p>«Собери только <code>index.html</code> для афиши из моих шести событий. Используй названия и атрибуты из таблицы. Подключи <code>styles.css</code> и <code>app.js</code> с <code>defer</code>. Коротко объясни, как менять события.»</p></section>
+          <section class="holiday-role"><h3>Запрос для Б</h3><p>«Напиши только <code>styles.css</code> для этой разметки. Сделай сетку с одной колонкой на узком экране. Выдели кнопку с <code>aria-pressed="true"</code>. Элементы с атрибутом <code>hidden</code> должны быть скрыты. Объясни, как проверить стили в браузере.»</p></section>
+          <section class="holiday-role"><h3>Запрос для В</h3><p>«Напиши только <code>app.js</code> на обычном JavaScript. Фильтруй карточки по атрибутам из таблицы, используй <code>hidden</code>, обновляй счётчик и <code>aria-pressed</code>. Кнопка “Все” показывает всё. Объясни, как проверить каждый фильтр.»</p></section>
+        </div>
+        <p>Для доработки принесите ИИ свой файл и наблюдаемый результат. Например, «Кнопка “Игры” оставляет шесть карточек. Найди причину в моём файле и предложи правку». Коммиты, ветки, ревью и слияние выполняйте сами. На сдаче каждый объяснит одну свою правку и покажет её работу.</p>
+      </details>
+      <p class="step-done"><b>Что получилось.</b> У каждого свой файл. Команда согласовала, как разметка, стили и фильтры будут работать вместе.</p>
+
+      <h2 id="s3"><span class="sec">§3</span>Записать задачи в Issues</h2>
+      <p>Создайте веху <b>Первая версия</b>. Затем каждый открывает Issue на свою часть. В заголовке назовите результат. В описании укажите файл и проверку, которую сможет повторить напарник.</p>
+      <figure class="shot"><a href="../25-issues-metki-ispolniteli-vehi/assets/click-new-issue.jpg"><img src="../25-issues-metki-ispolniteli-vehi/assets/click-new-issue.jpg" alt="Рамка вокруг кнопки New issue" loading="lazy"></a><figcaption>Новую задачу открывают на вкладке Issues.</figcaption></figure>
+      <ol class="steps">
+        <li>А записывает задачу «Добавить программу вечера». Проверка — шесть карточек, по две на категорию.</li>
+        <li>Б создаёт задачу «Оформить афишу». Проверка — карточки читаются при ширине около 390 px, прокрутка только вертикальная.</li>
+        <li>В создаёт задачу «Добавить фильтры». Проверка — отдельная категория показывает две карточки, «Все» возвращает шесть.</li>
+        <li>Укажите себя исполнителем. Добавьте метку <code>enhancement</code> и общую веху. Сверяйтесь с <a href="../25-issues-metki-ispolniteli-vehi/index.html">кадрами создания Issue, выбора метки и вехи в главе 5.1</a>.</li>
+      </ol>
+      <p class="step-done"><b>Что получилось.</b> В вехе три задачи. У каждой видны ответственный и способ проверки.</p>
+
+      <h2 id="s4"><span class="sec">§4</span>Собрать сайт через pull requests</h2>
+      <p>Каждый делает коммит под своим именем в отдельной ветке. Сначала команда сливает разметку А. Затем Б и В подтягивают её из <code>main</code> в свои ветки и проверяют связку файлов.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Автор</th><th scope="col">Ветка</th><th scope="col">Кто проверяет</th><th scope="col">Что проверить</th></tr></thead>
+        <tbody>
+          <tr><td>А</td><td><code>feat/program</code></td><td>В</td><td>Все события и согласованные атрибуты на месте.</td></tr>
+          <tr><td>Б</td><td><code>feat/styles</code></td><td>А</td><td>Афиша читается на телефоне. Кнопки видны при переходе клавишей Tab.</td></tr>
+          <tr><td>В</td><td><code>feat/filters</code></td><td>Б</td><td>Кнопки показывают нужные карточки. Счётчик совпадает с видимым списком.</td></tr>
+        </tbody>
+      </table></div>
+      <ol class="steps">
+        <li>Переключитесь на <code>main</code>, выполните <b>Pull</b> и создайте свою ветку. Если кнопки забылись, откройте <a href="../11-sozdat-vetku/index.html">главу 3.2 о создании ветки</a>.</li>
+        <li>Измените свой файл. В <b>Source Control</b> откройте diff, добавьте только нужные изменения в индекс и запишите коммит с понятным сообщением. Отправьте ветку через <b>Publish Branch</b> или <b>Push</b>. См. <a href="../06-izmeneniya-indeks-kommit/index.html">индекс и коммит в главе 2.3</a> и <a href="../20-push-pull-fetch-sync/index.html#s4">Push в главе 4.4</a>.</li>
+        <li>Откройте pull request в общий репозиторий. У <b>base</b> выберите <code>main</code>, у <b>compare</b> — свою ветку. В описании напишите, как проверить результат. Добавьте <code>Closes #1</code>, заменив <code>1</code> номером своей Issue.</li>
+        <li>Назначьте напарника ревьюером. Он открывает <b>Files changed</b>, проверяет diff и оставляет содержательный комментарий. Если нашёл проблему, автор исправляет её новым коммитом в той же ветке. Используйте <a href="../26-pull-request-revyu-zamechaniya/index.html">кадры ревью из главы 5.2</a>.</li>
+        <li>Ревьюер подтверждает готовность через <b>Approve</b>. Владелец сливает проверенный PR в <code>main</code>. При корректной строке <code>Closes #номер</code> связанная Issue закроется после слияния в ветку по умолчанию.</li>
+      </ol>
+      <figure class="shot"><a href="../26-pull-request-revyu-zamechaniya/assets/click-files-tab.jpg"><img src="../26-pull-request-revyu-zamechaniya/assets/click-files-tab.jpg" alt="Рамка вокруг вкладки Files changed в pull request" loading="lazy"></a><figcaption>Files changed показывает, какие строки автор добавил, удалил или заменил.</figcaption></figure>
+      <details class="more"><summary>Б и В · подтянуть HTML после слияния правки А</summary>
+        <p>Сохраните свою работу коммитом. На своей ветке выполните эти две команды в терминале VS Code.</p>
+        <figure class="code"><figcaption>Терминал в своей ветке</figcaption><pre>git fetch origin
+git merge origin/main</pre></figure>
+        <p><code>fetch</code> получает изменения с GitHub. <code>merge</code> переносит полученную версию <code>main</code> в вашу ветку. Теперь можно открыть <code>index.html</code> и проверить свой файл вместе с разметкой. После проверки отправьте ветку снова.</p>
+      </details>
+      <p class="step-done"><b>Что получилось.</b> В <code>main</code> собрана афиша. В истории видны три автора, три PR и три ревью.</p>
+
+      <h2 id="s5"><span class="sec">§5</span>Разобрать конфликт</h2>
+      <p>Конфликт возникнет, когда две ветки изменят одну и ту же строку <code>README.md</code> разными способами. Используйте отдельную строку в инструкции. Код афиши останется доступен для проверки.</p>
+      <ol class="steps">
+        <li>Владелец дополняет <code>README.md</code> в отдельной ветке. Указывает, как открыть сайт, и описывает вклад каждого. Добавляет отдельную строку <code>Место встречи — уточняется.</code> и открывает PR. После слияния все обновляют <code>main</code> через <b>Pull</b>.</li>
+        <li>А и Б создают ветки <code>docs/meeting-entrance</code> и <code>docs/meeting-desk</code> от одного коммита <code>main</code>. Создайте обе ветки до слияния любой из правок.</li>
+        <li>А заменяет строку на <code>Место встречи — у входа в корпус.</code> Б меняет ту же строку на <code>Место встречи — у стойки регистрации.</code> Оба делают коммит, отправляют ветку и открывают PR.</li>
+        <li>В проверяет правку А. Владелец сливает её первой. Б обновляет страницу своего PR. GitHub покажет, что для слияния нужно разрешить конфликт.</li>
+        <li>Б остаётся на <code>docs/meeting-desk</code>. В терминале выполняет <code>git fetch origin</code> и <code>git merge origin/main</code>. Открывает конфликтный <code>README.md</code> в редакторе и выбирает согласованный текст вместе с командой. Например, <code>Место встречи — у стойки регистрации рядом со входом в корпус.</code></li>
+        <li>Б проверяет, что в файле осталась одна строка про место встречи. Добавляет исправленный файл в индекс, завершает коммит слияния и отправляет ветку. В проверяет новый diff, владелец сливает PR.</li>
+      </ol>
+      <figure class="shot"><a href="../21-esli-vetki-razoshlis/assets/click-conflict-preview.jpg"><img src="../21-esli-vetki-razoshlis/assets/click-conflict-preview.jpg" alt="Рамка вокруг двух версий конфликтующей строки в VS Code" loading="lazy"></a><figcaption>В редакторе VS Code видны обе версии. Выберите текст, который должен остаться в итоговом файле.</figcaption></figure>
+      <p>Если конфликт возник в другом файле, разберите его отдельно. Способ выбора итогового текста и коммита показан в <a href="../13-konflikty/index.html">главе 3.4 о конфликтах</a>. В <a href="../21-esli-vetki-razoshlis/index.html">главе 4.5</a> есть отдельные кадры для Fetch и Merge.</p>
+      <p class="step-done"><b>Что получилось.</b> В <code>main</code> одна согласованная строка. В PR можно показать исходные правки и коммит разрешения конфликта.</p>
+
+      <h2 id="s6"><span class="sec">§6</span>Проверить и сдать проект</h2>
+      <p>Все трое переключаются на <code>main</code> и выполняют <b>Pull</b>. Откройте <code>index.html</code> в браузере. Выполните проверку на общей версии сайта.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Действие</th><th scope="col">Что должно произойти</th></tr></thead>
+        <tbody>
+          <tr><td>Открыть <code>index.html</code></td><td>Есть название вечера и шесть карточек.</td></tr>
+          <tr><td>По очереди нажать «Сцена», «Игры» и «Мастерские»</td><td>В каждом случае видны две карточки нужной категории. Счётчик показывает 2.</td></tr>
+          <tr><td>Нажать «Все»</td><td>Видны шесть карточек. Счётчик показывает 6.</td></tr>
+          <tr><td>Сузить окно браузера примерно до 390 px</td><td>Карточки и кнопки помещаются по ширине, текст читается.</td></tr>
+          <tr><td>Перейти между кнопками клавишей Tab и выбрать категорию Enter</td><td>Фокус виден, категория переключается.</td></tr>
+          <tr><td>Открыть <code>README.md</code> в <code>main</code></td><td>В нём есть описание сайта, запуск, вклад участников и согласованное место встречи.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Что приложить</h3>
+      <ol class="steps">
+        <li>Одна ссылка на репозиторий от команды. Для закрытого проекта согласуйте с преподавателем способ просмотра.</li>
+        <li>Ссылки на три PR с вкладом каждого. В каждом должны быть видны автор, проверка напарника и слияние. Приложите также ссылку на PR с разрешённым конфликтом.</li>
+        <li>Два снимка сайта. На первом полный список, на втором активна любая категория. Счётчик должен быть виден на обоих.</li>
+        <li>Короткий ответ от каждого. Укажите свой файл, что проверили и что произошло с общей строкой в конфликте. Если использовали ИИ, назовите одну полученную правку, которую проверили сами.</li>
+      </ol>
+      <p class="step-done"><b>Что проверяется.</b> Работающая афиша, три самостоятельных вклада, проверяемые ревью, история конфликта и способность каждого повторить свои действия в Git и GitHub.</p>
+      <details class="more"><summary>Дополнительно · правила работы в команде</summary>
+        <p>Если основная работа готова, запишите в <code>CONTRIBUTING.md</code>, как команда создаёт ветки, оформляет PR и проверяет правки. Сверяйтесь с практиками <a href="../27-zashchita-vetok-codeowners/index.html">защиты веток</a>, <a href="../28-shablony-issues-pr-discussions/index.html">шаблонов задач и PR</a> и <a href="../29-dostupy-roli-organizacii/index.html">ролей участников</a>.</p>
+      </details>
+      <details class="more"><summary>Источники</summary>
+        <ul>
+          <li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">GitHub Docs — создание репозитория</a>.</li>
+          <li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository">GitHub Docs — приглашение соавторов</a>.</li>
+          <li>Кадры письма и принятия приглашения — <a href="https://heardlibrary.github.io/digital-scholarship/manage/control/github/collaborators/">Vanderbilt Libraries Digital Lab, Working with collaborators</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Кадры обрезаны, на кнопки нанесены рамки.</li>
+        </ul>
+      </details>
+      <p><a href="../../index.html#new-year-practice">Вернуться к оглавлению</a></p>
+    </main>
+  </div></div>
+</body>
+</html>

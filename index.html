@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,400&family=Pixelify+Sans:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="temy/novogodnyaya-praktika/holiday.css">
   <style>
     .cover { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .8fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
     .cover h1 { margin: 12px 0 10px; font-family: var(--display); font-size: clamp(36px, 5.6vw, 74px); line-height: 1.02; letter-spacing: -.5px; }
@@ -47,6 +48,7 @@
     .toc span { flex: 1 1 auto; min-width: 0; line-height: 1.35; }
     .toc em { flex: 0 0 auto; margin-left: auto; font: 600 10px/1 var(--pixel); letter-spacing: 1px; text-transform: uppercase; font-style: normal; color: var(--fire-deep); }
     .toc s em { color: var(--ink-faint); }
+    @media (max-width: 360px) { .cover { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -163,6 +165,7 @@
                 <li><a href="temy/27-zashchita-vetok-codeowners/index.html"><i>5.3</i><span>Практика: защита веток, обязательное ревью, CODEOWNERS</span><em>читать</em></a></li>
                 <li><a href="temy/28-shablony-issues-pr-discussions/index.html"><i>5.4</i><span>Практика: шаблоны задач и PR, Discussions</span><em>читать</em></a></li>
                 <li><a href="temy/29-dostupy-roli-organizacii/index.html"><i>5.5</i><span>Практика: соавторы, роли, организации и команды</span><em>читать</em></a></li>
+                <li><a href="#new-year-practice"><i>итог</i><span>Новогодняя практическая работа</span><em>к заданию</em></a></li>
               </ul>
             </div>
           </article>
@@ -210,6 +213,16 @@
             </div>
           </article>
         </div>
+
+        <article class="holiday-banner holiday-banner--card" id="new-year-practice" aria-labelledby="new-year-title">
+          <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="holiday-banner__copy">
+            <p class="holiday-banner__label">Итоговая практика · модули 1–5</p>
+            <h2 id="new-year-title">Афиша новогоднего вечера</h2>
+            <p>Соберите работающий сайт втроём. Создайте общий репозиторий, внесите три правки через pull requests и разберите конфликт.</p>
+            <a class="holiday-banner__link" href="temy/novogodnyaya-praktika/index.html">Открыть задание <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
         <div class="colophon">
           <span>Справочник по Git и GitHub</span>
