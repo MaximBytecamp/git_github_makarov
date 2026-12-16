@@ -16,8 +16,15 @@
     .exam-practice table { width: 100%; border-collapse: collapse; }
     .exam-practice th,.exam-practice td { padding: .6rem; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
     .exam-practice pre { overflow-x: auto; background: var(--steel-pale); padding: .8rem 1rem; }
-    .exam-practice .steps > li + li { margin-top: .5rem; }
     .exam-practice .download { font-weight: 700; }
+    .exam-practice .exam-snippet { margin: .85rem 0 1.15rem; border: 1px solid var(--rule); }
+    .exam-practice .exam-snippet__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem 1rem; padding: .5rem .75rem; }
+    .exam-practice .exam-snippet pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .exam-practice .exam-copy { color: var(--ink); background: var(--page); font: inherit; border: 1px solid var(--ink); padding: .16rem .6rem; cursor: pointer; }
+    .exam-practice .exam-copy:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; }
+    .exam-practice .task-steps > li + li { margin-top: .5rem; }
+    .exam-practice h3 { margin-top: 1.35rem; }
+    .exam-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   </style>
 </head>
 <body>
@@ -34,64 +41,182 @@
       <nav class="contents" aria-label="Порядок работы">
         <b>Порядок работы</b>
         <ol>
+          <li><a href="#files">Файлы и структура</a></li>
           <li><a href="#start">Репозиторий и клон</a></li>
           <li><a href="#branches">Issue и две ветки</a></li>
           <li><a href="#merge">Конфликт и слияние</a></li>
           <li><a href="#report">Отчёт и сдача</a></li>
         </ol>
       </nav>
+<section id="files">
+<h2>Файлы и структура репозитория</h2>
+<p>Для первого коммита после клонирования понадобятся <code>README.md</code> и <code>config.txt</code>. После выполнения задания добавьте <code>REPORT.md</code> и три скриншота в папку <code>images/</code>.</p>
+<p class="report-links"><a class="download" href="starter/README.md" download="README.md">Скачать README.md</a><a class="download" href="starter/config.txt" download="config.txt">Скачать config.txt</a><a class="download" href="REPORT-template.md" download="REPORT.md">Скачать шаблон REPORT.md</a></p>
+<pre><code>git-exam/
+├── README.md
+├── config.txt
+├── REPORT.md
+└── images/
+    ├── conflict.png
+    ├── final-config.png
+    └── issue-closed.png</code></pre>
+</section>
 <section id="start">
 <h2>1. Создайте и клонируйте репозиторий</h2>
-<ol class="steps">
+<ol class="task-steps">
 <li>На GitHub создайте репозиторий <code>git-exam</code> с файлом <code>README.md</code>. Проверьте, что основная ветка называется <code>main</code>.</li>
 <li>На странице репозитория откройте <strong>Code → HTTPS</strong> и скопируйте адрес. В VS Code откройте палитру команд, выберите <strong>Git: Clone</strong>, вставьте адрес и откройте скачанную папку.</li>
-<li>Создайте в корне <code>config.txt</code> с двумя строками, как показано ниже. Сделайте коммит в <code>main</code> и отправьте его на GitHub. От этого коммита начнётся работа обеих веток.</li>
+<li>В корне локального репозитория замените содержимое <code>README.md</code> и создайте <code>config.txt</code>. Можно скачать готовые файлы выше или скопировать текст из блоков ниже. Зафиксируйте оба файла в одном коммите в <code>main</code> и отправьте его на GitHub. Обе ветки создайте от этого коммита.</li>
 </ol>
-<pre><code>port=8000
-logging=off</code></pre>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>README.md · начальный текст</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code># Учебный сервис
+
+В репозитории хранятся настройки учебного сервиса.
+
+## Запуск
+
+Порт и режим логирования указаны в файле `config.txt`.</code></pre></div>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>config.txt · начальные настройки</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>port=8000
+logging=off</code></pre></div>
 <p class="reference"><a href="../05-init-i-clone/index.html">Клонирование репозитория</a><a href="../20-push-pull-fetch-sync/index.html">Отправка и получение коммитов</a></p>
 </section>
 <section id="branches">
 <h2>2. Подготовьте две ветки</h2>
-<ol class="steps">
-<li>На GitHub откройте <strong>Issues → New issue</strong> и создайте задачу <strong>Подготовить настройки сервиса к выпуску</strong>. В описании укажите два условия готовности. Сервис должен использовать порт <code>9000</code> и иметь включённое логирование. Запомните номер Issue.</li>
+<ol class="task-steps">
+<li>На GitHub откройте <strong>Issues → New issue</strong>. Скопируйте заголовок и описание из блоков ниже в поля <strong>Title</strong> и <strong>Description</strong>. Создайте Issue и запишите его номер.</li>
 <li>От текущего коммита <code>main</code> создайте ветки <code>feature/logging</code> и <code>feature/port</code>. Подготовьте по одному коммиту в каждой ветке по таблице ниже и отправьте обе ветки на GitHub.</li>
 </ol>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>Issue · заголовок</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>Подготовить настройки сервиса к выпуску</code></pre></div>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>Issue · описание</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>## Что нужно сделать
+
+Подготовить конфигурацию сервиса к выпуску и обновить инструкцию в README.md.
+
+## Критерии готовности
+
+- [ ] В config.txt указано port=9000.
+- [ ] В config.txt указано logging=on.
+- [ ] В README.md указан порт запуска 9000.</code></pre></div>
 <div class="table-wrap"><table><thead><tr><th scope="col">Ветка</th><th scope="col">Изменения</th></tr></thead><tbody>
 <tr><th scope="row"><code>feature/logging</code></th><td>В <code>config.txt</code> установите <code>port=8080</code> и <code>logging=on</code>.</td></tr>
 <tr><th scope="row"><code>feature/port</code></th><td>В <code>config.txt</code> установите <code>port=9000</code> и оставьте <code>logging=off</code>. В <code>README.md</code> добавьте предложение «Сервис запускается на порту 9000».</td></tr>
 </tbody></table></div>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>feature/logging · содержимое config.txt</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>port=8080
+logging=on</code></pre></div>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>feature/port · содержимое config.txt</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>port=9000
+logging=off</code></pre></div>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>feature/port · добавьте в конец README.md</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>Сервис запускается на порту 9000.</code></pre></div>
 <p class="reference"><a href="../25-issues-metki-ispolniteli-vehi/index.html">Создание Issue</a><a href="../07-istoriya-i-graf/index.html">Граф коммитов</a></p>
 </section>
 <section id="merge">
 <h2>3. Разрешите конфликт и закройте Issue</h2>
-<ol class="steps">
-<li>На GitHub откройте <strong>Pull requests → New pull request</strong>. Выберите <code>main</code> в поле <strong>base</strong> и <code>feature/logging</code> в поле <strong>compare</strong>. Создайте pull request, проверьте файлы и слейте его. Issue оставьте открытым.</li>
-<li>Откройте второй pull request из <code>feature/port</code> в <code>main</code>. В описании укажите <code>Closes #N</code>, подставив номер Issue. Сделайте скриншот сообщения о конфликте на GitHub или в редакторе.</li>
+<ol class="task-steps">
+<li>На GitHub откройте <strong>Pull requests → New pull request</strong>. Выберите <code>main</code> в поле <strong>base</strong> и <code>feature/logging</code> в поле <strong>compare</strong>. Создайте pull request. Используйте первый заголовок и описание из блоков ниже. Проверьте файлы и слейте его. Issue оставьте открытым.</li>
+<li>Откройте второй pull request из <code>feature/port</code> в <code>main</code>. Возьмите второй заголовок и описание из блоков ниже. Замените <code>Номер</code> в <code>Closes #Номер</code> на цифры из адреса Issue. Например, для Issue №1 напишите <code>Closes #1</code>. Сделайте скриншот сообщения о конфликте на GitHub или в редакторе.</li>
 <li>В локальном репозитории получите свежий <code>origin/main</code>. Переключитесь в <code>feature/port</code> и слейте в неё <code>origin/main</code>. Разрешите конфликт в <code>config.txt</code>. Возьмите порт <code>9000</code> из одной ветки и <code>logging=on</code> из другой. Завершите слияние и отправьте обновлённую ветку <code>feature/port</code>.</li>
 <li>В открытом pull request проверьте <strong>Files changed</strong>. Затем слейте его и откройте Issue. Убедитесь, что Issue закрыто, а в <code>main</code> лежат согласованные <code>README.md</code> и <code>config.txt</code>.</li>
 </ol>
-<p>Итоговый <code>config.txt</code> в <code>main</code></p>
-<pre><code>port=9000
-logging=on</code></pre>
+<h3>Текст для двух pull request</h3>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>Первый pull request · заголовок</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>Включить логирование</code></pre></div>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>Первый pull request · описание</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>## Что изменилось
+
+В config.txt включено логирование и установлен промежуточный порт 8080.
+
+## Как проверить
+
+Во вкладке Files changed проверьте строки port=8080 и logging=on.</code></pre></div>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>Второй pull request · заголовок</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>Установить порт 9000 и обновить README</code></pre></div>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>Второй pull request · описание</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>Closes #Номер
+
+## Что изменилось
+
+В config.txt задан порт 9000. В README.md указан тот же порт запуска.
+
+## Как проверить
+
+После разрешения конфликта проверьте port=9000 и logging=on в итоговом config.txt. Сверьте порт с README.md.</code></pre></div>
+<h3>Результат разрешения конфликта</h3>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>config.txt · итог в main</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code>port=9000
+logging=on</code></pre></div>
 <p class="reference"><a href="../13-konflikty/index.html">Разрешение конфликтов</a><a href="../26-pull-request-revyu-zamechaniya/index.html">Проверка pull request</a></p>
 </section>
 <section id="report">
 <h2>4. Оформите и сдайте отчёт</h2>
-<p>Обновите локальную <code>main</code> с GitHub. Создайте в корне репозитория файл <code>REPORT.md</code>, а скриншоты сохраните в папке <code>images/</code>.</p>
+<p>Обновите локальную <code>main</code> с GitHub. Скачайте шаблон ниже или скопируйте его из блока. Сохраните его в корне репозитория как <code>REPORT.md</code>, замените поля в квадратных скобках своими данными и ответами. Скриншоты положите в папку <code>images/</code> под именами из структуры выше.</p>
 <ul>
 <li>Укажите ФИО, группу, номер билета и ссылку на репозиторий.</li>
 <li>Своими словами объясните, почему появился конфликт, какие значения вы выбрали и как проверили итог.</li>
 <li>Вставьте скриншоты с конфликтом, итоговым файлом в <code>main</code> и закрытым Issue. Под каждым изображением подпишите, что именно оно подтверждает.</li>
 <li>Добавьте ссылки на два pull request и Issue. Зафиксируйте отчёт и изображения отдельным коммитом, отправьте его на GitHub и сдайте преподавателю ссылку на <code>REPORT.md</code>. Если репозиторий закрытый, предоставьте преподавателю доступ.</li>
 </ul>
-<p>Пример вставки скриншота в Markdown</p>
-<pre><code>![Конфликт в config.txt](images/conflict.png)</code></pre>
+<div class="exam-snippet"><div class="exam-snippet__head"><strong>REPORT.md · шаблон для заполнения</strong><button type="button" class="exam-copy" hidden>Копировать</button></div><pre><code># Отчёт по экзаменационной практике Git и GitHub
+
+- ФИО: [фамилия, имя, отчество]
+- Группа: [номер группы]
+- Билет №: [номер билета]
+- Репозиторий: [ссылка на репозиторий]
+
+## Как я выполнил задание
+
+Я создал репозиторий и клонировал его [укажите, как проверили локальную копию].
+
+В ветке `feature/logging` я [опишите изменения].
+В ветке `feature/port` я [опишите изменения].
+Я сначала объединил [название ветки], затем [название ветки].
+
+## Разрешение конфликта
+
+Конфликт возник в файле [имя файла], потому что [объясните своими словами].
+Я сохранил [укажите итоговые параметры и объясните выбор].
+
+![Конфликт в config.txt](images/conflict.png)
+
+На скриншоте видно [подпишите, какие изменения столкнулись].
+
+## Проверка результата
+
+В ветке `main` я проверил [укажите файлы и значения]. Задача закрылась после [укажите действие].
+
+![Итоговый файл в main](images/final-config.png)
+
+На скриншоте видно [укажите итоговое содержимое config.txt].
+
+![Закрытое Issue](images/issue-closed.png)
+
+На скриншоте видно [укажите номер задачи и её итоговое состояние].
+
+## Ссылки
+
+- Pull request по логированию: [ссылка]
+- Pull request по порту: [ссылка]
+- Issue: [ссылка]</code></pre></div>
 <div class="report-links"><a class="download" href="REPORT-template.md" download="REPORT.md">Скачать шаблон REPORT.md</a><a href="../19-readme-markdown/index.html">Текст и изображения в Markdown</a></div>
 </section>
 
       <p><a href="../../index.html">Вернуться к оглавлению справочника</a></p>
     </main>
   </div></div>
+<p class="exam-status" role="status" id="exam-copy-status"></p>
+<script>
+  const copyStatus = document.getElementById('exam-copy-status');
+  for (const button of document.querySelectorAll('.exam-copy')) {
+    if (!navigator.clipboard?.writeText) continue;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const code = button.closest('.exam-snippet').querySelector('code');
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copyStatus.textContent = 'Текст скопирован.';
+        button.textContent = 'Скопировано';
+        window.setTimeout(() => { button.textContent = 'Копировать'; }, 1400);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyStatus.textContent = 'Текст выделен. Скопируйте его вручную.';
+      }
+    });
+  }
+</script>
 </body>
 </html>
