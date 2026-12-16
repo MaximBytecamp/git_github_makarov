@@ -22,6 +22,11 @@
     .exam-practice .task-steps > li + li { margin-top: .5rem; }
     .exam-practice h3 { margin-top: 1.35rem; }
     .exam-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .exam-greeting { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: center; gap: 1.15rem; margin: 1.5rem 0; padding: .85rem; border: 2px solid var(--ink); background: var(--fire-pale); }
+    .exam-greeting img { display: block; width: 100%; height: auto; }
+    .exam-greeting__quote { margin: 0 0 .45rem; font: 700 clamp(1.15rem, 2.4vw, 1.75rem)/1.35 var(--display); }
+    .exam-greeting__source { font-size: .875rem; }
+    @media (max-width: 550px) { .exam-greeting { grid-template-columns: 1fr; gap: .75rem; } .exam-greeting img { max-width: 17rem; } }
   </style>
 </head>
 <body>
@@ -35,6 +40,13 @@
         <h1>Согласуйте изменения конфигурации в Git</h1>
         <p class="lead">Общее задание для всех билетов. Создайте репозиторий учебного сервиса, разрешите конфликт между двумя ветками и сдайте отчёт со скриншотами.</p>
       </header>
+      <figure class="exam-greeting">
+        <img src="https://s.yimg.com/ny/api/res/1.2/0Jgddq23Hj1X4ExIXrhWHA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTcyMDtjZj13ZWJw/https%3A/media.zenfs.com/en/pride_articles_642/a1954ba2e27c423d6c4d28fdb3128886" width="960" height="720" alt="Эффи Тринкет из «Голодных игр» у микрофона">
+        <figcaption>
+          <p class="exam-greeting__quote">Здравствуйте, здравствуйте!<br>Счастливых вам Голодных игр!</p>
+          <a class="exam-greeting__source" href="https://www.yahoo.com/news/8-times-effie-trinket-decided-141714627.html">Кадр из фильма «Голодные игры»</a>
+        </figcaption>
+      </figure>
       <nav class="contents" aria-label="Порядок работы">
         <b>Порядок работы</b>
         <ol>
